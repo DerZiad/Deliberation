@@ -29,12 +29,12 @@
 				<div class="card mb-3 widget-content bg-midnight-bloom">
 					<div class="widget-content-wrapper text-white">
 						<div class="widget-content-left">
-							<div class="widget-heading">Nombre d'étudiants</div>
+							<div class="widget-heading">Number d'étudiants</div>
 							<div class="widget-subheading"></div>
 						</div>
 						<div class="widget-content-right">
 							<div class="widget-numbers text-white">
-								<span>${etudiants.size()}</span>
+								<span>${students.size()}</span>
 							</div>
 						</div>
 					</div>
@@ -44,12 +44,12 @@
 				<div class="card mb-3 widget-content bg-arielle-smile">
 					<div class="widget-content-wrapper text-white">
 						<div class="widget-content-left">
-							<div class="widget-heading">Nombre de professeurs</div>
+							<div class="widget-heading">Number de professors</div>
 							<div class="widget-subheading"></div>
 						</div>
 						<div class="widget-content-right">
 							<div class="widget-numbers text-white">
-								<span>${professeurs.size() }</span>
+								<span>${professors.size() }</span>
 							</div>
 						</div>
 					</div>
@@ -64,7 +64,7 @@
 						</div>
 						<div class="widget-content-right">
 							<div class="widget-numbers text-white">
-								<span>${filieres.size() }</span>
+								<span>${programs.size() }</span>
 							</div>
 						</div>
 					</div>
@@ -74,12 +74,12 @@
 				<div class="card mb-3 widget-content bg-premium-dark">
 					<div class="widget-content-wrapper text-white">
 						<div class="widget-content-left">
-							<div class="widget-heading">Nombre de filières</div>
+							<div class="widget-heading">Number de filières</div>
 							<div class="widget-subheading"></div>
 						</div>
 						<div class="widget-content-right">
 							<div class="widget-numbers text-warning">
-								<span>${filieres.size() }</span>
+								<span>${programs.size() }</span>
 							</div>
 						</div>
 					</div>
@@ -105,31 +105,31 @@
 								</center>
 								<h6
 									class="text-muted text-uppercase font-size-md opacity-5 font-weight-normal">Meilleurs
-									etudiants</h6>
+									students</h6>
 
 								<div class="scroll-area-sm">
 									<div class="scrollbar-container">
 										<ul
 											class="rm-list-borders rm-list-borders-scroll list-group list-group-flush">
-											<c:forEach var="note" items="${notes}">
+											<c:forEach var="grade" items="${grades}">
 												<li class="list-group-item">
 
 													<div class="widget-content p-0">
 														<div class="widget-content-wrapper">
 															<div class="widget-content-left mr-3">
-																<c:if test="${dic.get(note.idCompose.etudiant).encodedPhoto ne null }">
+																<c:if test="${dic.get(grade.idComposed.student).encodedPhoto ne null }">
 																	<img width="42" class="rounded-circle"
-																	src="data:image/png;base64, ${dic.get(note.idCompose.etudiant).encodedPhoto }==" alt="">
+																	src="data:image/png;base64, ${dic.get(grade.idComposed.student).encodedPhoto }==" alt="">
 																</c:if>
 											
 															</div>
 															<div class="widget-content-left">
-																<div class="widget-heading">${note.idCompose.etudiant.first_name_fr }</div>
-																<div class="widget-subheading">${note.idCompose.etudiant.last_name_fr }</div>
+																<div class="widget-heading">${grade.idComposed.student.first_name_fr }</div>
+																<div class="widget-subheading">${grade.idComposed.student.last_name_fr }</div>
 															</div>
 															<div class="widget-content-right">
 																<div class="font-size-xlg text-muted">
-																	<span>${note.note }</span>
+																	<span>${grade.grade }</span>
 																	<small class="text-danger pl-2"> <i
 																		class="fa fa-angle-down"></i>
 																	</small>

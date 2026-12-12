@@ -17,20 +17,20 @@ import com.lowagie.text.Phrase;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
-import com.ziad.models.AnneeAcademique;
+import com.ziad.models.AcademicYear;
 import com.ziad.models.Deliberation;
 import com.ziad.models.Element;
-import com.ziad.models.Etape;
-import com.ziad.models.Etudiant;
-import com.ziad.models.Modulee;
-import com.ziad.models.NoteElement;
-import com.ziad.models.NoteEtape;
-import com.ziad.models.NoteModule;
-import com.ziad.models.NoteSemestre;
-import com.ziad.models.Professeur;
-import com.ziad.models.Semestre;
-import com.ziad.models.compositeid.ComposedNoteModule;
-import com.ziad.repositories.NotesModuleRepository;
+import com.ziad.models.Level;
+import com.ziad.models.Student;
+import com.ziad.models.CourseModule;
+import com.ziad.models.ElementGrade;
+import com.ziad.models.LevelGrade;
+import com.ziad.models.ModuleGrade;
+import com.ziad.models.SemesterGrade;
+import com.ziad.models.Professor;
+import com.ziad.models.Semester;
+import com.ziad.models.compositeid.ComposedModuleGrade;
+import com.ziad.repositories.ModuleGradesRepository;
 
 public class PDFExport {
 
@@ -53,48 +53,48 @@ public class PDFExport {
 
 	}
 
-	public void generatePvEtape(List<NoteEtape> listes, Etape etape)
+	public void generatePvLevel(List<LevelGrade> lists, Level level)
 			throws DocumentException, MalformedURLException, IOException {
 
-		document.addTitle("Deliberation pour " + etape.getLibelle_etape());
+		document.addTitle("Deliberation pour " + level.getLevel_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
 		document.add(img);
-		Font textDeValeur = new Font(Font.COURIER, 18, Font.BOLD);
-		textDeValeur.setColor(Color.RED);
+		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
+		valueText.setColor(Color.RED);
 
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
-		Paragraph paragTitre = new Paragraph();
-		Phrase titre = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
-		titre.setFont(textDeValeur);
-		paragTitre.add(titre);
-		document.add(paragTitre);
+		Paragraph paragTitle = new Paragraph();
+		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		title.setFont(valueText);
+		paragTitle.add(title);
+		document.add(paragTitle);
 
 		Paragraph paragModule = new Paragraph();
 
-		Phrase phrase1 = new Phrase("Etape :");
-		phrase1.setFont(textDeValeur);
+		Phrase phrase1 = new Phrase("Level :");
+		phrase1.setFont(valueText);
 
-		Phrase phrase2 = new Phrase(etape.getLibelle_etape());
+		Phrase phrase2 = new Phrase(level.getLevel_label());
 		phrase2.setFont(simpleText);
 
 		paragModule.add(phrase1);
 		paragModule.add(phrase2);
 
-		Paragraph paragReponsable = new Paragraph();
-		paragReponsable.setSpacingBefore(14);
-		Phrase phrase11 = new Phrase("Responsable de filiere :");
-		phrase11.setFont(textDeValeur);
+		Paragraph paragHead = new Paragraph();
+		paragHead.setSpacingBefore(14);
+		Phrase phrase11 = new Phrase("Head de program :");
+		phrase11.setFont(valueText);
 
-		Phrase phrase22 = new Phrase(etape.getFiliere().getResponsable_filiere().getNom_professeur() + " "
-				+ etape.getFiliere().getResponsable_filiere().getPrenom_professeur());
+		Phrase phrase22 = new Phrase(level.getProgram().getProgram_head().getProfessor_name() + " "
+				+ level.getProgram().getProgram_head().getProfessor_firstname());
 		phrase22.setFont(simpleText);
 
-		paragReponsable.add(phrase11);
-		paragReponsable.add(phrase22);
+		paragHead.add(phrase11);
+		paragHead.add(phrase22);
 
 		document.add(paragModule);
-		document.add(paragReponsable);
+		document.add(paragHead);
 
 		/**
 		 * 
@@ -118,48 +118,48 @@ public class PDFExport {
 
 		table.addCell(massarCell);
 
-		PdfPCell nomCell = new PdfPCell();
-		Phrase nomPhrase = new Phrase("Nom");
-		nomPhrase.setFont(simpleText);
-		nomCell.setPhrase(nomPhrase);
-		nomCell.setBackgroundColor(Color.YELLOW);
-		nomCell.setPadding(5);
+		PdfPCell nameCell = new PdfPCell();
+		Phrase namePhrase = new Phrase("Name");
+		namePhrase.setFont(simpleText);
+		nameCell.setPhrase(namePhrase);
+		nameCell.setBackgroundColor(Color.YELLOW);
+		nameCell.setPadding(5);
 
-		table.addCell(nomCell);
+		table.addCell(nameCell);
 
-		PdfPCell prenomCell = new PdfPCell();
-		Phrase prenomPhrase = new Phrase("Prenom");
-		prenomPhrase.setFont(simpleText);
-		prenomCell.setPhrase(prenomPhrase);
-		prenomCell.setBackgroundColor(Color.YELLOW);
-		prenomCell.setPadding(5);
+		PdfPCell firstnameCell = new PdfPCell();
+		Phrase firstnamePhrase = new Phrase("Firstname");
+		firstnamePhrase.setFont(simpleText);
+		firstnameCell.setPhrase(firstnamePhrase);
+		firstnameCell.setBackgroundColor(Color.YELLOW);
+		firstnameCell.setPadding(5);
 
-		table.addCell(prenomCell);
+		table.addCell(firstnameCell);
 
-		PdfPCell noteCell = new PdfPCell();
-		Phrase notePhrase = new Phrase("Note");
-		notePhrase.setFont(simpleText);
-		noteCell.setPhrase(notePhrase);
-		noteCell.setBackgroundColor(Color.YELLOW);
-		noteCell.setPadding(5);
+		PdfPCell gradeCell = new PdfPCell();
+		Phrase gradePhrase = new Phrase("Grade");
+		gradePhrase.setFont(simpleText);
+		gradeCell.setPhrase(gradePhrase);
+		gradeCell.setBackgroundColor(Color.YELLOW);
+		gradeCell.setPadding(5);
 
-		table.addCell(noteCell);
+		table.addCell(gradeCell);
 
-		PdfPCell etatCell = new PdfPCell();
-		Phrase etatPhrase = new Phrase("Etat");
-		etatPhrase.setFont(simpleText);
-		etatCell.setPhrase(etatPhrase);
-		etatCell.setBackgroundColor(Color.YELLOW);
-		etatCell.setPadding(5);
+		PdfPCell stateCell = new PdfPCell();
+		Phrase statePhrase = new Phrase("State");
+		statePhrase.setFont(simpleText);
+		stateCell.setPhrase(statePhrase);
+		stateCell.setBackgroundColor(Color.YELLOW);
+		stateCell.setPadding(5);
 
-		table.addCell(etatCell);
+		table.addCell(stateCell);
 
 		/***
-		 * Remplir tableau
+		 * Fill tableau
 		 */
-		for (NoteEtape note : listes) {
+		for (LevelGrade grade : lists) {
 			PdfPCell massarCell1 = new PdfPCell();
-			Phrase massarPhrase1 = new Phrase(note.getIdCompose().getEtudiant().getMassar_edu());
+			Phrase massarPhrase1 = new Phrase(grade.getIdComposed().getStudent().getMassar_edu());
 			massarPhrase1.setFont(simpleText);
 			massarCell1.setPhrase(massarPhrase1);
 			massarCell1.setBackgroundColor(Color.WHITE);
@@ -167,94 +167,94 @@ public class PDFExport {
 
 			table.addCell(massarCell1);
 
-			PdfPCell nomCell1 = new PdfPCell();
-			Phrase nomPhrase1 = new Phrase(note.getIdCompose().getEtudiant().getFirst_name_fr());
-			nomPhrase1.setFont(simpleText);
-			nomCell1.setPhrase(nomPhrase1);
-			nomCell1.setBackgroundColor(Color.WHITE);
-			nomCell1.setPadding(5);
+			PdfPCell nameCell1 = new PdfPCell();
+			Phrase namePhrase1 = new Phrase(grade.getIdComposed().getStudent().getFirst_name_fr());
+			namePhrase1.setFont(simpleText);
+			nameCell1.setPhrase(namePhrase1);
+			nameCell1.setBackgroundColor(Color.WHITE);
+			nameCell1.setPadding(5);
 
-			table.addCell(nomCell1);
+			table.addCell(nameCell1);
 
-			PdfPCell prenomCell1 = new PdfPCell();
-			Phrase prenomPhrase1 = new Phrase(note.getIdCompose().getEtudiant().getLast_name_fr());
-			prenomPhrase1.setFont(simpleText);
-			prenomCell1.setPhrase(prenomPhrase1);
-			prenomCell1.setBackgroundColor(Color.WHITE);
-			prenomCell1.setPadding(5);
+			PdfPCell firstnameCell1 = new PdfPCell();
+			Phrase firstnamePhrase1 = new Phrase(grade.getIdComposed().getStudent().getLast_name_fr());
+			firstnamePhrase1.setFont(simpleText);
+			firstnameCell1.setPhrase(firstnamePhrase1);
+			firstnameCell1.setBackgroundColor(Color.WHITE);
+			firstnameCell1.setPadding(5);
 
-			table.addCell(prenomCell1);
+			table.addCell(firstnameCell1);
 
 			Color c = null;
-			if (note.isValid())
+			if (grade.isValid())
 				c = Color.GREEN;
 			else
 				c = Color.RED;
 
-			PdfPCell noteCell1 = new PdfPCell();
-			Phrase notePhrase1 = new Phrase(note.getNote() + "");
-			notePhrase1.setFont(simpleText);
-			noteCell1.setPhrase(notePhrase1);
-			noteCell1.setBackgroundColor(c);
-			noteCell1.setPadding(5);
+			PdfPCell gradeCell1 = new PdfPCell();
+			Phrase gradePhrase1 = new Phrase(grade.getGrade() + "");
+			gradePhrase1.setFont(simpleText);
+			gradeCell1.setPhrase(gradePhrase1);
+			gradeCell1.setBackgroundColor(c);
+			gradeCell1.setPadding(5);
 
-			table.addCell(noteCell1);
+			table.addCell(gradeCell1);
 
-			PdfPCell etatCell1 = new PdfPCell();
-			Phrase etatPhrase1 = new Phrase(note.getEtat());
-			etatPhrase1.setFont(simpleText);
-			etatCell1.setPhrase(etatPhrase1);
-			etatCell1.setBackgroundColor(c);
-			etatCell1.setPadding(5);
+			PdfPCell stateCell1 = new PdfPCell();
+			Phrase statePhrase1 = new Phrase(grade.getState());
+			statePhrase1.setFont(simpleText);
+			stateCell1.setPhrase(statePhrase1);
+			stateCell1.setBackgroundColor(c);
+			stateCell1.setPadding(5);
 
-			table.addCell(etatCell1);
+			table.addCell(stateCell1);
 		}
 		document.add(table);
 
 	}
 
-	public void generatePvModule(List<NoteModule> listes, Modulee module)
+	public void generatePvModule(List<ModuleGrade> lists, CourseModule module)
 			throws DocumentException, MalformedURLException, IOException {
 
-		document.addTitle("Deliberation pour " + module.getLibelle_module());
+		document.addTitle("Deliberation pour " + module.getModule_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
 		document.add(img);
-		Font textDeValeur = new Font(Font.COURIER, 18, Font.BOLD);
-		textDeValeur.setColor(Color.RED);
+		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
+		valueText.setColor(Color.RED);
 
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
-		Paragraph paragTitre = new Paragraph();
-		Phrase titre = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
-		titre.setFont(textDeValeur);
-		paragTitre.add(titre);
-		document.add(paragTitre);
+		Paragraph paragTitle = new Paragraph();
+		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		title.setFont(valueText);
+		paragTitle.add(title);
+		document.add(paragTitle);
 
 		Paragraph paragModule = new Paragraph();
 
 		Phrase phrase1 = new Phrase("Module :");
-		phrase1.setFont(textDeValeur);
+		phrase1.setFont(valueText);
 
-		Phrase phrase2 = new Phrase(module.getLibelle_module());
+		Phrase phrase2 = new Phrase(module.getModule_label());
 		phrase2.setFont(simpleText);
 
 		paragModule.add(phrase1);
 		paragModule.add(phrase2);
 
-		Paragraph paragReponsable = new Paragraph();
-		paragReponsable.setSpacingBefore(14);
-		Phrase phrase11 = new Phrase("Responsable de module :");
-		phrase11.setFont(textDeValeur);
+		Paragraph paragHead = new Paragraph();
+		paragHead.setSpacingBefore(14);
+		Phrase phrase11 = new Phrase("Head de module :");
+		phrase11.setFont(valueText);
 
-		Phrase phrase22 = new Phrase(module.getResponsable_module().getNom_professeur() + " "
-				+ module.getResponsable_module().getPrenom_professeur());
+		Phrase phrase22 = new Phrase(module.getModule_head().getProfessor_name() + " "
+				+ module.getModule_head().getProfessor_firstname());
 		phrase22.setFont(simpleText);
 
-		paragReponsable.add(phrase11);
-		paragReponsable.add(phrase22);
+		paragHead.add(phrase11);
+		paragHead.add(phrase22);
 
 		document.add(paragModule);
-		document.add(paragReponsable);
+		document.add(paragHead);
 
 		/**
 		 * 
@@ -278,48 +278,48 @@ public class PDFExport {
 
 		table.addCell(massarCell);
 
-		PdfPCell nomCell = new PdfPCell();
-		Phrase nomPhrase = new Phrase("Nom");
-		nomPhrase.setFont(simpleText);
-		nomCell.setPhrase(nomPhrase);
-		nomCell.setBackgroundColor(Color.YELLOW);
-		nomCell.setPadding(5);
+		PdfPCell nameCell = new PdfPCell();
+		Phrase namePhrase = new Phrase("Name");
+		namePhrase.setFont(simpleText);
+		nameCell.setPhrase(namePhrase);
+		nameCell.setBackgroundColor(Color.YELLOW);
+		nameCell.setPadding(5);
 
-		table.addCell(nomCell);
+		table.addCell(nameCell);
 
-		PdfPCell prenomCell = new PdfPCell();
-		Phrase prenomPhrase = new Phrase("Prenom");
-		prenomPhrase.setFont(simpleText);
-		prenomCell.setPhrase(prenomPhrase);
-		prenomCell.setBackgroundColor(Color.YELLOW);
-		prenomCell.setPadding(5);
+		PdfPCell firstnameCell = new PdfPCell();
+		Phrase firstnamePhrase = new Phrase("Firstname");
+		firstnamePhrase.setFont(simpleText);
+		firstnameCell.setPhrase(firstnamePhrase);
+		firstnameCell.setBackgroundColor(Color.YELLOW);
+		firstnameCell.setPadding(5);
 
-		table.addCell(prenomCell);
+		table.addCell(firstnameCell);
 
-		PdfPCell noteCell = new PdfPCell();
-		Phrase notePhrase = new Phrase("Note");
-		notePhrase.setFont(simpleText);
-		noteCell.setPhrase(notePhrase);
-		noteCell.setBackgroundColor(Color.YELLOW);
-		noteCell.setPadding(5);
+		PdfPCell gradeCell = new PdfPCell();
+		Phrase gradePhrase = new Phrase("Grade");
+		gradePhrase.setFont(simpleText);
+		gradeCell.setPhrase(gradePhrase);
+		gradeCell.setBackgroundColor(Color.YELLOW);
+		gradeCell.setPadding(5);
 
-		table.addCell(noteCell);
+		table.addCell(gradeCell);
 
-		PdfPCell etatCell = new PdfPCell();
-		Phrase etatPhrase = new Phrase("Etat");
-		etatPhrase.setFont(simpleText);
-		etatCell.setPhrase(etatPhrase);
-		etatCell.setBackgroundColor(Color.YELLOW);
-		etatCell.setPadding(5);
+		PdfPCell stateCell = new PdfPCell();
+		Phrase statePhrase = new Phrase("State");
+		statePhrase.setFont(simpleText);
+		stateCell.setPhrase(statePhrase);
+		stateCell.setBackgroundColor(Color.YELLOW);
+		stateCell.setPadding(5);
 
-		table.addCell(etatCell);
+		table.addCell(stateCell);
 
 		/***
-		 * Remplir tableau
+		 * Fill tableau
 		 */
-		for (NoteModule note : listes) {
+		for (ModuleGrade grade : lists) {
 			PdfPCell massarCell1 = new PdfPCell();
-			Phrase massarPhrase1 = new Phrase(note.getIdComposed().getEtudiant().getMassar_edu());
+			Phrase massarPhrase1 = new Phrase(grade.getIdComposed().getStudent().getMassar_edu());
 			massarPhrase1.setFont(simpleText);
 			massarCell1.setPhrase(massarPhrase1);
 			massarCell1.setBackgroundColor(Color.WHITE);
@@ -327,93 +327,93 @@ public class PDFExport {
 
 			table.addCell(massarCell1);
 
-			PdfPCell nomCell1 = new PdfPCell();
-			Phrase nomPhrase1 = new Phrase(note.getIdComposed().getEtudiant().getFirst_name_fr());
-			nomPhrase1.setFont(simpleText);
-			nomCell1.setPhrase(nomPhrase1);
-			nomCell1.setBackgroundColor(Color.WHITE);
-			nomCell1.setPadding(5);
+			PdfPCell nameCell1 = new PdfPCell();
+			Phrase namePhrase1 = new Phrase(grade.getIdComposed().getStudent().getFirst_name_fr());
+			namePhrase1.setFont(simpleText);
+			nameCell1.setPhrase(namePhrase1);
+			nameCell1.setBackgroundColor(Color.WHITE);
+			nameCell1.setPadding(5);
 
-			table.addCell(nomCell1);
+			table.addCell(nameCell1);
 
-			PdfPCell prenomCell1 = new PdfPCell();
-			Phrase prenomPhrase1 = new Phrase(note.getIdComposed().getEtudiant().getLast_name_fr());
-			prenomPhrase1.setFont(simpleText);
-			prenomCell1.setPhrase(prenomPhrase1);
-			prenomCell1.setBackgroundColor(Color.WHITE);
-			prenomCell1.setPadding(5);
+			PdfPCell firstnameCell1 = new PdfPCell();
+			Phrase firstnamePhrase1 = new Phrase(grade.getIdComposed().getStudent().getLast_name_fr());
+			firstnamePhrase1.setFont(simpleText);
+			firstnameCell1.setPhrase(firstnamePhrase1);
+			firstnameCell1.setBackgroundColor(Color.WHITE);
+			firstnameCell1.setPadding(5);
 
-			table.addCell(prenomCell1);
+			table.addCell(firstnameCell1);
 
 			Color c = null;
-			if (note.isValid())
+			if (grade.isValid())
 				c = Color.GREEN;
 			else
 				c = Color.RED;
 
-			PdfPCell noteCell1 = new PdfPCell();
-			Phrase notePhrase1 = new Phrase(note.getNote() + "");
-			notePhrase1.setFont(simpleText);
-			noteCell1.setPhrase(notePhrase1);
-			noteCell1.setBackgroundColor(c);
-			noteCell1.setPadding(5);
+			PdfPCell gradeCell1 = new PdfPCell();
+			Phrase gradePhrase1 = new Phrase(grade.getGrade() + "");
+			gradePhrase1.setFont(simpleText);
+			gradeCell1.setPhrase(gradePhrase1);
+			gradeCell1.setBackgroundColor(c);
+			gradeCell1.setPadding(5);
 
-			table.addCell(noteCell1);
+			table.addCell(gradeCell1);
 
-			PdfPCell etatCell1 = new PdfPCell();
-			Phrase etatPhrase1 = new Phrase(note.getEtat());
-			etatPhrase1.setFont(simpleText);
-			etatCell1.setPhrase(etatPhrase1);
-			etatCell1.setBackgroundColor(c);
-			etatCell1.setPadding(5);
+			PdfPCell stateCell1 = new PdfPCell();
+			Phrase statePhrase1 = new Phrase(grade.getState());
+			statePhrase1.setFont(simpleText);
+			stateCell1.setPhrase(statePhrase1);
+			stateCell1.setBackgroundColor(c);
+			stateCell1.setPadding(5);
 
-			table.addCell(etatCell1);
+			table.addCell(stateCell1);
 		}
 		document.add(table);
 
 	}
 
-	public void generatePvElement(List<NoteElement> notesElement, Element element)
+	public void generatePvElement(List<ElementGrade> elementGrades, Element element)
 			throws DocumentException, MalformedURLException, IOException {
-		document.addTitle("Deliberation pour " + element.getLibelle_element());
+		document.addTitle("Deliberation pour " + element.getElement_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
 		document.add(img);
-		Font textDeValeur = new Font(Font.COURIER, 18, Font.BOLD);
-		textDeValeur.setColor(Color.RED);
+		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
+		valueText.setColor(Color.RED);
 
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
-		Paragraph paragTitre = new Paragraph();
-		Phrase titre = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
-		titre.setFont(textDeValeur);
-		paragTitre.add(titre);
-		document.add(paragTitre);
+		Paragraph paragTitle = new Paragraph();
+		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		title.setFont(valueText);
+		paragTitle.add(title);
+		document.add(paragTitle);
 
 		Paragraph paragModule = new Paragraph();
 
 		Phrase phrase1 = new Phrase("Element :");
-		phrase1.setFont(textDeValeur);
+		phrase1.setFont(valueText);
 
-		Phrase phrase2 = new Phrase(element.getLibelle_element());
+		Phrase phrase2 = new Phrase(element.getElement_label());
 		phrase2.setFont(simpleText);
 
 		paragModule.add(phrase1);
 		paragModule.add(phrase2);
 
-		Paragraph paragReponsable = new Paragraph();
-		paragReponsable.setSpacingBefore(14);
-		Phrase phrase11 = new Phrase("Professeur :");
-		phrase11.setFont(textDeValeur);
+		Paragraph paragHead = new Paragraph();
+		paragHead.setSpacingBefore(14);
+		Phrase phrase11 = new Phrase("Professor :");
+		phrase11.setFont(valueText);
 
-		Phrase phrase22 = new Phrase(element.getProfesseurs().get(0).getNom_professeur() + " "
-				+ element.getProfesseurs().get(0).getPrenom_professeur());
+		Phrase phrase22 = new Phrase(element.getProfessors().get(0).getProfessor_name() + " "
+				+ element.getProfessors().get(0).getProfessor_firstname());
 		phrase22.setFont(simpleText);
 
-		paragReponsable.add(phrase11);
-		paragReponsable.add(phrase22);
+		paragHead.add(phrase11);
+		paragHead.add(phrase22);
 
 		document.add(paragModule);
-		document.add(paragReponsable);
+		document.add(paragHead);
 
 		/**
 		 * 
@@ -437,48 +437,48 @@ public class PDFExport {
 
 		table.addCell(massarCell);
 
-		PdfPCell nomCell = new PdfPCell();
-		Phrase nomPhrase = new Phrase("Nom");
-		nomPhrase.setFont(simpleText);
-		nomCell.setPhrase(nomPhrase);
-		nomCell.setBackgroundColor(Color.YELLOW);
-		nomCell.setPadding(5);
+		PdfPCell nameCell = new PdfPCell();
+		Phrase namePhrase = new Phrase("Name");
+		namePhrase.setFont(simpleText);
+		nameCell.setPhrase(namePhrase);
+		nameCell.setBackgroundColor(Color.YELLOW);
+		nameCell.setPadding(5);
 
-		table.addCell(nomCell);
+		table.addCell(nameCell);
 
-		PdfPCell prenomCell = new PdfPCell();
-		Phrase prenomPhrase = new Phrase("Prenom");
-		prenomPhrase.setFont(simpleText);
-		prenomCell.setPhrase(prenomPhrase);
-		prenomCell.setBackgroundColor(Color.YELLOW);
-		prenomCell.setPadding(5);
+		PdfPCell firstnameCell = new PdfPCell();
+		Phrase firstnamePhrase = new Phrase("Firstname");
+		firstnamePhrase.setFont(simpleText);
+		firstnameCell.setPhrase(firstnamePhrase);
+		firstnameCell.setBackgroundColor(Color.YELLOW);
+		firstnameCell.setPadding(5);
 
-		table.addCell(prenomCell);
+		table.addCell(firstnameCell);
 
-		PdfPCell noteCell = new PdfPCell();
-		Phrase notePhrase = new Phrase("Note");
-		notePhrase.setFont(simpleText);
-		noteCell.setPhrase(notePhrase);
-		noteCell.setBackgroundColor(Color.YELLOW);
-		noteCell.setPadding(5);
+		PdfPCell gradeCell = new PdfPCell();
+		Phrase gradePhrase = new Phrase("Grade");
+		gradePhrase.setFont(simpleText);
+		gradeCell.setPhrase(gradePhrase);
+		gradeCell.setBackgroundColor(Color.YELLOW);
+		gradeCell.setPadding(5);
 
-		table.addCell(noteCell);
+		table.addCell(gradeCell);
 
-		PdfPCell etatCell = new PdfPCell();
-		Phrase etatPhrase = new Phrase("Etat");
-		etatPhrase.setFont(simpleText);
-		etatCell.setPhrase(etatPhrase);
-		etatCell.setBackgroundColor(Color.YELLOW);
-		etatCell.setPadding(5);
+		PdfPCell stateCell = new PdfPCell();
+		Phrase statePhrase = new Phrase("State");
+		statePhrase.setFont(simpleText);
+		stateCell.setPhrase(statePhrase);
+		stateCell.setBackgroundColor(Color.YELLOW);
+		stateCell.setPadding(5);
 
-		table.addCell(etatCell);
+		table.addCell(stateCell);
 
 		/***
-		 * Remplir tableau
+		 * Fill tableau
 		 */
-		for (NoteElement note : notesElement) {
+		for (ElementGrade grade : elementGrades) {
 			PdfPCell massarCell1 = new PdfPCell();
-			Phrase massarPhrase1 = new Phrase(note.getIdCompose().getEtudiant().getMassar_edu());
+			Phrase massarPhrase1 = new Phrase(grade.getIdComposed().getStudent().getMassar_edu());
 			massarPhrase1.setFont(simpleText);
 			massarCell1.setPhrase(massarPhrase1);
 			massarCell1.setBackgroundColor(Color.WHITE);
@@ -486,115 +486,115 @@ public class PDFExport {
 
 			table.addCell(massarCell1);
 
-			PdfPCell nomCell1 = new PdfPCell();
-			Phrase nomPhrase1 = new Phrase(note.getIdCompose().getEtudiant().getFirst_name_fr());
-			nomPhrase1.setFont(simpleText);
-			nomCell1.setPhrase(nomPhrase1);
-			nomCell1.setBackgroundColor(Color.WHITE);
-			nomCell1.setPadding(5);
+			PdfPCell nameCell1 = new PdfPCell();
+			Phrase namePhrase1 = new Phrase(grade.getIdComposed().getStudent().getFirst_name_fr());
+			namePhrase1.setFont(simpleText);
+			nameCell1.setPhrase(namePhrase1);
+			nameCell1.setBackgroundColor(Color.WHITE);
+			nameCell1.setPadding(5);
 
-			table.addCell(nomCell1);
+			table.addCell(nameCell1);
 
-			PdfPCell prenomCell1 = new PdfPCell();
-			Phrase prenomPhrase1 = new Phrase(note.getIdCompose().getEtudiant().getLast_name_fr());
-			prenomPhrase1.setFont(simpleText);
-			prenomCell1.setPhrase(prenomPhrase1);
-			prenomCell1.setBackgroundColor(Color.WHITE);
-			prenomCell1.setPadding(5);
+			PdfPCell firstnameCell1 = new PdfPCell();
+			Phrase firstnamePhrase1 = new Phrase(grade.getIdComposed().getStudent().getLast_name_fr());
+			firstnamePhrase1.setFont(simpleText);
+			firstnameCell1.setPhrase(firstnamePhrase1);
+			firstnameCell1.setBackgroundColor(Color.WHITE);
+			firstnameCell1.setPadding(5);
 
-			table.addCell(prenomCell1);
+			table.addCell(firstnameCell1);
 
 			Color c = null;
-			if (note.isValid())
+			if (grade.isValid())
 				c = Color.GREEN;
 			else
 				c = Color.RED;
-			if (!note.isAbscent()) {
-				PdfPCell noteCell1 = new PdfPCell();
-				Phrase notePhrase1 = new Phrase(note.getNote() + "");
-				notePhrase1.setFont(simpleText);
-				noteCell1.setPhrase(notePhrase1);
-				noteCell1.setBackgroundColor(c);
-				noteCell1.setPadding(5);
+			if (!grade.isAbsent()) {
+				PdfPCell gradeCell1 = new PdfPCell();
+				Phrase gradePhrase1 = new Phrase(grade.getGrade() + "");
+				gradePhrase1.setFont(simpleText);
+				gradeCell1.setPhrase(gradePhrase1);
+				gradeCell1.setBackgroundColor(c);
+				gradeCell1.setPadding(5);
 
-				table.addCell(noteCell1);
+				table.addCell(gradeCell1);
 			} else {
-				PdfPCell noteCell1 = new PdfPCell();
-				Phrase notePhrase1 = new Phrase("Abscent");
-				notePhrase1.setFont(simpleText);
-				noteCell1.setPhrase(notePhrase1);
-				noteCell1.setBackgroundColor(c);
-				noteCell1.setPadding(5);
+				PdfPCell gradeCell1 = new PdfPCell();
+				Phrase gradePhrase1 = new Phrase("Absent");
+				gradePhrase1.setFont(simpleText);
+				gradeCell1.setPhrase(gradePhrase1);
+				gradeCell1.setBackgroundColor(c);
+				gradeCell1.setPadding(5);
 
-				table.addCell(noteCell1);
+				table.addCell(gradeCell1);
 			}
 
-			PdfPCell etatCell1 = new PdfPCell();
-			Phrase etatPhrase1 = new Phrase(note.getEtat());
-			etatPhrase1.setFont(simpleText);
-			etatCell1.setPhrase(etatPhrase1);
-			etatCell1.setBackgroundColor(c);
-			etatCell1.setPadding(5);
+			PdfPCell stateCell1 = new PdfPCell();
+			Phrase statePhrase1 = new Phrase(grade.getState());
+			statePhrase1.setFont(simpleText);
+			stateCell1.setPhrase(statePhrase1);
+			stateCell1.setBackgroundColor(c);
+			stateCell1.setPadding(5);
 
-			table.addCell(etatCell1);
+			table.addCell(stateCell1);
 		}
 		document.add(table);
 
 	}
 
-	public void generateUltimatePv(Semestre semestre, NotesModuleRepository noteModuleRepository,
+	public void generateUltimatePv(Semester semester, ModuleGradesRepository moduleGradeRepository,
 			Deliberation deliberation) throws MalformedURLException, IOException, DocumentException {
-		document.addTitle("Deliberation pour " + semestre.getLibelle_semestre());
+		document.addTitle("Deliberation pour " + semester.getSemester_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
 		document.add(img);
-		Font textDeValeur = new Font(Font.COURIER, 18, Font.BOLD);
-		textDeValeur.setColor(Color.RED);
+		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
+		valueText.setColor(Color.RED);
 
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
-		Paragraph paragTitre = new Paragraph();
-		Phrase titre = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
-		titre.setFont(textDeValeur);
-		paragTitre.add(titre);
-		document.add(paragTitre);
+		Paragraph paragTitle = new Paragraph();
+		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		title.setFont(valueText);
+		paragTitle.add(title);
+		document.add(paragTitle);
 
-		Paragraph paragEntete = new Paragraph();
+		Paragraph paragHeader = new Paragraph();
 
 		Phrase phrase1 = new Phrase("Entête");
-		phrase1.setFont(textDeValeur);
+		phrase1.setFont(valueText);
 
 		Phrase phrase2 = new Phrase(
-				"Etablissement :" + semestre.getEtape().getFiliere().getEtablissement().getNom_etablissement()
-						+ " Filière :" + semestre.getEtape().getFiliere().getNom_filiere());
+				"Institution :" + semester.getLevel().getProgram().getInstitution().getInstitution_name()
+						+ " Filière :" + semester.getLevel().getProgram().getProgram_name());
 		phrase2.setFont(simpleText);
 
-		paragEntete.add(phrase1);
-		paragEntete.add(phrase2);
+		paragHeader.add(phrase1);
+		paragHeader.add(phrase2);
 
-		Paragraph parag = new Paragraph("Semestre :" + semestre.getLibelle_semestre());
+		Paragraph parag = new Paragraph("Semester :" + semester.getSemester_label());
 		parag.setSpacingBefore(15);
 		document.add(parag);
 
-		Paragraph paragFiliere = new Paragraph();
+		Paragraph paragProgram = new Paragraph();
 
-		Phrase phrase11 = new Phrase("Reponsable de filiere");
-		phrase1.setFont(textDeValeur);
+		Phrase phrase11 = new Phrase("Head de program");
+		phrase1.setFont(valueText);
 
-		Professeur prof = semestre.getEtape().getFiliere().getResponsable_filiere();
-		Phrase phrase22 = new Phrase("     " + prof.getNom_professeur() + " " + prof.getPrenom_professeur());
+		Professor prof = semester.getLevel().getProgram().getProgram_head();
+		Phrase phrase22 = new Phrase("     " + prof.getProfessor_name() + " " + prof.getProfessor_firstname());
 		phrase2.setFont(simpleText);
 
-		paragFiliere.add(phrase11);
-		paragFiliere.add(phrase22);
-		paragFiliere.setSpacingBefore(15);
-		document.add(paragFiliere);
+		paragProgram.add(phrase11);
+		paragProgram.add(phrase22);
+		paragProgram.setSpacingBefore(15);
+		document.add(paragProgram);
 
 		/**
 		 * 
 		 * Setting up table
 		 * 
 		 **/
-		PdfPTable table = new PdfPTable(semestre.getModules().size() + 5);
+		PdfPTable table = new PdfPTable(semester.getModules().size() + 5);
 		table.setWidthPercentage(100);
 		table.setSpacingBefore(20);
 
@@ -610,36 +610,36 @@ public class PDFExport {
 
 		table.addCell(massarCell);
 
-		PdfPCell nomCell = new PdfPCell();
-		Phrase nomPhrase = new Phrase("Nom");
-		nomPhrase.setFont(simpleText);
-		nomCell.setPhrase(nomPhrase);
-		nomCell.setBackgroundColor(Color.YELLOW);
-		nomCell.setPadding(5);
+		PdfPCell nameCell = new PdfPCell();
+		Phrase namePhrase = new Phrase("Name");
+		namePhrase.setFont(simpleText);
+		nameCell.setPhrase(namePhrase);
+		nameCell.setBackgroundColor(Color.YELLOW);
+		nameCell.setPadding(5);
 
-		table.addCell(nomCell);
+		table.addCell(nameCell);
 
-		PdfPCell prenomCell = new PdfPCell();
-		Phrase prenomPhrase = new Phrase("Prenom");
-		prenomPhrase.setFont(simpleText);
-		prenomCell.setPhrase(prenomPhrase);
-		prenomCell.setBackgroundColor(Color.YELLOW);
-		prenomCell.setPadding(5);
+		PdfPCell firstnameCell = new PdfPCell();
+		Phrase firstnamePhrase = new Phrase("Firstname");
+		firstnamePhrase.setFont(simpleText);
+		firstnameCell.setPhrase(firstnamePhrase);
+		firstnameCell.setBackgroundColor(Color.YELLOW);
+		firstnameCell.setPadding(5);
 
-		table.addCell(prenomCell);
+		table.addCell(firstnameCell);
 
-		PdfPCell etatCell = new PdfPCell();
-		Phrase etatPhrase = new Phrase("Etat");
-		etatPhrase.setFont(simpleText);
-		etatCell.setPhrase(etatPhrase);
-		etatCell.setBackgroundColor(Color.YELLOW);
-		etatCell.setPadding(5);
+		PdfPCell stateCell = new PdfPCell();
+		Phrase statePhrase = new Phrase("State");
+		statePhrase.setFont(simpleText);
+		stateCell.setPhrase(statePhrase);
+		stateCell.setBackgroundColor(Color.YELLOW);
+		stateCell.setPadding(5);
 
-		table.addCell(etatCell);
+		table.addCell(stateCell);
 
-		for (Modulee module : semestre.getModules()) {
+		for (CourseModule module : semester.getModules()) {
 			PdfPCell moduleCell = new PdfPCell();
-			Phrase modulePhrase = new Phrase(module.getLibelle_module());
+			Phrase modulePhrase = new Phrase(module.getModule_label());
 			modulePhrase.setFont(simpleText);
 			moduleCell.setPhrase(modulePhrase);
 			moduleCell.setPadding(5);
@@ -647,18 +647,18 @@ public class PDFExport {
 			table.addCell(moduleCell);
 		}
 
-		PdfPCell semestreCell = new PdfPCell();
-		Phrase semestrePhrase = new Phrase("Note semestre");
-		semestrePhrase.setFont(simpleText);
-		semestreCell.setPhrase(semestrePhrase);
-		semestreCell.setPadding(5);
+		PdfPCell semesterCell = new PdfPCell();
+		Phrase semesterPhrase = new Phrase("Grade semester");
+		semesterPhrase.setFont(simpleText);
+		semesterCell.setPhrase(semesterPhrase);
+		semesterCell.setPadding(5);
 
-		table.addCell(semestreCell);
+		table.addCell(semesterCell);
 
-		for (NoteSemestre note : deliberation.getNotesSemestre()) {
-			Etudiant etudiant = note.getIdCompose().getEtudiant();
+		for (SemesterGrade grade : deliberation.getSemesterGrades()) {
+			Student student = grade.getIdComposed().getStudent();
 			PdfPCell massarCell1 = new PdfPCell();
-			Phrase massarPhrase1 = new Phrase(etudiant.getMassar_edu());
+			Phrase massarPhrase1 = new Phrase(student.getMassar_edu());
 			massarPhrase1.setFont(simpleText);
 			massarCell1.setPhrase(massarPhrase1);
 			massarCell1.setBackgroundColor(Color.WHITE);
@@ -666,104 +666,104 @@ public class PDFExport {
 
 			table.addCell(massarCell1);
 
-			PdfPCell nomCell1 = new PdfPCell();
-			Phrase nomPhrase1 = new Phrase(etudiant.getFirst_name_fr());
-			nomPhrase1.setFont(simpleText);
-			nomCell1.setPhrase(nomPhrase1);
-			nomCell1.setBackgroundColor(Color.WHITE);
-			nomCell1.setPadding(5);
+			PdfPCell nameCell1 = new PdfPCell();
+			Phrase namePhrase1 = new Phrase(student.getFirst_name_fr());
+			namePhrase1.setFont(simpleText);
+			nameCell1.setPhrase(namePhrase1);
+			nameCell1.setBackgroundColor(Color.WHITE);
+			nameCell1.setPadding(5);
 
-			table.addCell(nomCell1);
+			table.addCell(nameCell1);
 
-			PdfPCell prenomCell1 = new PdfPCell();
-			Phrase prenomPhrase1 = new Phrase(etudiant.getLast_name_fr());
-			prenomPhrase1.setFont(simpleText);
-			prenomCell1.setPhrase(prenomPhrase1);
-			prenomCell1.setBackgroundColor(Color.WHITE);
-			prenomCell1.setPadding(5);
+			PdfPCell firstnameCell1 = new PdfPCell();
+			Phrase firstnamePhrase1 = new Phrase(student.getLast_name_fr());
+			firstnamePhrase1.setFont(simpleText);
+			firstnameCell1.setPhrase(firstnamePhrase1);
+			firstnameCell1.setBackgroundColor(Color.WHITE);
+			firstnameCell1.setPadding(5);
 
-			table.addCell(prenomCell1);
+			table.addCell(firstnameCell1);
 
-			PdfPCell etatCell1 = new PdfPCell();
-			Phrase etatPhrase1 = new Phrase(etudiant.getLast_name_fr());
-			etatPhrase1.setFont(simpleText);
-			etatCell1.setPhrase(etatPhrase1);
-			etatCell1.setBackgroundColor(Color.WHITE);
-			etatCell1.setPadding(5);
+			PdfPCell stateCell1 = new PdfPCell();
+			Phrase statePhrase1 = new Phrase(student.getLast_name_fr());
+			statePhrase1.setFont(simpleText);
+			stateCell1.setPhrase(statePhrase1);
+			stateCell1.setBackgroundColor(Color.WHITE);
+			stateCell1.setPadding(5);
 
-			table.addCell(prenomCell1);
+			table.addCell(firstnameCell1);
 
-			for (Modulee module : semestre.getModules()) {
-				NoteModule noteModule = noteModuleRepository.getOne(new ComposedNoteModule(module, etudiant,deliberation.getAnneeAcademique()));
+			for (CourseModule module : semester.getModules()) {
+				ModuleGrade moduleGrade = moduleGradeRepository.getOne(new ComposedModuleGrade(module, student,deliberation.getAcademicYear()));
 				Color c = null;
-				if (noteModule.isValid())
+				if (moduleGrade.isValid())
 					c = Color.GREEN;
 				else
 					c = Color.RED;
 
-				PdfPCell noteCell1 = new PdfPCell();
-				Phrase notePhrase1 = new Phrase(noteModule.getNote() + "");
-				notePhrase1.setFont(simpleText);
-				noteCell1.setPhrase(notePhrase1);
-				noteCell1.setBackgroundColor(c);
-				noteCell1.setPadding(5);
+				PdfPCell gradeCell1 = new PdfPCell();
+				Phrase gradePhrase1 = new Phrase(moduleGrade.getGrade() + "");
+				gradePhrase1.setFont(simpleText);
+				gradeCell1.setPhrase(gradePhrase1);
+				gradeCell1.setBackgroundColor(c);
+				gradeCell1.setPadding(5);
 
-				table.addCell(noteCell1);
+				table.addCell(gradeCell1);
 			}
 
 			Color c = null;
-			if (note.isValid())
+			if (grade.isValid())
 				c = Color.GREEN;
 			else
 				c = Color.RED;
 
-			PdfPCell noteCell1 = new PdfPCell();
-			Phrase notePhrase1 = new Phrase(note.getNote() + "");
-			notePhrase1.setFont(simpleText);
-			noteCell1.setPhrase(notePhrase1);
-			noteCell1.setBackgroundColor(c);
-			noteCell1.setPadding(5);
+			PdfPCell gradeCell1 = new PdfPCell();
+			Phrase gradePhrase1 = new Phrase(grade.getGrade() + "");
+			gradePhrase1.setFont(simpleText);
+			gradeCell1.setPhrase(gradePhrase1);
+			gradeCell1.setBackgroundColor(c);
+			gradeCell1.setPadding(5);
 
-			table.addCell(noteCell1);
+			table.addCell(gradeCell1);
 		}
 		table.setSpacingAfter(15);
 		document.add(table);
 
-		for (Modulee module : semestre.getModules()) {
+		for (CourseModule module : semester.getModules()) {
 
-			Professeur professeur = module.getResponsable_module();
+			Professor professor = module.getModule_head();
 
-			Paragraph paragReponsableModule = new Paragraph();
+			Paragraph paragModuleHead = new Paragraph();
 
-			Phrase ph = new Phrase("Reponsable de module - " + module.getLibelle_module());
-			ph.setFont(textDeValeur);
+			Phrase ph = new Phrase("Head de module - " + module.getModule_label());
+			ph.setFont(valueText);
 
-			Phrase ph1 = new Phrase("     " + professeur.getNom_professeur() + " " + professeur.getPrenom_professeur());
+			Phrase ph1 = new Phrase("     " + professor.getProfessor_name() + " " + professor.getProfessor_firstname());
 
-			paragReponsableModule.add(ph);
-			paragReponsableModule.add(ph1);
-			paragReponsableModule.setSpacingBefore(14);
-			document.add(paragReponsableModule);
+			paragModuleHead.add(ph);
+			paragModuleHead.add(ph1);
+			paragModuleHead.setSpacingBefore(14);
+			document.add(paragModuleHead);
 		}
 
 	}
 
-	public void generateEtudiantReleve(Semestre semestre, Etudiant etudiant, NotesModuleRepository noteModuleRepository,AnneeAcademique annee)
+	public void generateStudentTranscript(Semester semester, Student student, ModuleGradesRepository moduleGradeRepository,AcademicYear year)
 			throws DocumentException, MalformedURLException, IOException {
 
-		document.addTitle("Releve de note");
+		document.addTitle("Transcript de grade");
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
 		document.add(img);
-		Font textDeValeur = new Font(Font.COURIER, 18, Font.BOLD);
-		textDeValeur.setColor(Color.RED);
+		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
+		valueText.setColor(Color.RED);
 
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
-		Paragraph paragTitre = new Paragraph();
-		Phrase titre = new Phrase("Bachelor / Université moulay ismail");
-		titre.setFont(textDeValeur);
-		paragTitre.add(titre);
-		document.add(paragTitre);
+		Paragraph paragTitle = new Paragraph();
+		Phrase title = new Phrase("Bachelor / Université moulay ismail");
+		title.setFont(valueText);
+		paragTitle.add(title);
+		document.add(paragTitle);
 
 		/**
 		 * 
@@ -786,73 +786,73 @@ public class PDFExport {
 
 		table.addCell(massarCell);
 
-		PdfPCell noteCell = new PdfPCell();
-		Phrase notePhrase = new Phrase("Note");
-		notePhrase.setFont(simpleText);
-		noteCell.setPhrase(notePhrase);
-		noteCell.setBackgroundColor(Color.YELLOW);
-		noteCell.setPadding(5);
+		PdfPCell gradeCell = new PdfPCell();
+		Phrase gradePhrase = new Phrase("Grade");
+		gradePhrase.setFont(simpleText);
+		gradeCell.setPhrase(gradePhrase);
+		gradeCell.setBackgroundColor(Color.YELLOW);
+		gradeCell.setPadding(5);
 
-		table.addCell(noteCell);
+		table.addCell(gradeCell);
 
-		PdfPCell etatCell = new PdfPCell();
-		Phrase etatPhrase = new Phrase("Etat");
-		etatPhrase.setFont(simpleText);
-		etatCell.setPhrase(etatPhrase);
-		etatCell.setBackgroundColor(Color.YELLOW);
-		etatCell.setPadding(5);
+		PdfPCell stateCell = new PdfPCell();
+		Phrase statePhrase = new Phrase("State");
+		statePhrase.setFont(simpleText);
+		stateCell.setPhrase(statePhrase);
+		stateCell.setBackgroundColor(Color.YELLOW);
+		stateCell.setPadding(5);
 
-		table.addCell(etatCell);
+		table.addCell(stateCell);
 
-		PdfPCell nomCell = new PdfPCell();
-		Phrase nomPhrase = new Phrase("Professeur");
-		nomPhrase.setFont(simpleText);
-		nomCell.setPhrase(nomPhrase);
-		nomCell.setBackgroundColor(Color.YELLOW);
-		nomCell.setPadding(5);
+		PdfPCell nameCell = new PdfPCell();
+		Phrase namePhrase = new Phrase("Professor");
+		namePhrase.setFont(simpleText);
+		nameCell.setPhrase(namePhrase);
+		nameCell.setBackgroundColor(Color.YELLOW);
+		nameCell.setPadding(5);
 
-		table.addCell(nomCell);
+		table.addCell(nameCell);
 
-		for (Modulee module : semestre.getModules()) {
+		for (CourseModule module : semester.getModules()) {
 
 			try {
-				NoteModule note = noteModuleRepository.getOne(new ComposedNoteModule(module, etudiant,annee));
-				PdfPCell etudiantModuleCell = new PdfPCell();
-				Phrase etudiantModulePhrase = new Phrase(module.getLibelle_module());
-				etudiantModulePhrase.setFont(simpleText);
-				etudiantModuleCell.setPhrase(etudiantModulePhrase);
-				etudiantModuleCell.setPadding(5);
+				ModuleGrade grade = moduleGradeRepository.getOne(new ComposedModuleGrade(module, student,year));
+				PdfPCell studentModuleCell = new PdfPCell();
+				Phrase studentModulePhrase = new Phrase(module.getModule_label());
+				studentModulePhrase.setFont(simpleText);
+				studentModuleCell.setPhrase(studentModulePhrase);
+				studentModuleCell.setPadding(5);
 
-				table.addCell(etudiantModuleCell);
+				table.addCell(studentModuleCell);
 
-				Color c = note.isValid() ? Color.GREEN : Color.RED;
+				Color c = grade.isValid() ? Color.GREEN : Color.RED;
 
-				PdfPCell noteEtudiantCell = new PdfPCell();
-				Phrase noteEtudiantPhrase = new Phrase(note.getNote() + "");
-				noteEtudiantPhrase.setFont(simpleText);
-				noteEtudiantCell.setPhrase(noteEtudiantPhrase);
-				noteEtudiantCell.setBackgroundColor(c);
-				noteEtudiantCell.setPadding(5);
+				PdfPCell studentGradeCell = new PdfPCell();
+				Phrase studentGradePhrase = new Phrase(grade.getGrade() + "");
+				studentGradePhrase.setFont(simpleText);
+				studentGradeCell.setPhrase(studentGradePhrase);
+				studentGradeCell.setBackgroundColor(c);
+				studentGradeCell.setPadding(5);
 
-				table.addCell(noteEtudiantCell);
+				table.addCell(studentGradeCell);
 
-				PdfPCell etatEtudiantCell = new PdfPCell();
-				Phrase etatEtudiantPhrase = new Phrase(note.getEtat());
-				etatEtudiantPhrase.setFont(simpleText);
-				etatEtudiantCell.setPhrase(etatEtudiantPhrase);
-				etatEtudiantCell.setBackgroundColor(c);
-				etatEtudiantCell.setPadding(5);
+				PdfPCell stateStudentCell = new PdfPCell();
+				Phrase stateStudentPhrase = new Phrase(grade.getState());
+				stateStudentPhrase.setFont(simpleText);
+				stateStudentCell.setPhrase(stateStudentPhrase);
+				stateStudentCell.setBackgroundColor(c);
+				stateStudentCell.setPadding(5);
 
-				table.addCell(etatEtudiantCell);
+				table.addCell(stateStudentCell);
 
-				PdfPCell nomProfesseurCell = new PdfPCell();
-				Phrase nomProfesseurPhrase = new Phrase(module.getResponsable_module().getNom_professeur() + " "
-						+ module.getResponsable_module().getPrenom_professeur());
-				nomProfesseurPhrase.setFont(simpleText);
-				nomProfesseurCell.setPhrase(nomProfesseurPhrase);
-				nomProfesseurCell.setPadding(5);
+				PdfPCell professorNameCell = new PdfPCell();
+				Phrase professorNamePhrase = new Phrase(module.getModule_head().getProfessor_name() + " "
+						+ module.getModule_head().getProfessor_firstname());
+				professorNamePhrase.setFont(simpleText);
+				professorNameCell.setPhrase(professorNamePhrase);
+				professorNameCell.setPadding(5);
 
-				table.addCell(nomProfesseurCell);
+				table.addCell(professorNameCell);
 			} catch (Exception e) {
 				System.out.println("Exception");
 				e.printStackTrace();
@@ -862,34 +862,34 @@ public class PDFExport {
 		document.add(table);
 	}
 
-	public void generateScolarCertificat(Semestre semestre, Etudiant etudiant)
+	public void generateEnrollmentCertificate(Semester semester, Student student)
 			throws DocumentException, MalformedURLException, IOException {
-		document.addTitle("Certificat scolarité");
+		document.addTitle("Certificate scolarité");
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
 		document.add(img);
-		Font textDeValeur = new Font(Font.COURIER, 18, Font.BOLD);
-		textDeValeur.setColor(Color.RED);
+		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
+		valueText.setColor(Color.RED);
 
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
-		Paragraph paragTitre = new Paragraph();
-		Phrase titre = new Phrase("Bachelor / Université moulay ismail");
-		titre.setFont(textDeValeur);
-		paragTitre.add(titre);
-		document.add(paragTitre);
+		Paragraph paragTitle = new Paragraph();
+		Phrase title = new Phrase("Bachelor / Université moulay ismail");
+		title.setFont(valueText);
+		paragTitle.add(title);
+		document.add(paragTitle);
 
-		Paragraph paragCertificat = new Paragraph();
-		Phrase certificat = new Phrase("Certificat scolarité");
-		certificat.setFont(textDeValeur);
-		paragCertificat.add(certificat);
-		document.add(paragCertificat);
+		Paragraph paragCertificate = new Paragraph();
+		Phrase certificate = new Phrase("Certificate scolarité");
+		certificate.setFont(valueText);
+		paragCertificate.add(certificate);
+		document.add(paragCertificate);
 
 		Paragraph paragModule = new Paragraph();
 
-		Phrase phrase1 = new Phrase("Semestre :");
-		phrase1.setFont(textDeValeur);
+		Phrase phrase1 = new Phrase("Semester :");
+		phrase1.setFont(valueText);
 
-		Phrase phrase2 = new Phrase(semestre.getLibelle_semestre());
+		Phrase phrase2 = new Phrase(semester.getSemester_label());
 		phrase2.setFont(simpleText);
 
 		paragModule.add(phrase1);
@@ -897,13 +897,13 @@ public class PDFExport {
 		document.add(paragModule);
 
 		Paragraph parag = new Paragraph();
-		Professeur resp = semestre.getEtape().getFiliere().getResponsable_filiere();
-		Phrase phrase1S = new Phrase("Je suis Mr " + resp.getNom_professeur() + " " + resp.getPrenom_professeur()
-				+ ". L'etudiant " + etudiant.getFirst_name_fr() + " " + etudiant.getLast_name_fr()
-				+ " est dans l'université Bachelor entrain d'etudier au " + semestre.getLibelle_semestre());
-		phrase1S.setFont(textDeValeur);
+		Professor resp = semester.getLevel().getProgram().getProgram_head();
+		Phrase phrase1S = new Phrase("Je suis Mr " + resp.getProfessor_name() + " " + resp.getProfessor_firstname()
+				+ ". L'student " + student.getFirst_name_fr() + " " + student.getLast_name_fr()
+				+ " est dans l'université Bachelor entrain d'etudier au " + semester.getSemester_label());
+		phrase1S.setFont(valueText);
 
-		Phrase phrase2S = new Phrase(semestre.getLibelle_semestre());
+		Phrase phrase2S = new Phrase(semester.getSemester_label());
 		phrase2S.setFont(simpleText);
 
 		parag.add(phrase1S);

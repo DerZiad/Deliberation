@@ -10,41 +10,41 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Liste des étudiants</h5>
+				<h5 class="card-title">List des étudiants</h5>
 				<input type="text" onkeyup="myFunction()" id="myInput">
 				<table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">CNE</th>
-							<th class="th-sm">Nom</th>
+							<th class="th-sm">Name</th>
 							<th class="th-sm">Prénom</th>
 							<th class="th-sm">Sexe</th>
 							<th class="th-sm">Nationalité</th>
-							<th class="th-sm">Date de naissance</th>
+							<th class="th-sm">Date de birth</th>
 							<th class="th-sm">Type du Bac</th>
 							<th class="th-sm">Mention</th>
-							<th class="th-sm">Inscription Pédagogique</th>
+							<th class="th-sm">Enrollment Pédagogique</th>
 						</tr>
 					</thead>
 					<tbody>
-						<c:forEach var="inscription" items="${inscriptions}">
+						<c:forEach var="enrollment" items="${enrollments}">
 							<tr>
-								<td><a style="color: black" href="#">${inscription.etudiant.cne}</a></td>
-								<td><a style="color: black" href="#">${inscription.etudiant.last_name_fr}</a></td>
-								<td><a style="color: black" href="#">${inscription.etudiant.first_name_fr}</a></td>
-								<td><a style="color: black" href="#">${inscription.etudiant.gender}</a></td>
-								<td><a style="color: black" href="#">${inscription.etudiant.nationality.getValueCountry()}</a></td>
-								<c:set var="date" value="${inscription.etudiant.birth_date}"></c:set>
+								<td><a style="color: black" href="#">${enrollment.student.cne}</a></td>
+								<td><a style="color: black" href="#">${enrollment.student.last_name_fr}</a></td>
+								<td><a style="color: black" href="#">${enrollment.student.first_name_fr}</a></td>
+								<td><a style="color: black" href="#">${enrollment.student.gender}</a></td>
+								<td><a style="color: black" href="#">${enrollment.student.nationality.getValueCountry()}</a></td>
+								<c:set var="date" value="${enrollment.student.birth_date}"></c:set>
 								<c:set var="birth_date" value="${fn:substring(date,0,10)}"></c:set>
 								<td><a style="color: black" href="#">${birth_date}</a></td>
-								<td><a style="color: black" href="#">${inscription.etudiant.bac_type}</a></td>
-								<td><a style="color: black" href="#">${inscription.etudiant.mention}</a></td>
+								<td><a style="color: black" href="#">${enrollment.student.bac_type}</a></td>
+								<td><a style="color: black" href="#">${enrollment.student.mention}</a></td>
 								<td><a
-									href="/admin/inscriptionpedagogique/creer/${ inscription.filiere.id_filiere}/${inscription.etudiant.id_etudiant}"
+									href="/admin/pedagogicalEnrollment/create/${ enrollment.program.id_program}/${enrollment.student.id_student}"
 									style="font-size: 20px;"><i class="far fa-plus-square"
 										aria-hidden="true" title="edit"></i></a></td>
 								<td><a
-									href="/admin/inscriptionpedagogique/listerinscriptions/${inscription.etudiant.id_etudiant}"
+									href="/admin/pedagogicalEnrollment/listEnrollments/${enrollment.student.id_student}"
 									style="color: red; font-size: 20px;"><i class="fas fa-list"
 										aria-hidden="true" title="list"></i></a></td>
 							</tr>

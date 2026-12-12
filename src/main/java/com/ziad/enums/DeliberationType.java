@@ -2,5 +2,5 @@ package com.ziad.enums;
 
 public enum DeliberationType {
 	
-	ORDINAIRE,RATTRAPAGE,MODULE,SEMESTRE,ETAPE
+	REGULAR,RETAKE,MODULE,SEMESTER,LEVEL
 }

@@ -10,7 +10,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.ziad.repositories.EtudiantRepository;
+import com.ziad.repositories.StudentRepository;
 
 
 @RunWith(SpringRunner.class)
@@ -24,7 +24,7 @@ public class test {
     private MockMvc mvc;
 
     @Autowired
-    private EtudiantRepository et;
+    private StudentRepository et;
     @Test
     public void testCff() {
     	et.findAll();

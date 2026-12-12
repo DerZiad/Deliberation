@@ -6,10 +6,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.ziad.enums.MonRole;
-import com.ziad.models.AnneeAcademique;
+import com.ziad.enums.AppRole;
+import com.ziad.models.AcademicYear;
 import com.ziad.models.User;
-import com.ziad.repositories.AnnneAcademiqueRepository;
+import com.ziad.repositories.AcademicYearRepository;
 import com.ziad.repositories.UserRepository;
 
 @SpringBootApplication
@@ -27,10 +27,10 @@ public class DeliberationNewVersionApplication implements CommandLineRunner {
 	private UserRepository userRepository;
 
 	@Autowired
-	private CountryInitialiser countryInitializer;
+	private CountryInitializer countryInitializer;
 	
 	@Autowired
-	private  AnnneAcademiqueRepository anneeAcademiqueRepository;
+	private  AcademicYearRepository academicYearRepository;
 
 	public static void main(String[] args) {
 		SpringApplication.run(DeliberationNewVersionApplication.class, args);
@@ -38,22 +38,22 @@ public class DeliberationNewVersionApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		if(anneeAcademiqueRepository.findAll().size() == 0) {
+		if(academicYearRepository.findAll().size() == 0) {
 			for (int i = 2010; i < 2050; i++) {
-				anneeAcademiqueRepository.save(new AnneeAcademique(i));
+				academicYearRepository.save(new AcademicYear(i));
 			}
 		}
 		
 		
 		if (userRepository.findAll().size() == 0) {
 			User user = new User(server.getAdminUsername(), passwordEncoder.encode(server.getAdminPassword()), "");
-			user.addRole(MonRole.ROLEADMIN);
+			user.addRole(AppRole.ROLE_ADMIN);
 			userRepository.save(user);
 		}
 		SERVER_LINK = server.getApiUrl();
 
 		if (countryInitializer.isEmpty())
-			countryInitializer.remplirBaseDonnee();
+			countryInitializer.fillDatabase();
 		System.out.println("Application URL: " + SERVER_LINK);
 	}
 

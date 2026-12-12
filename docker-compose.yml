@@ -49,6 +49,7 @@ services:
       MAIL_SMTP_STARTTLS: "false"
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      DEMO_DATA: ${DEMO_DATA:-true}
     ports:
       - "${APP_PORT:-8080}:8080"
 

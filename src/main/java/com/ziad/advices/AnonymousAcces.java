@@ -9,7 +9,7 @@ import com.ziad.exceptions.AnonymousException;
 @ControllerAdvice
 public class AnonymousAcces {
 	@ExceptionHandler(AnonymousException.class)
-	public ModelAndView surveillerAnonymousAcess(AnonymousException anonymous){
+	public ModelAndView monitorAnonymousAcess(AnonymousException anonymous){
 		ModelAndView model = new ModelAndView("403");
 		model.addObject("exception", anonymous.getMessage());
 		return model;

@@ -9,9 +9,9 @@ import org.springframework.web.servlet.ModelAndView;
 @ControllerAdvice
 public class EntryException {
 	@ExceptionHandler(EntityNotFoundException.class)
-	public ModelAndView surveillerInvalidDatas(EntityNotFoundException exception) {
+	public ModelAndView monitorInvalidDatas(EntityNotFoundException exception) {
 		ModelAndView model = new ModelAndView("403");
-		model.addObject("exception", "Veuillez ne pas modifier l'id");
+		model.addObject("exception", "Veuillez ne pas modify l'id");
 		return model;
 	}
 }*/

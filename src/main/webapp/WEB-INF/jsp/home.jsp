@@ -83,7 +83,7 @@ http://www.tooplate.com/view/2111-pro-line
             <header>
               <h2 class="tm-banner-title">Université moulay ismail</h2>
               <p class="mx-auto tm-banner-subtitle">
-                Ce site web a été réalisé par un éleve genie informatique Bachelor
+                Ce site web a été réalisé by un éleve genie informatique Bachelor
               </p>
             </header>
           </div>

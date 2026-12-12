@@ -16,8 +16,8 @@
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Nom d'element</label><input
-									name="name" id="name" placeholder="Nom d'element" type="text"
+								<label for="name" class="">Name d'element</label><input
+									name="name" id="name" placeholder="Name d'element" type="text"
 									class="form-control">
 							</div>
 						</div>
@@ -25,11 +25,11 @@
 					<div class="form-row">
 						<div class="col-md-12">
 							<div class="position-relative form-group">
-								<label for="professeur_id" class="">Professeur</label> <select
-									name="professeur_id" id="exampleSelect" class="form-control">
-									<c:forEach var="professeur" items="${professeurs}">
-										<option value="${professeur.id_professeur}">
-											${professeur.nom_professeur } ${professeur.prenom_professeur}</option>
+								<label for="professor_id" class="">Professor</label> <select
+									name="professor_id" id="exampleSelect" class="form-control">
+									<c:forEach var="professor" items="${professors}">
+										<option value="${professor.id_professor}">
+											${professor.professor_name } ${professor.professor_firstname}</option>
 									</c:forEach>
 								</select>
 							</div>
@@ -51,16 +51,16 @@
 							</div>
 						</div>
 					</div>
-					<button class="mt-2 btn btn-primary col-md-6" type="submit">Enregistrer</button>
+					<button class="mt-2 btn btn-primary col-md-6" type="submit">Save</button>
 				</form>
 			</div>
 			<div class="main-card mb-3">
 				<div class="card-body">
-					<h5 class="card-title">Liste des modules</h5>
+					<h5 class="card-title">List des modules</h5>
 					<table class="mb-0 table table-striped">
 						<thead>
 							<tr>
-								<th>Nom</th>
+								<th>Name</th>
 								<th>Coefficient</th>
 								<th>Validation</th>
 							</tr>
@@ -70,8 +70,8 @@
 								<tr>
 									<td><a style="color: black"
 										href="/admin/module/profile/${element.module.id_module}/element/modify/${element.id_element}">
-											${element.libelle_element}</a></td>
-									<td style="color: black">${element.coeficient}</td>
+											${element.element_label}</a></td>
+									<td style="color: black">${element.coefficient}</td>
 									<td style="color: black">${element.validation}</td>
 								</tr>
 							</c:forEach>

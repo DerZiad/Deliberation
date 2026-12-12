@@ -9,7 +9,7 @@ import com.ziad.exceptions.DataNotFoundExceptions;
 @ControllerAdvice
 public class DataNotFoundAdvice {
 	@ExceptionHandler(DataNotFoundExceptions.class)
-	public ModelAndView surveillerAnonymousAcess(DataNotFoundExceptions exception){
+	public ModelAndView monitorAnonymousAcess(DataNotFoundExceptions exception){
 		ModelAndView model = new ModelAndView("403");
 		model.addObject("exception", "Sorry No Data found");
 		return model;

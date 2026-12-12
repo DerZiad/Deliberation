@@ -61,7 +61,7 @@
 								</a>
 								<div tabindex="-1" role="menu" aria-hidden="true"
 									class="dropdown-menu dropdown-menu-right">
-									<a href="/gestioncompte" tabindex="0" class="dropdown-item">User
+									<a href="/account" tabindex="0" class="dropdown-item">User
 										Setting</a>
 								</div>
 							</div>

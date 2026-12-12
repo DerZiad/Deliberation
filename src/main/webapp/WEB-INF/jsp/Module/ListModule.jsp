@@ -9,23 +9,23 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Liste des modules</h5>
+				<h5 class="card-title">List des modules</h5>
 				<table class="mb-0 table table-striped">
 					<thead>
 						<tr>
-							<th>Nom</th>
+							<th>Name</th>
 							<th>Filière</th>
-							<th>Semestre</th>
-							<th>Etablissement</th>
+							<th>Semester</th>
+							<th>Institution</th>
 						</tr>
 					</thead>
 					<tbody>
 						<c:forEach var="module" items="${modules}">
 							<tr>
-								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.libelle_module}</a></td>
-								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.semestre.etape.filiere.nom_filiere}</a></td>
-								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.semestre.libelle_semestre}</a></td>
-								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.semestre.etape.filiere.etablissement.nom_etablissement}</a></td>
+								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.module_label}</a></td>
+								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.semester.level.program.program_name}</a></td>
+								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.semester.semester_label}</a></td>
+								<td><a style="color: black" href="/admin/module/profile/${module.id_module}">${module.semester.level.program.institution.institution_name}</a></td>
 							</tr>
 						</c:forEach>
 					</tbody>

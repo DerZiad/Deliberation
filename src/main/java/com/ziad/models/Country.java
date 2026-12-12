@@ -21,10 +21,10 @@ public class Country {
 	private String valueCountry;
 
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "nationality")
-	private List<Etudiant> etudiants = new ArrayList<Etudiant>();
+	private List<Student> students = new ArrayList<Student>();
 
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "nationality")
-	private List<InscriptionEnLigne> inscriptionsEnLigne = new ArrayList<InscriptionEnLigne>();
+	private List<OnlineRegistration> onlineRegistrations = new ArrayList<OnlineRegistration>();
 
 	public Country() {
 
@@ -56,20 +56,20 @@ public class Country {
 		this.valueCountry = valueCountry;
 	}
 
-	public List<Etudiant> getEtudiants() {
-		return etudiants;
+	public List<Student> getStudents() {
+		return students;
 	}
 
-	public void setEtudiants(List<Etudiant> etudiants) {
-		this.etudiants = etudiants;
+	public void setStudents(List<Student> students) {
+		this.students = students;
 	}
 
-	public List<InscriptionEnLigne> getInscriptionsEnLigne() {
-		return inscriptionsEnLigne;
+	public List<OnlineRegistration> getOnlineRegistrations() {
+		return onlineRegistrations;
 	}
 
-	public void setInscriptionsEnLigne(List<InscriptionEnLigne> inscriptionsEnLigne) {
-		this.inscriptionsEnLigne = inscriptionsEnLigne;
+	public void setOnlineRegistrations(List<OnlineRegistration> onlineRegistrations) {
+		this.onlineRegistrations = onlineRegistrations;
 	}
 
 }

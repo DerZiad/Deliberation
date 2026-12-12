@@ -12,7 +12,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
-import com.ziad.enums.MonRole;
+import com.ziad.enums.AppRole;
 
 @Entity
 @Table(name = "user")
@@ -101,7 +101,7 @@ public class User implements Serializable{
 		this.roles = roles;
 	}
 
-	public void addRole(MonRole role) {
+	public void addRole(AppRole role) {
 		if (roles.length() == 0) {
 			roles = role.getRole();
 		} else {
@@ -121,20 +121,20 @@ public class User implements Serializable{
 		return getRoleList().contains("ADMIN");
 	}
 	
-	public boolean isResponsableFiliere() {
-		return getRoleList().contains("RESPONSABLEFILIERE");
+	public boolean isProgramHead() {
+		return getRoleList().contains("PROGRAM_HEAD");
 	}
 	
-	public boolean isResponsableModule() {
-		return getRoleList().contains("RESPONSABLEMODULE");
+	public boolean isModuleHead() {
+		return getRoleList().contains("MODULE_HEAD");
 	}
 	
-	public boolean isProfesseur() {
+	public boolean isProfessor() {
 		return getRoleList().contains("PROF");
 	}
 	
 	public boolean isStudent() {
-		return getRoleList().contains("ETUDIANT");
+		return getRoleList().contains("STUDENT");
 	}
 	
 }

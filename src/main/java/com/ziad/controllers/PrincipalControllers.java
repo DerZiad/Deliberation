@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.ziad.enums.MonRole;
+import com.ziad.enums.AppRole;
 import com.ziad.exceptions.AnonymousException;
 
 @Controller
@@ -31,10 +31,10 @@ public class PrincipalControllers {
 			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 			AnonymousException.isAnonymous(authentication);
 			Collection<? extends GrantedAuthority> autorities = authentication.getAuthorities();
-			for (MonRole role : MonRole.values()) {
+			for (AppRole role : AppRole.values()) {
 				if (autorities.contains(new SimpleGrantedAuthority("ROLE_" + role.getRole()))) {
-					System.out.println("redirect:" + role.getEspace());
-					model = new ModelAndView("redirect:" + role.getEspace());
+					System.out.println("redirect:" + role.getSpace());
+					model = new ModelAndView("redirect:" + role.getSpace());
 				}
 			}
 		} catch (AnonymousException e) {

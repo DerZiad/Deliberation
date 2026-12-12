@@ -32,7 +32,7 @@
 
       function drawChart() {
         var data = google.visualization.arrayToDataTable([
-          ['Filières', 'validé', 'rattrapage', 'Non validé'],
+          ['Filières', 'validé', 'retake', 'Non validé'],
           ['BGI', 1000, 400, 200],
           ['BGB', 1170, 460, 250],
           ['BCA', 660, 1120, 300],
@@ -41,8 +41,8 @@
 
         var options = {
           chart: {
-            title: 'Statistique des etudiants',
-            subtitle: 'Validé, ratrappage et non validé pour cette periode',
+            title: 'Statistique des students',
+            subtitle: 'Validé, retake et non validé pour cette periode',
           }
         };
 

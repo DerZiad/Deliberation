@@ -11,33 +11,33 @@
 		<div class="main-card mb-3 card">
 			<div class="card-body">
 				<h5 class="card-title">Création d'un module</h5>
-				<form class="" action="/admin/module/creer" method="POST">
+				<form class="" action="/admin/module/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Nom du module</label><input
-									name="name" id="name" placeholder="Nom du module" type="text"
+								<label for="name" class="">Name du module</label><input
+									name="name" id="name" placeholder="Name du module" type="text"
 									class="form-control">
 							</div>
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="etablissement_id" class="">Etablissement</label> <select
-									name="etablissement_id" id="exampleSelect" class="form-control">
+								<label for="institution_id" class="">Institution</label> <select
+									name="institution_id" id="exampleSelect" class="form-control">
 								</select>
 							</div>
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="filiere_id" class="">Filiere</label> <select
-									name="filiere_id" id="exampleSelect" class="form-control">
+								<label for="program_id" class="">Program</label> <select
+									name="program_id" id="exampleSelect" class="form-control">
 								</select>
 							</div>
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="etape_id" class="">Etape</label> <select
-									name="etape_id" id="exampleSelect" class="form-control">
+								<label for="level_id" class="">Level</label> <select
+									name="level_id" id="exampleSelect" class="form-control">
 								</select>
 							</div>
 						</div>
@@ -45,8 +45,8 @@
 
 					<div class="form-row">
 						<div class="position-relative form-group">
-							<label for="semestre_id" class="">Semestre</label> <select
-								name="semestre_id" id="exampleSelect" class="form-control">
+							<label for="semester_id" class="">Semester</label> <select
+								name="semester_id" id="exampleSelect" class="form-control">
 							</select>
 						</div>
 					</div>
@@ -54,12 +54,12 @@
 					<div class="form-row">
 						<div class="col-md-12">
 							<div class="position-relative form-group">
-								<label for="professeur_id" class="">Professeur
-									résponsable:</label> <select name="professeur_id" id="exampleSelect"
+								<label for="professor_id" class="">Professor
+									résponsable:</label> <select name="professor_id" id="exampleSelect"
 									class="form-control">
-									<c:forEach var="professeur" items="${professeurs }">
-										<option value="${professeur.id_professeur}">
-											${professeur.nom_professeur } ${professeur.prenom_professeur}</option>
+									<c:forEach var="professor" items="${professors }">
+										<option value="${professor.id_professor}">
+											${professor.professor_name } ${professor.professor_firstname}</option>
 									</c:forEach>
 								</select>
 							</div>
@@ -70,7 +70,7 @@
 									<input type="checkbox" class="form-check-input"
 										id="composotionmodule" name="checktheelement" value="1">
 									<label class="form-check-label" for="composotionmodule">Module
-										se compose d'un seul element</label>
+										se composed d'un single element</label>
 								</div>
 							</div>
 						</div>
@@ -80,67 +80,67 @@
 			</div>
 		</div>
 		<script>
-var semestres = JSON.parse('${semestresjson}');
-var etapes = JSON.parse('${etapesjson}');
-var filieres = JSON.parse('${filieresjson}');
-var etablissement = JSON.parse('${etablissementjson}');
+var semesters = JSON.parse('${semestersJson}');
+var levels = JSON.parse('${levelsJson}');
+var programs = JSON.parse('${programsJson}');
+var institution = JSON.parse('${institutionJson}');
 jQuery(document).ready(function(){
-	$('select[name=etablissement_id]').change(function(){
-		filterFiliere();
+	$('select[name=institution_id]').change(function(){
+		filterProgram();
 	});
-	$('select[name=filiere_id]').change(function(){
-		filterEtape();
+	$('select[name=program_id]').change(function(){
+		filterLevel();
 	});
-	$('select[name=etape_id]').change(function(){
-		filterSemestre();
+	$('select[name=level_id]').change(function(){
+		filterSemester();
 	});
 	
-	filterEtablissement();
+	filterInstitution();
 });
 
-function filterSemestre(){
-	var id_etape = $('select[name=etape_id]').val();
-	var chsemestre = "";
-	for(let i=0;i<semestres.length;i++){
-		if(semestres[i].id_etape == id_etape){
-			chsemestre = chsemestre + '<option value="' + semestres[i].id_semestre + '">' + semestres[i].libelle_semestre + '</option>';
+function filterSemester(){
+	var id_level = $('select[name=level_id]').val();
+	var chSemester = "";
+	for(let i=0;i<semesters.length;i++){
+		if(semesters[i].id_level == id_level){
+			chSemester = chSemester + '<option value="' + semesters[i].id_semester + '">' + semesters[i].semester_label + '</option>';
 		}
 	}
 
-	$('select[name=semestre_id').html(chsemestre);
+	$('select[name=semester_id').html(chSemester);
 }
 
-function filterEtape(){
-	var id_filiere = $('select[name=filiere_id]').val();
-	var chetape = "";
-	for (var i =0; i < etapes.length;i++){
-		if(etapes[i].id_filiere == id_filiere){
-			chetape = chetape + '<option value="' + etapes[i].id_etape + '">' + etapes[i].libelle_etape + '</option>';
+function filterLevel(){
+	var id_program = $('select[name=program_id]').val();
+	var chLevel = "";
+	for (var i =0; i < levels.length;i++){
+		if(levels[i].id_program == id_program){
+			chLevel = chLevel + '<option value="' + levels[i].id_level + '">' + levels[i].level_label + '</option>';
 		}
 	}
-	$('select[name=etape_id').html(chetape);
-	filterSemestre();
+	$('select[name=level_id').html(chLevel);
+	filterSemester();
 }
 
-function filterFiliere(){
-	var id_etablissement = $('select[name=etablissement_id]').val();
-	var chfiliere = "";
-	for (var i =0; i < filieres.length;i++){
-		if(filieres[i].id_etablissement == id_etablissement){
-			chfiliere = chfiliere + '<option value="' + filieres[i].id_filiere + '">' + filieres[i].libelle_filiere + '</option>';
+function filterProgram(){
+	var id_institution = $('select[name=institution_id]').val();
+	var chProgram = "";
+	for (var i =0; i < programs.length;i++){
+		if(programs[i].id_institution == id_institution){
+			chProgram = chProgram + '<option value="' + programs[i].id_program + '">' + programs[i].program_label + '</option>';
 		}
 	}
-	$('select[name=filiere_id').html(chfiliere);
-	filterEtape();
+	$('select[name=program_id').html(chProgram);
+	filterLevel();
 }
 
-function filterEtablissement(){
-	var chetablissement = "";
-	for (var i =0; i < etablissement.length;i++){
-		chetablissement = chetablissement + '<option value="' + etablissement[i].id_etablissement + '">' + etablissement[i].nom_etablissement + '</option>';
+function filterInstitution(){
+	var chInstitution = "";
+	for (var i =0; i < institution.length;i++){
+		chInstitution = chInstitution + '<option value="' + institution[i].id_institution + '">' + institution[i].institution_name + '</option>';
 	}
-	$('select[name=etablissement_id').html(chetablissement);
-	filterFiliere();
+	$('select[name=institution_id').html(chInstitution);
+	filterProgram();
 }
 
 		

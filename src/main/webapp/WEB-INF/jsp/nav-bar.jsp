@@ -43,18 +43,18 @@
 				</a></li>
 
 				<li><a href="#" aria-expanded="false"> <i
-						class="metismenu-icon pe-7s-id"></i> Etablissements <i
+						class="metismenu-icon pe-7s-id"></i> Institutions <i
 						class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
 				</a>
 					<ul class="mm-collapse" style="height: 7.04px;">
-						<li><a href="/admin/etablissement/creer"
-							class="${EtablissementCreate}"> <i
-								class="metismenu-icon pe-7s-add-user"></i>Ajouter un
-								etablissement
+						<li><a href="/admin/institution/create"
+							class="${InstitutionCreate}"> <i
+								class="metismenu-icon pe-7s-add-user"></i>Add un
+								institution
 						</a></li>
-						<li><a href="/admin/etablissement/liste"
-							class="${listEtablissement}"> <i
-								class="metismenu-icon pe-7s-menu"></i>Liste des etablissements
+						<li><a href="/admin/institution/list"
+							class="${listInstitution}"> <i
+								class="metismenu-icon pe-7s-menu"></i>List des institutions
 						</a></li>
 					</ul></li>
 				<li><a href="#" aria-expanded="false"> <i
@@ -62,25 +62,25 @@
 						class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
 				</a>
 					<ul class="mm-collapse" style="height: 7.04px;">
-						<li><a href="/admin/filiere/creer" class="${FiliereCreate}">
-								<i class="metismenu-icon pe-7s-add-user"></i>Ajouter une filière
+						<li><a href="/admin/program/create" class="${ProgramCreate}">
+								<i class="metismenu-icon pe-7s-add-user"></i>Add une filière
 						</a></li>
-						<li><a href="/admin/filiere/liste" class="${listFiliere}">
-								<i class="metismenu-icon pe-7s-menu"></i>Liste des filières
+						<li><a href="/admin/program/list" class="${listProgram}">
+								<i class="metismenu-icon pe-7s-menu"></i>List des filières
 						</a></li>
 					</ul></li>
 				<li><a href="#" aria-expanded="false"> <i
-						class="metismenu-icon pe-7s-id"></i> Professeurs <i
+						class="metismenu-icon pe-7s-id"></i> Professors <i
 						class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
 				</a>
 					<ul class="mm-collapse" style="height: 7.04px;">
-						<li><a href="/admin/professeur/creer"
-							class="${ProfesseurCreate}"> <i
-								class="metismenu-icon pe-7s-add-user"></i>Ajouter un Professeur
+						<li><a href="/admin/professor/create"
+							class="${ProfessorCreate}"> <i
+								class="metismenu-icon pe-7s-add-user"></i>Add un Professor
 						</a></li>
-						<li><a href="/admin/professeur/liste"
-							class="${listProfesseur}"> <i
-								class="metismenu-icon pe-7s-menu"></i>Liste des Professeurs
+						<li><a href="/admin/professor/list"
+							class="${listProfessor}"> <i
+								class="metismenu-icon pe-7s-menu"></i>List des Professors
 						</a></li>
 					</ul></li>
 				<li><a href="#" aria-expanded="false"> <i
@@ -88,35 +88,35 @@
 						class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
 				</a>
 					<ul class="mm-collapse" style="height: 7.04px;">
-						<li><a href="/admin/module/creer" class="${ModuleCreate}">
+						<li><a href="/admin/module/create" class="${ModuleCreate}">
 								<i class="metismenu-icon pe-7s-add-user"></i>Créer un Module
 						</a></li>
-						<li><a href="/admin/module/liste" class="${listModule}">
-								<i class="metismenu-icon pe-7s-menu"></i>Liste des Modules
+						<li><a href="/admin/module/list" class="${listModule}">
+								<i class="metismenu-icon pe-7s-menu"></i>List des Modules
 						</a></li>
 					</ul></li>
 				<li><a href="/admin/student/list" class="${listStudent}"> <i
-						class="metismenu-icon pe-7s-study"></i> Liste des étudiants
+						class="metismenu-icon pe-7s-study"></i> List des étudiants
 				</a></li>
 
 				<li><a href="#" aria-expanded="false"> <i
-						class="metismenu-icon pe-7s-id"></i> Inscription Administrative <i
+						class="metismenu-icon pe-7s-id"></i> Enrollment Administrative <i
 						class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
 				</a>
 					<ul class="mm-collapse" style="height: 7.04px;">
 
-						<li><a href="/admin/inscriptionenligne/list"
-							class="${InscriptionAdministrative}"> <i
-								class="metismenu-icon pe-7s-add-user"></i>Ajouter I.
+						<li><a href="/admin/onlineRegistration/list"
+							class="${AdministrativeEnrollment}"> <i
+								class="metismenu-icon pe-7s-add-user"></i>Add I.
 								Administrative
 						</a></li>
 						<li><a
-							href="/admin/inscription/ListInscriptionAdministrative"
-							class="${listAdministartive}"> <i
-								class="metismenu-icon pe-7s-menu"></i> Listes I. Administratives
+							href="/admin/enrollment/ListAdministrativeEnrollment"
+							class="${listAdministrative}"> <i
+								class="metismenu-icon pe-7s-menu"></i> Lists I. Administrative
 						</a></li>
-						<li><a href="/admin/inscription/uploadinscription"
-							class="${InscriptionAdministrativen}"> <i
+						<li><a href="/admin/enrollment/uploadEnrollment"
+							class="${EnrollmentAdministrativen}"> <i
 								class="metismenu-icon pe-7s-add-user"></i>Upload
 								I.Administrative
 						</a></li>
@@ -136,33 +136,33 @@
 							class="${importdelib}"> <i
 								class="metismenu-icon pe-7s-graph3"></i> Deliberation de module
 						</a></li>
-						<li><a href="/delib/deliberationsemestre"
+						<li><a href="/delib/deliberationSemester"
 							class="${importdelib}"> <i
 								class="metismenu-icon pe-7s-graph3"></i> Deliberation de
-								semestre
+								semester
 						</a></li>
-						<li><a href="/delib/deliberationetape" class="${importdelib}">
+						<li><a href="/delib/deliberationLevel" class="${importdelib}">
 								<i class="metismenu-icon pe-7s-graph3"></i> Deliberation de
-								etape
+								level
 						</a></li>
 
-						<li><a href="/gestionnote" class="${importdelib}"> <i
-								class="metismenu-icon pe-7s-graph3"></i> Modification des notes
+						<li><a href="/gradeManagement" class="${importdelib}"> <i
+								class="metismenu-icon pe-7s-graph3"></i> Modification des grades
 						</a></li>
-						<li><a href="/delib/listerDelib" class="${importdelib}">
-								<i class="metismenu-icon pe-7s-graph3"></i> Listes des
+						<li><a href="/delib/listDelib" class="${importdelib}">
+								<i class="metismenu-icon pe-7s-graph3"></i> Lists des
 								deliberations
 						</a></li>
-						<li><a href="/gestionnote/addnote" class="${importdelib}">
-								<i class="metismenu-icon pe-7s-graph3"></i> Liste Etudiant Par Module
+						<li><a href="/gradeManagement/addnote" class="${importdelib}">
+								<i class="metismenu-icon pe-7s-graph3"></i> List Student By Module
 						</a></li>
-						<li><a href="/gestionnote/ajouter" class="${importdelib}">
-								<i class="metismenu-icon pe-7s-graph3"></i> Ajouter Module
+						<li><a href="/gradeManagement/add" class="${importdelib}">
+								<i class="metismenu-icon pe-7s-graph3"></i> Add Module
 						</a></li>
 
 					</ul></li>
-				<li><a href="/admin/historique" class=""> <i
-						class="metismenu-icon pe-7s-graph3"></i> Historique
+				<li><a href="/admin/history" class=""> <i
+						class="metismenu-icon pe-7s-graph3"></i> History
 				</a></li>
 				<li><a href="/logout" class=""> <i
 						class="metismenu-icon pe-7s-graph3"></i> Se déconnecter
