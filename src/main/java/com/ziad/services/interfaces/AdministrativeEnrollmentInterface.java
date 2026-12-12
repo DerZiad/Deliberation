@@ -33,7 +33,7 @@ public interface AdministrativeEnrollmentInterface {
 			String birth_place, String city, String province, Integer bac_year, String bac_type, String mention,
 			String high_school, String bac_place, String academy, String date_pre_enrollment,
 			String date_valid_enrollment, Long id_student, Long id_program, MultipartFile photo, MultipartFile bac,
-			MultipartFile transcript_grade, MultipartFile acte_de_birth, MultipartFile cin, Long id_academic_year)
+			MultipartFile transcript_grade, MultipartFile birth_certificate_document, MultipartFile cin, Long id_academic_year)
 			throws IOException;
 
 	public ArrayList<Object> getAdministrativeEnrollment(Long id_program, Long id_student)

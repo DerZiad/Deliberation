@@ -10,14 +10,14 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Création d'une Level</h5>
+				<h5 class="card-title">New level</h5>
 				<form class=""
 					action="/admin/program/profile/${program.id_program}/levels/create"
 					method="POST">
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Label level</label><input
+								<label for="name" class="">Level label</label><input
 									name="level_label" id="name" placeholder="" type="text"
 									class="form-control">
 							</div>
@@ -31,14 +31,14 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Je diplome l'level</label><input
+								<label for="name" class="">Graduating level</label><input
 									name="graduation" id="name" placeholder="" type="checkbox" value="1"
 									class="form-check">
 							</div>
 						</div>
 					</div>
 
-					<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-12" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

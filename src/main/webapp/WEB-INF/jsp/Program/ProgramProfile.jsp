@@ -13,24 +13,23 @@
 				<div class="main-card mb-3 card">
 					<div class="card-body">
 						<a href="/admin/program/profile/${program.id_program }/levels"><button
-								class="mb-2 mr-2 btn btn-warning btn-block">Les étapes
-								de la programs</button></a>
+								class="mb-2 mr-2 btn btn-warning btn-block">Program levels</button></a>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification</h5>
+						<h5 class="card-title">Edit details</h5>
 						<form action="/admin/program/profile/${program.id_program}"
 							method="POST">
 							<div class="position-relative form-group">
 								<label for="name" class="">Name: </label><input name="name"
-									id="name" placeholder="Name de la filière" type="text"
+									id="name" placeholder="Name" type="text"
 									class="form-control" value="${program.program_name }">
 							</div>
 							<div class="position-relative form-group">
-								<label for="name" class="">Établissement: </label> <select
+								<label for="name" class="">Institution</label> <select
 									name="institution_id" id="exampleSelect" class="form-control">
 									<c:forEach var="institution" items="${institutions}">
 										<option value="${institution.id_institution}"
@@ -41,7 +40,7 @@
 							</div>
 							<div class="col-md-6">
 								<div class="position-relative form-group">
-									<label for="name" class="">Head program</label> <select
+									<label for="name" class="">Program head</label> <select
 										name="professor" id="exampleSelect" class="form-control">
 										<c:forEach var="professor" items="${professors}">
 											<option value="${professor.id_professor }">${professor.professor_name }
@@ -51,12 +50,11 @@
 								</div>
 							</div>
 							<div class="position-relative form-group">
-								<label for="semester_number" class="">Number de
-									semesters: </label><input name="semester_number" id="semester_number"
-									placeholder="Number de semesters" type="number"
+								<label for="semester_number" class="">Number of semesters: </label><input name="semester_number" id="semester_number"
+									placeholder="Number of semesters" type="number"
 									class="form-control" value="${semester_number }">
 							</div>
-							<button class="mt-1 btn btn-primary" type="submit">Modify</button>
+							<button class="mt-1 btn btn-primary" type="submit">Save changes</button>
 							<button class="mt-1 btn btn-danger"
 								formaction="/admin/program/delete/${program.id_program}"
 								formmethod="POST">Delete</button>

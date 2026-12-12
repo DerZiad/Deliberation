@@ -19,7 +19,7 @@ import com.ziad.models.compositeid.ComposedPedagogicalEnrollment;
  * 
  * 
  * 
- *    Class associative entre student et module qui contient ses grades
+ *    Join entity between a student and an element, holding the grades
  * 
  * 
  * 

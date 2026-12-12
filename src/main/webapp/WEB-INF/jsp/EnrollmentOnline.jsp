@@ -10,10 +10,10 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des enrollments en lignes</h5>				
+				<h5 class="card-title">Online registrations</h5>				
 				<div class="row">
 					<div class="col-md-12">
-						<label>Display que les enrollments acceptées</label>
+						<label>Show accepted registrations only</label>
 						<input type="checkbox" id="filtercheck" name="accept" value="1"/>	
 					</div>
 				</div>				
@@ -22,15 +22,15 @@
 						<tr>
 							<th class="th-sm">CNE</th>
 							<th class="th-sm">Name</th>
-							<th class="th-sm">Prénom</th>
-							<th class="th-sm">Sexe</th>
-							<th class="th-sm">Nationalité</th>
-							<th class="th-sm">Date de birth</th>
-							<th class="th-sm">Type du Bac</th>
+							<th class="th-sm">First name</th>
+							<th class="th-sm">Gender</th>
+							<th class="th-sm">Nationality</th>
+							<th class="th-sm">Date of birth</th>
+							<th class="th-sm">Baccalaureate type</th>
 							<th class="th-sm">Mention</th>
 							<th class="th-sm">Institution</th>
-							<th class="th-sm">Accepté</th>
-							<th class="th-sm">Enrollment Administrative</th>
+							<th class="th-sm">Accepted</th>
+							<th class="th-sm">Administrative enrollment</th>
 							<th class="th-sm">Action</th>
 						</tr>
 					</thead>
@@ -73,7 +73,7 @@ function filter(){
 				string = string + '<td><a style="color: black" href="#">' + enrollmentsJson[i].bac_type + '</a></td>';
 				string = string + '<td><a style="color: black" href="#">' + enrollmentsJson[i].mention + '</a></td>';
 				string = string + '<td><a style="color: black" href="#">' + enrollmentsJson[i].institution + '</a></td>';
-				string = string + '<td style="color: black">Accepté</td>';
+				string = string + '<td style="color: black">Accepted</td>';
 				string = string + '<td><a href="/admin/enrollment/AdministrativeEnrollment/' + enrollmentsJson[i].id_online_registration + '" style="font-size: 20px;"><i class="fas fa-plus-square" aria-hidden="true" title="edit"></i></a></td>';
 			}
 		}else{
@@ -89,9 +89,9 @@ function filter(){
 				
 				string = string + '<td style="color: black">';
 				if(enrollmentsJson[i].acceptedByAdmin == 1){
-					string = string + 'Accepté</td>';
+					string = string + 'Accepted</td>';
 				}else{
-					string = string + 'Non accepté</td>'
+					string = string + 'Not accepted</td>'
 				}
 				string = string + '<td><a href="/admin/enrollment/AdministrativeEnrollment/' + enrollmentsJson[i].id_online_registration + '" style="font-size: 20px;"><i class="fas fa-plus-square" aria-hidden="true" title="edit"></i></a></td>';
 				if(enrollmentsJson[i].acceptedByAdmin == 0){

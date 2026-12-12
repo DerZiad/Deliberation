@@ -9,7 +9,7 @@
 	<layout:put block="content" type="REPLACE">
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Histories</h5>
+				<h5 class="card-title">Activity log</h5>
 					<div class="col-md-6">
 						<div class="position-relative form-group">
 							<a class="btn btn-success" href="/admin/history/clear">Clear</a>

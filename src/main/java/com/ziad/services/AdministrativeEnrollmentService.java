@@ -147,11 +147,11 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 		student.setRegistration_date(onlineRegistration.getRegistration_date());
 		student.setEmail(onlineRegistration.getEmail());
 		/**
-		 * Créeation de l'user
+		 * Create the user account
 		 */
 		User user = new User();
 		user.setUsername(student.getEmail());
-		// On met le mot de passe son firstname pour le change apres
+		// The initial password is the first name; the student changes it later
 		user.setPassword(passwordEncoder.encode(onlineRegistration.getLast_name_fr().toLowerCase()));
 		user.setActive(1);
 		user.addRole(AppRole.ROLE_STUDENT);
@@ -193,7 +193,7 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 
 		onlineRegistrationRepository.delete(onlineRegistration);
 
-		String body = "Vous avez été bien enrolled administrativement, le account de Déliberation \n Username :"
+		String body = "Your administrative enrollment is complete. Your Deliberation account:\n Username: "
 				+ administrative_enrollment.getStudent().getUser().getUsername() + "\n Password :"
 				+ administrative_enrollment.getStudent().getLast_name_fr().toLowerCase();
 
@@ -203,7 +203,7 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 		mailer.sendEmail(htmlmessage);
 
 		/*
-		 * Enrollment pédagogique automatique
+		 * Pedagogical enrollment automatique
 		 */
 		List<Level> levels = program.getLevels();
 		Level firststep = levels.get(0);
@@ -286,8 +286,8 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 				Double scholarship = row.getCell(5).getNumericCellValue();
 
 				/***
-				 * Recherche la program , j'utilise pas de jointure car l'user peut
-				 * entrer la lettre de la program en lowercase
+				 * Look up the program without a join, because the user may
+				 * type the program name in lowercase
 				 */
 				List<Program> programs = programRepository.findAll();
 				List<Program> programs_filtered = programs.stream()
@@ -296,7 +296,7 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 				Program programObject = programs_filtered.get(0);
 
 				/**
-				 * Meme chose pour enrollment en ligne et year academic
+				 * Same for the online registration and academic year
 				 */
 				List<OnlineRegistration> online_registrations = onlineRegistrationRepository.findAll();
 				List<OnlineRegistration> online_registrations_filtered = online_registrations.stream()
@@ -346,11 +346,11 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 				student.setRegistration_date(enrollmentEnLigneObject.getRegistration_date());
 				student.setEmail(enrollmentEnLigneObject.getEmail());
 				/**
-				 * Créeation de l'user
+				 * Create the user account
 				 */
 				User user = new User();
 				user.setUsername(student.getEmail());
-				// On met le mot de passe son firstname pour le change apres
+				// The initial password is the first name; the student changes it later
 				user.setPassword(passwordEncoder.encode(enrollmentEnLigneObject.getLast_name_fr().toLowerCase()));
 				user.setActive(1);
 				user.addRole(AppRole.ROLE_STUDENT);
@@ -372,7 +372,7 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 				administrativeEnrollment.save(administrative_enrollment);
 
 				/*
-				 * Enrollment pédagogique automatique
+				 * Pedagogical enrollment automatique
 				 */
 				List<Level> levels = programObject.getLevels();
 				Level firststep = levels.get(0);
@@ -393,12 +393,12 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 				}
 
 			} catch (IndexOutOfBoundsException e) {
-				errors.add("Votre file ne respecte pas le format des élements");
+				errors.add("The file does not follow the expected column format");
 				break;
 			} catch (FormatReaderException e1) {
 				errors.add(e1.getMessage());
 			} catch (NumberFormatException e2) {
-				errors.add("La scholarship doit être 1 ou 0");
+				errors.add("Scholarship must be 1 or 0");
 			}
 		}
 		return errors;
@@ -407,12 +407,12 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 	private Integer convertYear(String year) throws FormatReaderException {
 		Integer indexofslash = year.indexOf("/");
 		if (indexofslash == -1)
-			throw new FormatReaderException("Le format de la date est aaaa/aaaa");
+			throw new FormatReaderException("The academic year format is yyyy/yyyy");
 		Integer first_part = null;
 		try {
 			first_part = Integer.parseInt(year.substring(0, indexofslash));
 		} catch (NumberFormatException e) {
-			throw new FormatReaderException("La date doit être un entier");
+			throw new FormatReaderException("The year must be a whole number");
 		}
 		return first_part;
 	}
@@ -450,7 +450,7 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 			String birth_place, String city, String province, Integer bac_year, String bac_type, String mention,
 			String high_school, String bac_place, String academy, String date_pre_enrollment,
 			String date_valid_enrollment, Long id_student, Long id_program, MultipartFile photo, MultipartFile bac,
-			MultipartFile transcript_grade, MultipartFile acte_de_birth, MultipartFile cin, Long id_academic_year)
+			MultipartFile transcript_grade, MultipartFile birth_certificate_document, MultipartFile cin, Long id_academic_year)
 			throws IOException {
 		Student student = studentRepository.getOne(id_student);
 		Program program = programRepository.getOne(id_program);
@@ -466,8 +466,8 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 		if (!bac.isEmpty()) {
 			administrative_enrollment.setBac(bac.getBytes());
 		}
-		if (!acte_de_birth.isEmpty()) {
-			administrative_enrollment.setBirth_certificate(acte_de_birth.getBytes());
+		if (!birth_certificate_document.isEmpty()) {
+			administrative_enrollment.setBirth_certificate(birth_certificate_document.getBytes());
 		}
 		if (!transcript_grade.isEmpty()) {
 			administrative_enrollment.setTranscript(transcript_grade.getBytes());
@@ -508,8 +508,8 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 		
 		administrative_enrollment_repository.save(administrative_enrollment);
 		historyRepository.save(new History(
-				"documents de l'étudiant " + administrative_enrollment.getStudent().getFirst_name_fr() + " "
-						+ administrative_enrollment.getStudent().getLast_name_fr() + " modifié à l'administration",
+				"documents of student " + administrative_enrollment.getStudent().getFirst_name_fr() + " "
+						+ administrative_enrollment.getStudent().getLast_name_fr() + " updated by the administration",
 				new java.util.Date()));
 
 	}
@@ -517,14 +517,8 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 	@SuppressWarnings({ "deprecation", "unused" })
 	private Date convertDate(String dateString) throws EntityNotFoundException {
 		try {
-			Date date = new Date();
-			String year = dateString.substring(0, 4);
-			String month = dateString.substring(5, 7);
-			String day = dateString.substring(8, 10);
-			date.setYear(Integer.parseInt(year));
-			date.setMonth(Integer.parseInt(month));
-			date.setDate(Integer.parseInt(day));
-			return date;
+			java.time.LocalDate day = java.time.LocalDate.parse(dateString.substring(0, 10));
+			return Date.from(day.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
 		} catch (Exception e) {
 			throw new EntityNotFoundException();
 		}

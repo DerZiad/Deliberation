@@ -11,7 +11,7 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Enrollment Administrative de l'Student</h5>
+				<h5 class="card-title">Administrative enrollment</h5>
 			<form action="/admin/enrollment/uploadEnrollment" method="post" enctype="multipart/form-data">					
 
 					
@@ -19,14 +19,15 @@
 					
 					<div class="form-row">
 						
-						<div class="col-md-3">
+						<div class="col-md-8">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Inserer file</label><input name="excel" id="file" type="file" class="form-control-file">
+								<label for="file" class="">Excel file</label><input name="excel" id="file" type="file" accept=".xlsx" class="form-control-file">
+								<p class="form-hint">Columns: academic year (yyyy/yyyy), Massar code, first name, last name, program, scholarship (1 or 0). Each row must match an online registration. <a href="/samples/administrative-enrollment-sample.xlsx" download>Download a sample file</a>.</p>
 							</div>
 						</div>
 					</div>
 						
-					<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-12" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

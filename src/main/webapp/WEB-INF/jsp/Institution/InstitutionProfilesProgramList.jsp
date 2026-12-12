@@ -9,7 +9,7 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des programs de l'établissement: ${institution.institution_name}</h5>
+				<h5 class="card-title">Programs of ${institution.institution_name}</h5>
 				<table class="mb-0 table table-striped">
 					<thead>
 						<tr>

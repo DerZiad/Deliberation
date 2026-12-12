@@ -10,7 +10,7 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Création d'une filière</h5>
+				<h5 class="card-title">New program</h5>
 				<form class="" action="/admin/program/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">
@@ -22,7 +22,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Établissement</label>
+								<label for="name" class="">Institution</label>
 								<select name="institution" id="exampleSelect" class="form-control">
 									<c:forEach var="institution" items="${institutions}">
 										<option value="${institution.id_institution }">${institution.institution_name }</option>
@@ -32,7 +32,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Head program</label>
+								<label for="name" class="">Program head</label>
 								<select name="professor" id="exampleSelect" class="form-control">
 									<c:forEach var="professor" items="${professors}">
 										<option value="${professor.id_professor }">${professor.professor_name } ${professor.professor_firstname }</option>
@@ -42,14 +42,14 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="semester_number" class="">Number de semesters</label>
+								<label for="semester_number" class="">Number of semesters</label>
 								<input name="semester_number" id="semester_number" placeholder=""
 									type="number" min="1" class="form-control">
 							</div>
 						</div>
 					</div>
 
-					<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-12" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

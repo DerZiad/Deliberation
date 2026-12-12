@@ -36,7 +36,7 @@ public class PDFExport {
 
 	private Document document;
 
-	private final static String BACHELOR_LINK_LOGO = "logo.png";
+	private final static java.net.URL BACHELOR_LINK_LOGO = PDFExport.class.getResource("/pdf/logo.png");
 
 	public PDFExport(HttpServletResponse response, String filename) throws DocumentException, IOException {
 		response.setContentType("application/pdf");
@@ -56,8 +56,9 @@ public class PDFExport {
 	public void generatePvLevel(List<LevelGrade> lists, Level level)
 			throws DocumentException, MalformedURLException, IOException {
 
-		document.addTitle("Deliberation pour " + level.getLevel_label());
+		document.addTitle("Deliberation for " + level.getLevel_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
+		img.scaleAbsolute(48, 48);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -65,7 +66,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -83,7 +84,7 @@ public class PDFExport {
 
 		Paragraph paragHead = new Paragraph();
 		paragHead.setSpacingBefore(14);
-		Phrase phrase11 = new Phrase("Head de program :");
+		Phrase phrase11 = new Phrase("Program head:");
 		phrase11.setFont(valueText);
 
 		Phrase phrase22 = new Phrase(level.getProgram().getProgram_head().getProfessor_name() + " "
@@ -128,7 +129,7 @@ public class PDFExport {
 		table.addCell(nameCell);
 
 		PdfPCell firstnameCell = new PdfPCell();
-		Phrase firstnamePhrase = new Phrase("Firstname");
+		Phrase firstnamePhrase = new Phrase("First name");
 		firstnamePhrase.setFont(simpleText);
 		firstnameCell.setPhrase(firstnamePhrase);
 		firstnameCell.setBackgroundColor(Color.YELLOW);
@@ -155,7 +156,7 @@ public class PDFExport {
 		table.addCell(stateCell);
 
 		/***
-		 * Fill tableau
+		 * Fill the table
 		 */
 		for (LevelGrade grade : lists) {
 			PdfPCell massarCell1 = new PdfPCell();
@@ -216,8 +217,9 @@ public class PDFExport {
 	public void generatePvModule(List<ModuleGrade> lists, CourseModule module)
 			throws DocumentException, MalformedURLException, IOException {
 
-		document.addTitle("Deliberation pour " + module.getModule_label());
+		document.addTitle("Deliberation for " + module.getModule_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
+		img.scaleAbsolute(48, 48);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -225,7 +227,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -243,7 +245,7 @@ public class PDFExport {
 
 		Paragraph paragHead = new Paragraph();
 		paragHead.setSpacingBefore(14);
-		Phrase phrase11 = new Phrase("Head de module :");
+		Phrase phrase11 = new Phrase("Module head:");
 		phrase11.setFont(valueText);
 
 		Phrase phrase22 = new Phrase(module.getModule_head().getProfessor_name() + " "
@@ -288,7 +290,7 @@ public class PDFExport {
 		table.addCell(nameCell);
 
 		PdfPCell firstnameCell = new PdfPCell();
-		Phrase firstnamePhrase = new Phrase("Firstname");
+		Phrase firstnamePhrase = new Phrase("First name");
 		firstnamePhrase.setFont(simpleText);
 		firstnameCell.setPhrase(firstnamePhrase);
 		firstnameCell.setBackgroundColor(Color.YELLOW);
@@ -315,7 +317,7 @@ public class PDFExport {
 		table.addCell(stateCell);
 
 		/***
-		 * Fill tableau
+		 * Fill the table
 		 */
 		for (ModuleGrade grade : lists) {
 			PdfPCell massarCell1 = new PdfPCell();
@@ -375,8 +377,9 @@ public class PDFExport {
 
 	public void generatePvElement(List<ElementGrade> elementGrades, Element element)
 			throws DocumentException, MalformedURLException, IOException {
-		document.addTitle("Deliberation pour " + element.getElement_label());
+		document.addTitle("Deliberation for " + element.getElement_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
+		img.scaleAbsolute(48, 48);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -384,7 +387,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -447,7 +450,7 @@ public class PDFExport {
 		table.addCell(nameCell);
 
 		PdfPCell firstnameCell = new PdfPCell();
-		Phrase firstnamePhrase = new Phrase("Firstname");
+		Phrase firstnamePhrase = new Phrase("First name");
 		firstnamePhrase.setFont(simpleText);
 		firstnameCell.setPhrase(firstnamePhrase);
 		firstnameCell.setBackgroundColor(Color.YELLOW);
@@ -474,7 +477,7 @@ public class PDFExport {
 		table.addCell(stateCell);
 
 		/***
-		 * Fill tableau
+		 * Fill the table
 		 */
 		for (ElementGrade grade : elementGrades) {
 			PdfPCell massarCell1 = new PdfPCell();
@@ -544,8 +547,9 @@ public class PDFExport {
 
 	public void generateUltimatePv(Semester semester, ModuleGradesRepository moduleGradeRepository,
 			Deliberation deliberation) throws MalformedURLException, IOException, DocumentException {
-		document.addTitle("Deliberation pour " + semester.getSemester_label());
+		document.addTitle("Deliberation for " + semester.getSemester_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
+		img.scaleAbsolute(48, 48);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -553,19 +557,19 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Déliberation pour Bachelor / Université moulay ismail");
+		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
 
 		Paragraph paragHeader = new Paragraph();
 
-		Phrase phrase1 = new Phrase("Entête");
+		Phrase phrase1 = new Phrase("Header");
 		phrase1.setFont(valueText);
 
 		Phrase phrase2 = new Phrase(
 				"Institution :" + semester.getLevel().getProgram().getInstitution().getInstitution_name()
-						+ " Filière :" + semester.getLevel().getProgram().getProgram_name());
+						+ " Program: " + semester.getLevel().getProgram().getProgram_name());
 		phrase2.setFont(simpleText);
 
 		paragHeader.add(phrase1);
@@ -577,7 +581,7 @@ public class PDFExport {
 
 		Paragraph paragProgram = new Paragraph();
 
-		Phrase phrase11 = new Phrase("Head de program");
+		Phrase phrase11 = new Phrase("Program head");
 		phrase1.setFont(valueText);
 
 		Professor prof = semester.getLevel().getProgram().getProgram_head();
@@ -620,7 +624,7 @@ public class PDFExport {
 		table.addCell(nameCell);
 
 		PdfPCell firstnameCell = new PdfPCell();
-		Phrase firstnamePhrase = new Phrase("Firstname");
+		Phrase firstnamePhrase = new Phrase("First name");
 		firstnamePhrase.setFont(simpleText);
 		firstnameCell.setPhrase(firstnamePhrase);
 		firstnameCell.setBackgroundColor(Color.YELLOW);
@@ -735,7 +739,7 @@ public class PDFExport {
 
 			Paragraph paragModuleHead = new Paragraph();
 
-			Phrase ph = new Phrase("Head de module - " + module.getModule_label());
+			Phrase ph = new Phrase("Module head - " + module.getModule_label());
 			ph.setFont(valueText);
 
 			Phrase ph1 = new Phrase("     " + professor.getProfessor_name() + " " + professor.getProfessor_firstname());
@@ -751,8 +755,9 @@ public class PDFExport {
 	public void generateStudentTranscript(Semester semester, Student student, ModuleGradesRepository moduleGradeRepository,AcademicYear year)
 			throws DocumentException, MalformedURLException, IOException {
 
-		document.addTitle("Transcript de grade");
+		document.addTitle("Grade transcript");
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
+		img.scaleAbsolute(48, 48);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -760,7 +765,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Bachelor / Université moulay ismail");
+		Phrase title = new Phrase("Faculty of Sciences");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -864,8 +869,9 @@ public class PDFExport {
 
 	public void generateEnrollmentCertificate(Semester semester, Student student)
 			throws DocumentException, MalformedURLException, IOException {
-		document.addTitle("Certificate scolarité");
+		document.addTitle("Enrollment certificate");
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
+		img.scaleAbsolute(48, 48);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -873,13 +879,13 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Bachelor / Université moulay ismail");
+		Phrase title = new Phrase("Faculty of Sciences");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
 
 		Paragraph paragCertificate = new Paragraph();
-		Phrase certificate = new Phrase("Certificate scolarité");
+		Phrase certificate = new Phrase("Enrollment certificate");
 		certificate.setFont(valueText);
 		paragCertificate.add(certificate);
 		document.add(paragCertificate);
@@ -898,16 +904,15 @@ public class PDFExport {
 
 		Paragraph parag = new Paragraph();
 		Professor resp = semester.getLevel().getProgram().getProgram_head();
-		Phrase phrase1S = new Phrase("Je suis Mr " + resp.getProfessor_name() + " " + resp.getProfessor_firstname()
-				+ ". L'student " + student.getFirst_name_fr() + " " + student.getLast_name_fr()
-				+ " est dans l'université Bachelor entrain d'etudier au " + semester.getSemester_label());
+		Phrase phrase1S = new Phrase("I, " + resp.getProfessor_firstname() + " " + resp.getProfessor_name() + ", head of the program"
+				+ ", certify that the student " + student.getFirst_name_fr() + " " + student.getLast_name_fr()
+				+ " is enrolled at the faculty and currently studying in " + semester.getSemester_label());
 		phrase1S.setFont(valueText);
 
 		Phrase phrase2S = new Phrase(semester.getSemester_label());
 		phrase2S.setFont(simpleText);
 
 		parag.add(phrase1S);
-		parag.add(phrase2S);
 		document.add(parag);
 	}
 

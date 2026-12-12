@@ -9,21 +9,21 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des professors de l'établissement: ${institution.name}</h5>
+				<h5 class="card-title">Professors of ${institution.institution_name}</h5>
 				<table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Name</th>
-							<th>Prénom</th>
+							<th>First name</th>
 							<th>Email</th>
 						</tr>
 					</thead>
 					<tbody>
 						<c:forEach var="professor" items="${professors}">
 							<tr>
-								<td><a style="color: black" href="/admin/professor/profile/${professor.id}">${professor.last_name}</a></td>
-								<td><a style="color: black" href="/admin/professor/profile/${professor.id}">${professor.first_name}</a></td>
-								<td><a style="color: black" href="/admin/professor/profile/${professor.id}">${professor.email}</a></td>
+								<td><a href="/admin/professor/profile/${professor.id_professor}">${professor.professor_name}</a></td>
+								<td><a href="/admin/professor/profile/${professor.id_professor}">${professor.professor_firstname}</a></td>
+								<td><a href="/admin/professor/profile/${professor.id_professor}">${professor.email_professor}</a></td>
 							</tr>
 						</c:forEach>
 					</tbody>

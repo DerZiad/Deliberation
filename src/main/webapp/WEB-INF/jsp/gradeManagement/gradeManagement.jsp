@@ -9,11 +9,11 @@
 	<layout:put block="content" type="REPLACE">
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Management des grades</h5>
+				<h5 class="card-title">Grade management</h5>
 				<form action="/gradeManagement" method="POST">
 					<div class="col-md-6">
 						<div class="position-relative form-group">
-							<label for="Program" class="">Année universitaire</label> <select
+							<label for="Program" class="">Academic year</label> <select
 								id="listYear" name="id_academic_year" id="myInput"
 								class="form-control">
 								<c:forEach var="year" items="${academicYears}">
@@ -85,7 +85,7 @@
 					</div>
 					<div class="col-md-9">
 						<div class="position-relative form-group">
-							<button class="btn btn-success">Valider</button>
+							<button class="btn btn-success">Show</button>
 						</div>
 
 					</div>

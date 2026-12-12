@@ -48,10 +48,10 @@ public class InstitutionService implements InstitutionInterface {
 		institutionRepository.save(institution);
 
 		/**
-		 * On sauvegarde l'history à chaque fois
+		 * Every change is written to the activity log
 		 * 
 		 **/
-		historyRepository.save(new History("établissement " + name + " créé", new Date()));
+		historyRepository.save(new History("Institution " + name + " created", new Date()));
 	}
 
 	public List<Institution> getInstitutions() throws DataNotFoundExceptions {
@@ -69,7 +69,7 @@ public class InstitutionService implements InstitutionInterface {
 	public void deleteInstitution(Long id) throws EntityNotFoundException {
 		Institution institution = institutionRepository.getOne(id);
 		String name = institution.getInstitution_name();
-		historyRepository.save(new History("institution " + name + " supprimé", new Date()));
+		historyRepository.save(new History("Institution " + name + " deleted", new Date()));
 		institutionRepository.deleteById(id);
 	}
 
@@ -81,7 +81,7 @@ public class InstitutionService implements InstitutionInterface {
 		if (lists_de_programs.size() == 0)
 			/**
 			 * 
-			 * *Si la list des programs récuperer est empty je retourne une exception
+			 * Throws when the institution has no programs
 			 * 
 			 **/
 			throw new DataNotFoundExceptions();
@@ -92,17 +92,17 @@ public class InstitutionService implements InstitutionInterface {
 			throws EntityNotFoundException, DataNotFoundExceptions {
 		Institution institution = institutionRepository.getOne(id);
 		/**
-		 * On récupere la list des programs , si il n'ya pas de program , pas la peine
-		 * de continuer throw new DataNotFoundException
+		 * Load the programs; without programs there is nothing
+		 * to collect, so throw DataNotFoundException
 		 */
 		List<Program> lists_de_programs = institution.getPrograms();
 		if (lists_de_programs.size() == 0)
 			throw new DataNotFoundExceptions();
 
 		/**
-		 * Pour récuperer tous les profs on doit récuperer les elements de chaque
-		 * programs, ce n'est pas bien de la parcourir comme ca mais c'est la seule
-		 * solution pour éviter les relations cyclique
+		 * Professors are collected through the elements of each
+		 * program. Walking the tree like this is not ideal, but it
+		 * avoids cyclic relations
 		 */
 		List<Professor> lists_de_professors = new ArrayList<Professor>();
 		for (Program program : lists_de_programs) {
@@ -133,9 +133,9 @@ public class InstitutionService implements InstitutionInterface {
 	public void modifyInstitutionById(Long id, String name) throws EntityNotFoundException {
 		Institution institution = institutionRepository.getOne(id);
 		historyRepository.save(new History(
-				"institution " + institution.getInstitution_name() + " modifié en " + name, new Date()));
+				"Institution " + institution.getInstitution_name() + " renamed to " + name, new Date()));
 		institution.setInstitution_name(name);
-		institutionRepository.save(institution);// La modification n'est pas necessaire dans ce champs
+		institutionRepository.save(institution);
 	}
 
 }

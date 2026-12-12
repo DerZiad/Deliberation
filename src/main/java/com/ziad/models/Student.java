@@ -32,19 +32,19 @@ public class Student implements Serializable {
 	private String massar_edu;
 
 	/**
-	 * prénom en français
+	 * first name
 	 */
 	@Column(name = "first_name_fr")
 	private String first_name_fr;
 
 	/**
-	 * prénom en arabe
+	 * first name (Arabic)
 	 */
 	@Column(name = "first_name_ar")
 	private String first_name_ar;
 
 	/**
-	 * name en français
+	 * last name
 	 */
 	@Column(name = "last_name_fr")
 	private String last_name_fr;
@@ -59,47 +59,47 @@ public class Student implements Serializable {
 	private String cne;
 
 	/**
-	 * Nationalité
+	 * Nationality
 	 */
 	@ManyToOne(cascade = { CascadeType.DETACH, CascadeType.PERSIST })
 	private Country nationality;
 
 	/**
-	 * sexe: MALE ou FEMALE
+	 * gender: MALE or FEMALE
 	 */
 	@Column(name = "gender")
 	@Enumerated(EnumType.STRING)
 	private Gender gender;
 
 	/**
-	 * date de birth
+	 * date of birth
 	 */
 	@Column(name = "date")
 	private Date birth_date;
 
 	/**
-	 * lieu de birth
+	 * place of birth
 	 */
 	@Column(name = "birth_place")
 	private String birth_place;
 
 	/**
-	 * ville
+	 * city
 	 */
 	@Column(name = "city")
-	private String city;// ville
+	private String city;
 
 	@Column(name = "province")
 	private String province;
 
 	/**
-	 * année bac
+	 * baccalaureate year
 	 */
 	@Column(name = "bac_year")
 	private Integer bac_year;
 
 	/**
-	 * type du bac: A ou B pour les sciences math, PC ou SVT pour les experimentales
+	 * baccalaureate type: A or B for mathematics, PC or SVT for experimental sciences
 	 */
 	@Column(name = "bac_type")
 	private String bac_type;
@@ -108,13 +108,13 @@ public class Student implements Serializable {
 	private String mention;
 
 	/**
-	 * lycée
+	 * high school
 	 */
 	@Column(name = "high_school")
 	private String high_school;
 
 	/**
-	 * lieu d'obtention du bac
+	 * place where the baccalaureate was obtained
 	 */
 	@Column(name = "bac_place")
 	private String bac_place;

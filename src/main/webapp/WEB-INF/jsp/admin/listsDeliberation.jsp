@@ -4,21 +4,21 @@
 	prefix="layout"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
-<layout:extends name="${mero}">
+<layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List de déliberations</h5>
+				<h5 class="card-title">Deliberations</h5>
 			</div>
 			<div class="card-body">
 				<table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">Deliberation</th>
-							<th class="th-sm">Année academic</th>
+							<th class="th-sm">Academic year</th>
 							<th class="th-sm">Program</th>
-							<th class="th-sm">Type déliberation</th>
+							<th class="th-sm">Deliberation type</th>
 							<th class="th-sm">Element</th>
 							<th class="th-sm">Action</th>
 						</tr>

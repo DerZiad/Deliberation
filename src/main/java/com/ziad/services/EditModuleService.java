@@ -56,13 +56,13 @@ public class EditModuleService implements EditModuleInterface {
 		User user = userRepository.getUserByUsername(username);
 		Professor professor = professorRepository.getProfessorByUser(user);
 		if (professor.getModules().size() == 0)
-			throw new DataNotFoundExceptions("La list des modules est empty");
+			throw new DataNotFoundExceptions("No modules found");
 		List<Element> elements = new ArrayList<Element>();
 		for (CourseModule module : professor.getModules()) {
 			elements.addAll(module.getElements());
 		}
 		if (elements.size() == 0)
-			throw new DataNotFoundExceptions("La list des elements des modules est empty");
+			throw new DataNotFoundExceptions("No module elements found");
 		List<Object> requirements = new ArrayList<Object>();
 		requirements.add(professor.getModules());
 		requirements.add(elements);

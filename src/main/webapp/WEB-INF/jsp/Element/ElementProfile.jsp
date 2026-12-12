@@ -14,8 +14,7 @@
 					<div class="card-body">
 						<h5 class="card-title">module: ${module.module_label }</h5>
 						<a href="/admin/module/profile/${module.id_module }/element/create"><button
-								class="mb-2 mr-2 btn btn-primary btn-block">Les
-								éléments du module</button></a>
+								class="mb-2 mr-2 btn btn-primary btn-block">Module elements</button></a>
 
 					</div>
 				</div>
@@ -23,18 +22,17 @@
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification</h5>
+						<h5 class="card-title">Edit details</h5>
 						<form action="/admin/module/profile/${module.id_module}/element/modify"
 							method="POST">
 							<input type="hidden" name="idelement" value="${element.id_element }"/>
 							<div class="position-relative form-group">
 								<label for="name" class="">Name: </label><input name="name"
-									id="name" placeholder="Name de l'établissement" type="text"
+									id="name" placeholder="Name" type="text"
 									class="form-control" value="${element.element_label }">
 							</div>
 							<div class="position-relative form-group">
-								<label for="professor_id" class="">Professor
-									Head:</label> <select name="professor_id" id="exampleSelect"
+								<label for="professor_id" class="">Module head</label> <select name="professor_id" id="exampleSelect"
 									class="form-control">
 									<c:forEach var="professor" items="${professors }">
 										<option value="${professor.id_professor}"
@@ -55,7 +53,7 @@
 									type="text" class="form-control"
 									value="${element.validation }">
 							</div>
-							<button class="mt-1 btn btn-primary">Modify</button>
+							<button class="mt-1 btn btn-primary">Save changes</button>
 													<button class="mt-1 btn btn-danger"
 							formaction="/admin/module/profile/${element.module.id_module}/element/${element.id_element}/delete"
 							formmethod="GET">Delete</button>

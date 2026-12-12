@@ -184,7 +184,7 @@ public class DeliberationController {
 	}
 
 	/**
-	 * Méthode REST API pour Ajax Request Deliberation Element
+	 * REST endpoint used by the element deliberation page
 	 * 
 	 **/
 	@GetMapping("/listStudents")
@@ -224,7 +224,7 @@ public class DeliberationController {
 	}
 
 	/**
-	 * Deliberation de Module
+	 * Module deliberation
 	 **/
 
 	@SuppressWarnings("unchecked")
@@ -251,7 +251,7 @@ public class DeliberationController {
 			Deliberation delib = deliberationBusiness.deliberateModule(idModule, idAcademicYear);
 			model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, delib.getIdDeliberation()));
 		} catch (DeliberationModuleNotAllowed e) {
-			error = new ErrorException("Error dans " + e.getModule().getModule_label(), e.getMessage());
+			error = new ErrorException("Error in " + e.getModule().getModule_label(), e.getMessage());
 			model.addObject(ATTRIBUTE_ERROR, error);
 			List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByModule(req);
 			model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
@@ -275,7 +275,7 @@ public class DeliberationController {
 
 	/**
 	 * 
-	 * Déliberation Semester
+	 * Semester deliberation
 	 * 
 	 **/
 
@@ -305,7 +305,7 @@ public class DeliberationController {
 			Deliberation delib = deliberationBusiness.deliberateSemester(idSemester, idAcademicYear);
 			model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, delib.getIdDeliberation()));
 		} catch (DeliberationSemesterNotAllowed e) {
-			error = new ErrorException("Error dans " + e.getModule().getModule_label(), e.getMessage());
+			error = new ErrorException("Error in " + e.getModule().getModule_label(), e.getMessage());
 			model.addObject(ATTRIBUTE_ERROR, error);
 			List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationBySemester(req);
 			model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
@@ -318,7 +318,7 @@ public class DeliberationController {
 
 	/**
 	 * 
-	 * Déliberation Level
+	 * Level deliberation
 	 * 
 	 **/
 
@@ -344,7 +344,7 @@ public class DeliberationController {
 			Deliberation delib = deliberationBusiness.deliberateLevel(idLevel, idAcademicYear);
 			model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, delib.getIdDeliberation()));
 		} catch (DeliberationLevelNotAllowed e) {
-			error = new ErrorException("Error dans " + e.getSemester().getSemester_label(), e.getMessage());
+			error = new ErrorException("Error in " + e.getSemester().getSemester_label(), e.getMessage());
 			model.addObject(ATTRIBUTE_ERROR, error);
 			List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByLevel(req);
 			model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));

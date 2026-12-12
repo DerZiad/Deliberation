@@ -20,7 +20,7 @@ public class SemesterGrade implements Comparable<SemesterGrade>, GradeNorm {
 	private Double grade = 0d;
 	private boolean isValid = false;
 
-	private String state = "";// Compensation ou eliminated
+	private String state = "";// compensated or failed
 
 	@ManyToOne(cascade = { CascadeType.PERSIST, CascadeType.DETACH })
 	private AcademicYear academicYear;

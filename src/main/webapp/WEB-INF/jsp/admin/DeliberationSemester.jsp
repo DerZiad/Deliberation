@@ -5,12 +5,12 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
 <%@ taglib uri="http://kwonnam.pe.kr/jsp/template-inheritance"
 	prefix="layout"%>
-<layout:extends name="${mero}">
+<layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Déliberation by semester</h5>
+				<h5 class="card-title">Deliberation by semester</h5>
 				<form class="" action="/delib/deliberationSemester" method="POST">
 					<input type="hidden" name="type" value="bySemester" />
 					<c:if test=""></c:if>
@@ -27,7 +27,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Année académique</label> <select
+								<label for="name" class="">Academic year</label> <select
 									name="year" id="exampleSelect" class="form-control">
 									<option value="${year.id_academic_year }">${year.academic_year }</option>
 								</select>
@@ -43,7 +43,7 @@
 								</select>
 							</div>
 						</div>
-						<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+						<button class="mt-2 btn btn-primary col-md-12" type="submit">Run deliberation</button>
 					</div>
 				</form>
 				<c:if test="${error ne null }">

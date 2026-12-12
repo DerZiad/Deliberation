@@ -73,7 +73,7 @@ public class AdministrativeEnrollmentController {
 		return model;
 	}
 
-//---------------------------------action :création d'une nouvelle enrollment administrative-----------------------------//
+// Create a new administrative enrollment
 
 	@PostMapping("/enrollment/AdministrativeEnrollment/{onlineRegistration}")
 	public ModelAndView createANewAdministrativeEnrollment(@RequestParam("academic_year") Long id_academic_year,
@@ -102,13 +102,13 @@ public class AdministrativeEnrollmentController {
 			@RequestParam("date_valid_enrollment") String date_valid_enrollment,
 			@PathVariable("id_student") Long id_student, @PathVariable("id_program") Long id_program,
 			@RequestParam("photo") MultipartFile photo, @RequestParam("bac") MultipartFile bac,
-			@RequestParam("rn") MultipartFile transcript_grade, @RequestParam("an") MultipartFile acte_de_birth,
+			@RequestParam("rn") MultipartFile transcript_grade, @RequestParam("an") MultipartFile birth_certificate_document,
 			@RequestParam("cin") MultipartFile cin, @RequestParam("academic_year") Long id_academic_year)
 			throws IOException {
 		enrollment_business.modifyAdministrativeEnrollment(last_name_fr, last_name_ar, first_name_fr, first_name_ar,
 				massar_edu, cne, nationality, gender, birth_date, birth_place, city, province, bac_year, bac_type,
 				mention, high_school, bac_place, academy, date_pre_enrollment, date_valid_enrollment, id_student,
-				id_program, photo, bac, transcript_grade, acte_de_birth, cin, id_academic_year);
+				id_program, photo, bac, transcript_grade, birth_certificate_document, cin, id_academic_year);
 		return new ModelAndView(REDIRECT_ADMINISTRATIVE_ENROLLMENTS_LIST);
 	}
 
@@ -121,7 +121,7 @@ public class AdministrativeEnrollmentController {
 		return new ModelAndView(REDIRECT_ADMINISTRATIVE_ENROLLMENTS_LIST);
 	}
 
-//-----------------------------------------page affichant la list des enrollments administrative-------------------------------//
+// List administrative enrollments
 
 	@SuppressWarnings("unchecked")
 	@GetMapping("/enrollment/ListAdministrativeEnrollment")
@@ -138,7 +138,7 @@ public class AdministrativeEnrollmentController {
 		return model;
 	}
 
-//***************** Filtrage et display de la list ********************************************
+// Filter and display the list
 	@PostMapping("/enrollment/ListAdministrativeEnrollment")
 	public ModelAndView listAdministrativeEnrollment(
 			@RequestParam(name = "id_program", required = false) Long idProgram,

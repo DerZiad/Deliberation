@@ -15,7 +15,7 @@
 						<tr>
 							<th>Name</th>
 							<th>Module</th>
-							<th>Filière</th>
+							<th>Program</th>
 							<th>Semester</th>
 							<th>Institution</th>
 							<th>Students</th>

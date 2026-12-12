@@ -9,7 +9,7 @@
 	<layout:put block="content" type="REPLACE">
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des grades</h5>
+				<h5 class="card-title">Grades</h5>
 				<div class="col-md-6">
 
 
@@ -32,7 +32,7 @@
 
 						<div class="col-md-9">
 							<div class="position-relative form-group">
-								<button class="btn btn-success">Discuss</button>
+								<button class="btn btn-success">Deliberate</button>
 							</div>
 
 						</div>
@@ -41,7 +41,7 @@
 				<table class="mb-0 table table-hover" id="myTable">
 					<thead>
 						<tr>
-							<th class="th-sm">Name Student</th>
+							<th class="th-sm">Student</th>
 							<th class="th-sm">Element</th>
 							<th class="th-sm">Type</th>
 							<th class="th-sm">Grade</th>

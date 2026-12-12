@@ -10,7 +10,7 @@ public class FluxDataAdvice {
 	@ExceptionHandler(MissingServletRequestParameterException.class)
 	public ModelAndView monitorInvalidDatas(MissingServletRequestParameterException exception) {
 		ModelAndView model = new ModelAndView("403");
-		model.addObject("exception", "Error du type de recu");
+		model.addObject("exception", "The uploaded data has an unexpected type.");
 		return model;
 	}
 }

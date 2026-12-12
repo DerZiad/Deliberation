@@ -10,20 +10,20 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des étudiants</h5>
+				<h5 class="card-title">Students</h5>
 				<input type="text" onkeyup="myFunction()" id="myInput">
 				<table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">CNE</th>
 							<th class="th-sm">Name</th>
-							<th class="th-sm">Prénom</th>
-							<th class="th-sm">Sexe</th>
-							<th class="th-sm">Nationalité</th>
-							<th class="th-sm">Date de birth</th>
-							<th class="th-sm">Type du Bac</th>
+							<th class="th-sm">First name</th>
+							<th class="th-sm">Gender</th>
+							<th class="th-sm">Nationality</th>
+							<th class="th-sm">Date of birth</th>
+							<th class="th-sm">Baccalaureate type</th>
 							<th class="th-sm">Mention</th>
-							<th class="th-sm">Enrollment Pédagogique</th>
+							<th class="th-sm">Pedagogical enrollment</th>
 						</tr>
 					</thead>
 					<tbody>

@@ -79,20 +79,20 @@ public class ModuleService implements ModuleInterface {
 			}catch (Exception e) {
 				/**
 				 * 
-				 * Exception en cas ou le module ne se composed pas d'un single element
+				 * Throws when the module is not made of a single element
 				 * 
 				 **/
 			}
 		}
 		moduleRepository.save(module);
-		historyRepository.save(new History("Module " + name + " créé", new java.util.Date()));
+		historyRepository.save(new History("Module " + name + " created", new java.util.Date()));
 	}
 
 	@Override
 	public void listModules(ModelAndView model) throws DataNotFoundExceptions {
 		List<CourseModule> modules = moduleRepository.findAll();
 		if (modules.size() == 0)
-			throw new DataNotFoundExceptions("La list des modules est empty");
+			throw new DataNotFoundExceptions("No modules found");
 		model.addObject("modules", modules);
 		model.addObject("listModules", "mm-active");
 	}
@@ -144,7 +144,7 @@ public class ModuleService implements ModuleInterface {
 		}
 		module = moduleRepository.save(module);
 		historyRepository
-				.save(new History("Module " + module.getModule_label() + " modifié en " + name, new Date()));
+				.save(new History("Module " + module.getModule_label() + " renamed to " + name, new Date()));
 	}
 
 	@Override
@@ -152,7 +152,7 @@ public class ModuleService implements ModuleInterface {
 		CourseModule module = moduleRepository.getOne(id);
 		moduleRepository.delete(module);
 		historyRepository
-				.save(new History("Module " + module.getModule_label() + " supprimé", new java.util.Date()));
+				.save(new History("Module " + module.getModule_label() + " deleted", new java.util.Date()));
 	}
 
 }

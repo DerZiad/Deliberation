@@ -35,6 +35,7 @@ import com.ziad.repositories.SemesterGradesRepository;
 import com.ziad.repositories.SemesterRepository;
 import com.ziad.repositories.UserRepository;
 import com.ziad.services.interfaces.StudentSpaceInterface;
+import com.ziad.utilities.Algorithms;
 import com.ziad.utilities.PDFExport;
 
 @Service
@@ -55,6 +56,16 @@ public class StudentSpaceService implements StudentSpaceInterface {
 	private ModuleGradesRepository moduleGradesRepository;
 	@Autowired
 	private AcademicYearRepository academicYearRepository;
+	@Autowired
+	private Algorithms algorithms;
+
+	/** Uses the given academic year, or the current one when none is given. */
+	private AcademicYear resolveAcademicYear(Long idAcademicYear) {
+		if (idAcademicYear == null) {
+			return algorithms.grabCurrentAcademicYear();
+		}
+		return academicYearRepository.getOne(idAcademicYear);
+	}
 
 	@Override
 	public List<Semester> listSemesters() throws DataNotFoundExceptions {
@@ -76,8 +87,9 @@ public class StudentSpaceService implements StudentSpaceInterface {
 	public List<Object> getGrades(Long idSemester,Long idAcademicYear) throws EntityNotFoundException {
 		Student student = getSessionStudent();
 		Semester semester = semesterRepository.getOne(idSemester);
-		AcademicYear year = academicYearRepository.getOne(idAcademicYear);
-		SemesterGrade grade = semesterGradeRepository.getOne(new ComposedSemesterGrade(semester, student,year));
+		AcademicYear year = resolveAcademicYear(idAcademicYear);
+		SemesterGrade grade = semesterGradeRepository.findById(new ComposedSemesterGrade(semester, student, year))
+				.orElse(null);
 
 		ArrayList<ModuleGrade> moduleGrades = new ArrayList<ModuleGrade>();
 
@@ -89,11 +101,9 @@ public class StudentSpaceService implements StudentSpaceInterface {
 				ModuleGrade moduleGradeOpt = moduleGrade.get();
 				moduleGrades.add(moduleGradeOpt);
 			} catch (NoSuchElementException e) {
-				System.out.println("Error");
+				// No grade recorded yet for this module
 			}
 		}
-
-		moduleGrades.forEach(System.out::println);
 
 		ArrayList<Object> requirements = new ArrayList<Object>();
 		requirements.add(grade);
@@ -136,7 +146,7 @@ public class StudentSpaceService implements StudentSpaceInterface {
 	@Override
 	public void generateTranscript(Long idSemester,Long idAcademicYear, HttpServletResponse response)
 			throws DocumentException, IOException {
-		AcademicYear year = academicYearRepository.getOne(idAcademicYear);
+		AcademicYear year = resolveAcademicYear(idAcademicYear);
 		Semester semester = semesterRepository.getOne(idSemester);
 		PDFExport pdf = new PDFExport(response, "EnrollmentCertificateSemester");
 		pdf.generateStudentTranscript(semester, getSessionStudent(), moduleGradesRepository,year);

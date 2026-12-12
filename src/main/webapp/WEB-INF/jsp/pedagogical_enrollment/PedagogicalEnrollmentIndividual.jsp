@@ -9,14 +9,14 @@
 	<layout:put block="content" type="REPLACE">
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Création d'une Enrollment Pedagogical</h5>
+				<h5 class="card-title">New pedagogical enrollment</h5>
 				<form class=""
 					action="/admin/pedagogicalEnrollment/create/${administrative_enrollment.program.id_program}/${administrative_enrollment.student.id_student}"
 					method="POST">
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Années Academic</label> <select name="year"
+								<label for="name" class="">Academic year</label> <select name="year"
 									id="exampleSelect" class="form-control">
 									<c:forEach var="year" items="${years}">
 										<option value="${year.id_academic_year }">${year }</option>
@@ -26,7 +26,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Type enrollment pedagogical</label><select
+								<label for="name" class="">Enrollment type</label><select
 									name="type-enrollment" id="exampleSelect" class="form-control">
 									<!--  Noch nicht -->
 									<c:forEach var="type" items="${types}">
@@ -45,7 +45,7 @@
 						</div>
 					</div>
 
-					<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-12" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

@@ -4,7 +4,7 @@
 	prefix="layout"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
-<layout:extends name="${mero}">
+<layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
 
 		<div class="main-card mb-3 card">
@@ -40,7 +40,7 @@
 						<tr>
 							<th class="th-sm">Massar</th>
 							<th class="th-sm">Name</th>
-							<th class="th-sm">Prénom</th>
+							<th class="th-sm">First name</th>
 							<th class="th-sm">Grade</th>
 							<th class="th-sm">Status</th>
 						</tr>

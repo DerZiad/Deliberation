@@ -12,7 +12,7 @@
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification d'une grade</h5>
+						<h5 class="card-title">Edit grade</h5>
 						<c:url var="url" value="/gradeManagement/edit/${grade.getStudent().id_student }/${grade.getElement().getId()}">
 							<c:param name="type">${grade.getElement().getType()}</c:param>
 						</c:url>
@@ -29,7 +29,7 @@
 							<div class="col-md-3"></div>
 							<div class="col-md-3"></div>
 							<div class="col-md-6">
-								<button class="mt-1 btn btn-primary" type="submit">Modify</button>
+								<button class="mt-1 btn btn-primary" type="submit">Save changes</button>
 							</div>
 						</form>
 					</div>

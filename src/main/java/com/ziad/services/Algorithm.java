@@ -92,15 +92,15 @@ public class Algorithm {
 		List<Deliberation> deliberation = deliberationRepository.getDeliberationByElementAcademicYear(element,
 				year);
 		if (deliberation.size() != 0) {
-			invalidCredentials.addError("Error ", "Vous avez déja effectué une déliberation");
+			invalidCredentials.addError("Error ", "This deliberation has already been done");
 		}
 
 		List<ElementGrade> grades = elementGradeRepository.getElementGradeYear(element, year);
 		for (ElementGrade elementGrade : grades) {
 			if (elementGrade.getGrades().size() < 3) {
 				Student student = elementGrade.getStudent();
-				invalidCredentials.addError("Error ", "Les grades de l'student " + student.getLast_name_fr() + " "
-						+ student.getFirst_name_fr() + "doît être totalement saisi");
+				invalidCredentials.addError("Error ", "The grades of student " + student.getLast_name_fr() + " "
+						+ student.getFirst_name_fr() + " must be fully entered");
 			}
 		}
 		if (!invalidCredentials.allow()) {
@@ -116,12 +116,12 @@ public class Algorithm {
 		List<Deliberation> deliberation = deliberationRepository.getDeliberationByElementAcademicYear(element,
 				year);
 		if (deliberation.size() == 0) {
-			invalidCredentials.addError("Error ", "Vous avez pas encore fait une déliberation regular");
+			invalidCredentials.addError("Error ", "The regular deliberation has not been done yet");
 			throw invalidCredentials;
 		}
 
 		if (deliberation.get(0).isDelibered()) {
-			invalidCredentials.addError("Error ", "Vous avez déja effectué une déliberation en retake");
+			invalidCredentials.addError("Error ", "The retake deliberation has already been done");
 			throw invalidCredentials;
 		}
 
@@ -129,8 +129,8 @@ public class Algorithm {
 		for (ElementGrade elementGrade : grades) {
 			if (!elementGrade.isValid() && elementGrade.getGrades().size() < 4) {
 				Student student = elementGrade.getStudent();
-				invalidCredentials.addError("Error ", "Les grades de l'student " + student.getLast_name_fr() + " "
-						+ student.getFirst_name_fr() + "doît être totalement saisi");
+				invalidCredentials.addError("Error ", "The grades of student " + student.getLast_name_fr() + " "
+						+ student.getFirst_name_fr() + " must be fully entered");
 			}
 		}
 		if (!invalidCredentials.allow()) {
@@ -241,12 +241,12 @@ public class Algorithm {
 		for (CourseModule module : semester.getModules()) {
 			List<Deliberation> delibs = deliberationRepository.getDeliberationByModuleAcademicYear(module, year);
 			if (delibs.size() == 0) {
-				throw new DeliberationSemesterNotAllowed(module, "Le module next n'est pas deliberate");
+				throw new DeliberationSemesterNotAllowed(module, "The module has not been deliberated yet");
 			} else {
 				Deliberation del = delibs.get(0);
 				if (!del.isDelibered())
 					throw new DeliberationSemesterNotAllowed(module,
-							"Le module next n est pas deliberate en retake");
+							"The module has not been deliberated in the retake session yet");
 			}
 		}
 	}
@@ -284,7 +284,7 @@ public class Algorithm {
 			List<Deliberation> delibs = deliberationRepository.getDeliberationBySemesterAcademicYear(semester,
 					year);
 			if (delibs.size() == 0) {
-				throw new DeliberationLevelNotAllowed(semester, "Le semester n est pas deliberate");
+				throw new DeliberationLevelNotAllowed(semester, "The semester has not been deliberated yet");
 			}
 		}
 	}
@@ -293,16 +293,16 @@ public class Algorithm {
 			throws DeliberationModuleNotAllowed,DeliberationElementNotAllowed {
 		List<Deliberation> dmodule = deliberationRepository.getDeliberationByModuleAcademicYear(module, year);
 		if (dmodule.size() > 0)
-			throw new DeliberationModuleNotAllowed(null, "Le module est déja déliberer");
+			throw new DeliberationModuleNotAllowed(null, "The module has already been deliberated");
 		for (Element element : module.getElements()) {
 			List<Deliberation> delibs = deliberationRepository.getDeliberationByElementAcademicYear(element, year);
 			if (delibs.size() == 0) {
-				throw new DeliberationElementNotAllowed(element, "Le element next n'est pas deliberate");
+				throw new DeliberationElementNotAllowed(element, "The element has not been deliberated yet");
 			} else {
 				Deliberation del = delibs.get(0);
 				if (!del.isDelibered())
 					throw new DeliberationElementNotAllowed(element,
-							"Le element next n est pas deliberate en retake");
+							"The element has not been deliberated in the retake session yet");
 			}
 		}
 	}

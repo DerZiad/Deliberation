@@ -46,17 +46,17 @@ public class ProfessorManagementController {
 
 	private final static String ATTRIBUTE_PROFESSOR_CREATE_PAGE = "ProfessorCreate";
 
-	// ***** Attributes de list Professor
+	// Professor list attributes
 	private final static String ATTRIBUTE_PROFESSOR_LIST_PAGE = "listProfessor";
 	private final static String ATTRIBUTE_PROFESSOR_LISTS = "professors";
 
-	// ***** Attributes de profile de Professor
+	// Professor profile attributes
 	private final static String ATTRIBUTE_PROFESSOR_PROFILE_PAGE = "professor";
 	
 	
 	/**
 	 * 
-	 * Les élements du professors
+	 * Elements taught by a professor
 	 * 
 	 * */
 	private final static String PAGE_ADD_ELEMENTS = "Professor/AddElements";

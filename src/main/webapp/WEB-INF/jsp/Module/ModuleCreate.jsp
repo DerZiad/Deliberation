@@ -10,13 +10,13 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Création d'un module</h5>
+				<h5 class="card-title">New module</h5>
 				<form class="" action="/admin/module/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Name du module</label><input
-									name="name" id="name" placeholder="Name du module" type="text"
+								<label for="name" class="">Module name</label><input
+									name="name" id="name" placeholder="Module name" type="text"
 									class="form-control">
 							</div>
 						</div>
@@ -54,8 +54,7 @@
 					<div class="form-row">
 						<div class="col-md-12">
 							<div class="position-relative form-group">
-								<label for="professor_id" class="">Professor
-									résponsable:</label> <select name="professor_id" id="exampleSelect"
+								<label for="professor_id" class="">Module head</label> <select name="professor_id" id="exampleSelect"
 									class="form-control">
 									<c:forEach var="professor" items="${professors }">
 										<option value="${professor.id_professor}">
@@ -70,12 +69,12 @@
 									<input type="checkbox" class="form-check-input"
 										id="composotionmodule" name="checktheelement" value="1">
 									<label class="form-check-label" for="composotionmodule">Module
-										se composed d'un single element</label>
+										is made of a single element</label>
 								</div>
 							</div>
 						</div>
 					</div>
-					<button class="mt-2 btn btn-primary col-md-6" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-6" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

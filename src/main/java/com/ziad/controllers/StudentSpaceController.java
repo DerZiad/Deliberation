@@ -45,7 +45,7 @@ public class StudentSpaceController {
 
 	@GetMapping("/view/download")
 	public ModelAndView getPageStudent(@RequestParam("id_semester") Long id_semester,
-			@RequestParam("idAcademicYear") Long idAcademicYear, HttpServletResponse response)
+			@RequestParam(value = "idAcademicYear", required = false) Long idAcademicYear, HttpServletResponse response)
 			throws EntityNotFoundException, DataNotFoundExceptions, DocumentException, IOException {
 		studentBusiness.generateTranscript(id_semester, idAcademicYear, response);
 		ModelAndView model = new ModelAndView(REDIRECT_VIEW_CERTIFICATE);
@@ -54,15 +54,15 @@ public class StudentSpaceController {
 
 	@PostMapping("/view")
 	public ModelAndView filterSemester(@RequestParam("id_semester") Long id_semester,
-			@RequestParam("idAcademicYear") Long idAcademicYear)
+			@RequestParam(value = "idAcademicYear", required = false) Long idAcademicYear)
 			throws EntityNotFoundException, DataNotFoundExceptions {
 		ModelAndView model = new ModelAndView(PAGE_STUDENT);
 		model.addObject(ATTRIBUTE_SEMESTERS, studentBusiness.listSemesters());
 		List<Object> requirements = studentBusiness.getGrades(id_semester, idAcademicYear);
 		model.addObject(ATTRIBUTE_MODULE_GRADES, requirements.get(1));
 		model.addObject(ATTRIBUTE_SEMESTER_GRADE, requirements.get(0));
+		model.addObject("selectedSemester", id_semester);
 		model.addObject("url", "/student/view/download?id_semester=" + id_semester);
-		;
 		return model;
 	}
 

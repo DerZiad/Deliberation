@@ -21,7 +21,7 @@ public class ModuleGrade implements GradeNorm {
 
 	private boolean isValid = false;
 
-	private String state = "";// Compensé ou eliminé
+	private String state = "";// compensated or failed
 
 	@ManyToOne(cascade = { CascadeType.DETACH, CascadeType.PERSIST })
 	private AcademicYear academicYear;

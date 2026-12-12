@@ -9,7 +9,7 @@
 	<layout:put block="content" type="REPLACE">
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des enrollments pédagogiques</h5>
+				<h5 class="card-title">Pedagogical enrollments</h5>
 				<form action="/admin/enrollment/ListAdministrativeEnrollment"
 					method="POST">
 					<div class="col-md-6">
@@ -27,8 +27,7 @@
 					<div class="col-md-6">
 						<div class="position-relative form-group">
 							<input type="checkbox" class="form-class" name="checkYear"
-								checked /> <label for="Program" class="">Année
-								universitaire</label> <select id="listYear" name="id_academic_year"
+								checked /> <label for="Program" class="">Academic year</label> <select id="listYear" name="id_academic_year"
 								id="myInput" class="form-control">
 								<c:forEach var="year" items="${academic_years}">
 									<option value="${year.id_academic_year }">${year.academic_year }</option>
@@ -61,8 +60,7 @@
 					</div>
 					<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="typedeliberation" class="">Type de
-									enrollments</label>
+								<label for="typedeliberation" class="">Enrollment type</label>
 								<div class="row">
 									<div class="col-md-4">
 										<input type="radio" id="semester" name="enrollmentType"
@@ -96,7 +94,7 @@
 						</div>
 					<div class="col-md-9">
 						<div class="position-relative form-group">
-							<button class="btn btn-success">Valider</button>
+							<button class="btn btn-success">Show</button>
 						</div>
 
 					</div>
@@ -106,13 +104,13 @@
 					<thead>
 						<tr>
 							<th>Element</th>
-							<th>Année</th>
+							<th>Year</th>
 							<th>Module</th>
 							<th>Semester</th>
 							<th>Level</th>
 							<th>Program</th>
 							<th>Institution</th>
-							<th>Type Enrollment</th>
+							<th>Enrollment type</th>
 							<th>Action</th>
 
 						</tr>

@@ -18,14 +18,14 @@
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification</h5>
+						<h5 class="card-title">Edit details</h5>
 						<form class=""
 							action="/admin/program/profile/${semester.level.program.id_program}/levels/semesters/modify/${semester.id_semester}"
 							method="POST">
 							<div class="form-row">
 								<div class="col-md-6">
 									<div class="position-relative form-group">
-										<label for="name" class="">Label semester</label><input
+										<label for="name" class="">Semester label</label><input
 											name="semester_label" id="name" placeholder="" type="text"
 											value="${semester.semester_label}" class="form-control">
 									</div>
@@ -51,7 +51,7 @@
 								</div>
 							</div>
 
-							<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+							<button class="mt-2 btn btn-primary col-md-12" type="submit">Save</button>
 							<button class="mt-2 btn btn-danger col-md-12"
 								formaction="/admin/program/profile/${semester.level.program.id_program}/levels/semesters/delete/${semester.id_semester}"
 								formmethod="GET">Delete</button>

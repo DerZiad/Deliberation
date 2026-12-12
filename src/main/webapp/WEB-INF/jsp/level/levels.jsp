@@ -13,7 +13,7 @@
 					value="${program.id_program }" />
 				<div class="row">
 					<div class="col-md-6">
-						<h5 class="card-title">List des levels</h5>
+						<h5 class="card-title">Levels</h5>
 					</div>
 					<div class="col-md-4"></div>
 					<div class="col-md-2">
@@ -28,7 +28,7 @@
 						<tr>
 							<th>Level</th>
 							<th>Semester</th>
-							<th>Action sur semester</th>
+							<th>Semester actions</th>
 							<th>Graduating</th>
 						</tr>
 					</thead>

@@ -13,41 +13,41 @@
 				<div class="main-card mb-3 card">
 					<div class="card-body">
 						<h5 class="card-title">Professor: ${professor.professor_firstname } ${professor.professor_name}</h5>
-						<a href="/admin/professor/profile/${professor.id_professor }/elements"><button class="mb-2 mr-2 btn btn-warning btn-block">Les éléments du professor</button></a>
+						<a href="/admin/professor/profile/${professor.id_professor }/elements"><button class="mb-2 mr-2 btn btn-warning btn-block">Professor's elements</button></a>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification</h5>
+						<h5 class="card-title">Edit details</h5>
 						<form action="/admin/professor/profile/${professor.id_professor}"
 							method="POST">
 							<div class="position-relative form-group">
 								<label for="last_name" class="">Name: </label><input name="last_name"
-									id="last_name" placeholder="Name du professor" type="text"
+									id="last_name" placeholder="Last name" type="text"
 									class="form-control" value="${professor.professor_name }">
 							</div>
 							<div class="position-relative form-group">
-								<label for="first_name" class="">Prénom: </label><input name="first_name"
-									id="first_name" placeholder="Prénom du professor" type="text"
+								<label for="first_name" class="">First name</label><input name="first_name"
+									id="first_name" placeholder="First name" type="text"
 									class="form-control" value="${professor.professor_firstname }">
 							</div>
 							<div class="position-relative form-group">
 								<label for="emai" class="">Email: </label><input name="email"
-									id="email" placeholder="Email du professor" type="email"
+									id="email" placeholder="Email" type="email"
 									class="form-control" value="${professor.email_professor }">
 							</div>
 							<div class="position-relative form-group">
-								<label for="username" class="">Name d'user: </label><input name="username"
-									id="username" placeholder="Name d'user" type="text"
+								<label for="username" class="">Username</label><input name="username"
+									id="username" placeholder="Username" type="text"
 									class="form-control" value="${professor.user.username }">
 							</div>
-							<button class="mt-1 btn btn-primary" type="submit">Modify</button>
+							<button class="mt-1 btn btn-primary" type="submit">Save changes</button>
 							<button class="mt-1 btn btn-danger"
 								formaction="/admin/professor/delete/${professor.id_professor}" formmethod="GET">Delete</button>
 							<button class="mt-1 btn btn-danger"
-								formaction="/admin/professor/profile/${professor.id_professor}/updatepass" formmethod="GET">Rénetialiser le mot de passe</button>
+								formaction="/admin/professor/profile/${professor.id_professor}/updatepass" formmethod="GET">Reset password</button>
 
 						</form>
 					</div>

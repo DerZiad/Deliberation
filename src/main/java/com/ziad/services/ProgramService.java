@@ -48,7 +48,7 @@ public class ProgramService implements ProgramInterface {
 	public List<Institution> getInstitution() throws DataNotFoundExceptions {
 		List<Institution> lists_institutions = institutionRepository.findAll();
 		if (lists_institutions.size() == 0)
-			throw new DataNotFoundExceptions("Les lists des établissements sont empty");
+			throw new DataNotFoundExceptions("No institutions found");
 		return lists_institutions;
 	}
 
@@ -71,7 +71,7 @@ public class ProgramService implements ProgramInterface {
 		int years = (int) (semester_number / 2) + semester_number % 2;
 		int order = 0;
 		for (int i = 1; i <= years; i++) {
-			Level level = new Level((i == 1) ? "1 ère Année" : i + " ème Année", false, 10d, program);
+			Level level = new Level("Year " + i, false, 10d, program);
 			Semester semester1 = new Semester(10d, "Semester " + ++order, level, SemesterType.WINTER, order);
 			Semester semester2 = new Semester(10d, "Semester " + ++order, level, SemesterType.SPRING, order);
 			levelRepository.save(level);
@@ -79,7 +79,7 @@ public class ProgramService implements ProgramInterface {
 			if (i != years || (i == years && semester_number % 2 == 0))
 				semesterRepository.save(semester2);
 		}
-		historyRepository.save(new History("program " + program_name + " créée", new Date()));
+		historyRepository.save(new History("Program " + program_name + " created", new Date()));
 
 	}
 
@@ -87,7 +87,7 @@ public class ProgramService implements ProgramInterface {
 	public List<Program> getProgramList() throws DataNotFoundExceptions {
 		List<Program> lists_programs = programRepository.findAll();
 		if (lists_programs.size() == 0)
-			throw new DataNotFoundExceptions("La list des filière est empty");
+			throw new DataNotFoundExceptions("No programs found");
 		return lists_programs;
 	}
 
@@ -97,7 +97,7 @@ public class ProgramService implements ProgramInterface {
 		model.addObject("program", program);
 		List<Institution> institutions = institutionRepository.findAll();
 		if (institutions.size() == 0)
-			throw new DataNotFoundExceptions("La list des établissement est empty");
+			throw new DataNotFoundExceptions("No institutions found");
 		model.addObject("institutions", institutions);
 		List<Semester> semesters = new ArrayList<Semester>();
 		for (Level level : program.getLevels()) {
@@ -117,8 +117,8 @@ public class ProgramService implements ProgramInterface {
 		Program program = programRepository.getOne(id_program);
 		List<Semester> old_semesters = semesterRepository.getSemestersByProgram(program);
 		int old_semester_num = (old_semesters == null) ? 0 : old_semesters.size();
-		historyRepository.save(new History("program " + program.getProgram_name() + " modifié en " + name
-				+ ", number de semester changé de " + old_semester_num + " en " + semester_number, new Date()));
+		historyRepository.save(new History("Program " + program.getProgram_name() + " renamed to " + name
+				+ ", number of semesters changed from " + old_semester_num + " to " + semester_number, new Date()));
 		program.setProgram_name(name);
 		Institution institution = institutionRepository.getOne(institution_id);
 		if (institution != null)
@@ -142,7 +142,7 @@ public class ProgramService implements ProgramInterface {
 		long years = (long) (semester_number / 2) + semester_number % 2;
 		if (old_semester_num != semester_number)
 			for (int i = 1; i <= years; i++) {
-				Level level = new Level((i == 1) ? "1 ère Année" : i + " ème Année", false, 10d, program);
+				Level level = new Level("Year " + i, false, 10d, program);
 				Semester semester1 = new Semester(10d, "Semester " + i, level, SemesterType.WINTER, 1);
 				Semester semester2 = new Semester(10d, "Semester " + (2 * i), level, SemesterType.SPRING, 2);
 				level.addSemester(semester1);
@@ -158,7 +158,7 @@ public class ProgramService implements ProgramInterface {
 	public void deleteProgram(Long id) throws EntityNotFoundException {
 		Program program = programRepository.getOne(id);
 		String name = program.getProgram_name();
-		historyRepository.save(new History("program " + name + " supprimée", new Date()));
+		historyRepository.save(new History("Program " + name + " deleted", new Date()));
 		programRepository.delete(program);
 	}
 

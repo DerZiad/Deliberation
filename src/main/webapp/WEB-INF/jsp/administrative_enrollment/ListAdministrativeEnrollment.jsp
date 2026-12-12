@@ -9,15 +9,13 @@
 	<layout:put block="content" type="REPLACE">
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des enrollments administrative
-					des students</h5>
+				<h5 class="card-title">Administrative enrollments</h5>
 				<form action="/admin/enrollment/ListAdministrativeEnrollment"
 					method="POST">
 					<div class="col-md-6">
 						<div class="position-relative form-group">
 							<input type="checkbox" class="form-class" name="checkYear"
-								checked /> <label for="Program" class="">Année
-								universitaire</label> <select id="listYear" name="id_academic_year"
+								checked /> <label for="Program" class="">Academic year</label> <select id="listYear" name="id_academic_year"
 								id="myInput" class="form-control">
 								<c:forEach var="year" items="${academic_years}">
 									<option value="${year.id_academic_year }">${year.academic_year }</option>
@@ -62,7 +60,7 @@
 					</div>
 					<div class="col-md-9">
 						<div class="position-relative form-group">
-							<button class="btn btn-success">Valider</button>
+							<button class="btn btn-success">Show</button>
 						</div>
 
 					</div>
@@ -72,14 +70,14 @@
 					<thead>
 						<tr>
 							<th class="th-sm">Massar</th>
-							<th class="th-sm">Name Student</th>
-							<th class="th-sm">Date de preinscription</th>
-							<th class="th-sm">Date Validation d'enrollment</th>
-							<th class="th-sm">Année Académique</th>
+							<th class="th-sm">Student</th>
+							<th class="th-sm">Pre-registration date</th>
+							<th class="th-sm">Enrollment date</th>
+							<th class="th-sm">Academic year</th>
 							<th class="th-sm">Program</th>
 							<th class="th-sm">Institution</th>
-							<th class="th-sm">Enrollment administrative</th>
-							<th class="th-sm">Enrollment pédagogique</th>
+							<th class="th-sm">Administrative enrollment</th>
+							<th class="th-sm">Pedagogical enrollment</th>
 						</tr>
 					</thead>
 					<tbody>

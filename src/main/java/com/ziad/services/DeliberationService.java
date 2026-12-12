@@ -122,7 +122,7 @@ public class DeliberationService implements DeliberationInterface {
 	@Autowired
 	private Algorithms algorithmRepository;
 
-	private static final String ATTRIBUTE_PARENT_CLASS = "mero";
+	private static final String ATTRIBUTE_PARENT_CLASS = "baseLayout";
 
 	public void generateExcel(Long id_element, Long id_year, HttpServletResponse response)
 			throws EntityNotFoundException, IOException {
@@ -180,7 +180,7 @@ public class DeliberationService implements DeliberationInterface {
 				List<Student> student = studentRepository.listStudentByMassarNameFirstname(massar, name, firstname);
 				if (student.size() != 1) {
 					credentials.addError("Error " + cmp,
-							"l'student " + massar + " " + name + " " + firstname + " est introuvable");
+							"Student " + massar + " " + name + " " + firstname + " was not found");
 
 				} else {
 					ElementGrade elementGrade = elementGradeRepository
@@ -197,7 +197,7 @@ public class DeliberationService implements DeliberationInterface {
 
 				cmp++;
 			} catch (Exception e) {
-				credentials.addError("Error " + cmp, " il se trouve une error dans la ligne " + cmp);
+				credentials.addError("Error " + cmp, "There is an error on line " + cmp);
 			}
 
 		}
@@ -238,7 +238,7 @@ public class DeliberationService implements DeliberationInterface {
 				List<Student> student = studentRepository.listStudentByMassarNameFirstname(massar, name, firstname);
 				if (student.size() != 1) {
 					credentials.addError("Error " + cmp,
-							"l'student " + massar + " " + name + " " + firstname + " est introuvable");
+							"Student " + massar + " " + name + " " + firstname + " was not found");
 
 				} else {
 					ElementGrade elementGrade = elementGradeRepository
@@ -251,7 +251,7 @@ public class DeliberationService implements DeliberationInterface {
 
 				cmp++;
 			} catch (Exception e) {
-				credentials.addError("Error " + cmp, " il se trouve une error dans la ligne " + cmp);
+				credentials.addError("Error " + cmp, "There is an error on line " + cmp);
 			}
 
 		}
@@ -312,7 +312,7 @@ public class DeliberationService implements DeliberationInterface {
 		List<Semester> semesters = semesterRepository.findAll();
 
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
@@ -349,7 +349,7 @@ public class DeliberationService implements DeliberationInterface {
 		List<Semester> semesters = semesterRepository.findAll();
 
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
@@ -410,7 +410,7 @@ public class DeliberationService implements DeliberationInterface {
 	@Override
 	public List<Deliberation> listDeliberation(HttpServletRequest req) throws DataNotFoundExceptions {
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
@@ -431,7 +431,7 @@ public class DeliberationService implements DeliberationInterface {
 			throws DataNotFoundExceptions, EntityNotFoundException {
 
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
@@ -468,7 +468,7 @@ public class DeliberationService implements DeliberationInterface {
 	public ArrayList<Object> getRequirementPageDeliberationByLevel(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException {
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());

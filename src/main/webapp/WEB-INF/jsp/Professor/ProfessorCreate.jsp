@@ -10,13 +10,13 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Add d'un professor</h5>
+				<h5 class="card-title">New professor</h5>
 				<form class="" action="/admin/professor/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
 								<label for="last_name" class="">Name: </label><input
-									name="last_name" id="last_name" placeholder="Name du professor"
+									name="last_name" id="last_name" placeholder="Last name"
 									type="text" class="form-control">
 							</div>
 						</div>
@@ -24,8 +24,8 @@
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="first_name" class="">Prénom: </label><input
-									name="first_name" id="first_name" placeholder="Prénom du professor"
+								<label for="first_name" class="">First name</label><input
+									name="first_name" id="first_name" placeholder="First name"
 									type="text" class="form-control">
 							</div>
 						</div>
@@ -34,12 +34,12 @@
 						<div class="col-md-6">
 							<div class="position-relative form-group">
 								<label for="email" class="">Email: </label><input
-									name="email" id="email" placeholder="Email du professor"
+									name="email" id="email" placeholder="Email"
 									type="email" class="form-control">
 							</div>
 						</div>
 					</div>
-					<button class="mt-2 btn btn-primary col-md-6" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-6" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

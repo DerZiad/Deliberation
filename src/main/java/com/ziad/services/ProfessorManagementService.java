@@ -47,7 +47,7 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 		user.addRole(AppRole.ROLE_PROFESSOR);
 		professorRepository.save(professor);
 		historyRepository
-				.save(new History("Professor " + first_name + " " + last_name + " créé", new java.util.Date()));
+				.save(new History("Professor " + first_name + " " + last_name + " created", new java.util.Date()));
 	}
 
 	@Override
@@ -61,7 +61,7 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 		User user = professor.getUser();
 		user.addRole(AppRole.ROLE_PROFESSOR);
 		historyRepository
-				.save(new History("Professor " + first_name + " " + last_name + " modifié", new java.util.Date()));
+				.save(new History("Professor " + first_name + " " + last_name + " updated", new java.util.Date()));
 		professorRepository.save(professor);
 	}
 
@@ -69,7 +69,7 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 	public List<Professor> listProfessors() throws DataNotFoundExceptions {
 		List<Professor> professors = professorRepository.findAll();
 		if (professors == null || professors.size() == 0)
-			throw new DataNotFoundExceptions("La list des professors est empty");
+			throw new DataNotFoundExceptions("No professors found");
 		return professors;
 	}
 
@@ -82,7 +82,7 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 	public void deleteProfessor(Long id) throws EntityNotFoundException {
 		Professor professor = professorRepository.getOne(id);
 		historyRepository.save(new History(
-				"Professor " + professor.getProfessor_firstname() + " " + professor.getProfessor_name() + " supprimé",
+				"Professor " + professor.getProfessor_firstname() + " " + professor.getProfessor_name() + " deleted",
 				new java.util.Date()));
 		professorRepository.delete(professor);
 	}
@@ -98,8 +98,8 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 		Professor professor = professorRepository.getOne(id);
 		List<Element> elements = professor.getElements();
 		if (elements.size() == 0)
-			throw new DataNotFoundExceptions("La list des élements du professor " + professor.getProfessor_name()
-					+ " " + professor.getProfessor_firstname() + " est empty");
+			throw new DataNotFoundExceptions("Professor " + professor.getProfessor_name()
+					+ " " + professor.getProfessor_firstname() + " has no elements");
 		return elements;
 	}
 
@@ -133,9 +133,9 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 		List<Program> programs = programRepository.findAll();
 		List<Element> elements = elementRepository.findAll();
 		if (programs.size() == 0)
-			throw new DataNotFoundExceptions("La list des programs est empty");
+			throw new DataNotFoundExceptions("No programs found");
 		if (elements.size() == 0)
-			throw new DataNotFoundExceptions("La list des elements est empty");
+			throw new DataNotFoundExceptions("No elements found");
 		HashMap<String, Object> components = new HashMap<String, Object>();
 		components.put(ATTRIBUTE_PROGRAMS, programs);
 		components.put(ATTRIBUTE_ELEMENTS, elements);

@@ -33,7 +33,6 @@ public class PrincipalControllers {
 			Collection<? extends GrantedAuthority> autorities = authentication.getAuthorities();
 			for (AppRole role : AppRole.values()) {
 				if (autorities.contains(new SimpleGrantedAuthority("ROLE_" + role.getRole()))) {
-					System.out.println("redirect:" + role.getSpace());
 					model = new ModelAndView("redirect:" + role.getSpace());
 				}
 			}
@@ -54,7 +53,7 @@ public class PrincipalControllers {
 			model = new ModelAndView("login");
 			String err = request.getParameter("error");
 			if (err != null && err.equals("true")) {
-				model.addObject("err", "Vos identifiants sont incorrects.");
+				model.addObject("err", "The username or password is incorrect.");
 			}
 		}
 		return model;
@@ -81,7 +80,9 @@ public class PrincipalControllers {
 			AnonymousException.isAnonymous(authentication);
 			model = new ModelAndView("redirect:/");
 		} catch (AnonymousException e) {
-			model = new ModelAndView("login");
+			model = new ModelAndView("forgotpwd");
+			model.addObject("info",
+					"Request received. Password resets are handled by the faculty office: contact your administrator to receive a new password.");
 		}
 		return model;
 	}

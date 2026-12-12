@@ -10,13 +10,13 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">My étudiants</h5>
+				<h5 class="card-title">My students</h5>
 				<form class="form-group"
 					action="/professor/listElements/${element.id_element}"
 					method="POST">
 					<div class="col-md-6">
 						<div class="position-relative form-group">
-							<label for="name" class="">Année academic</label> 
+							<label for="name" class="">Academic year</label> 
 							<select id="academic_year" name="year" class="form-control">
 									<option value="${year.id_academic_year}" selected>${year}</option>
 								</select>
@@ -46,7 +46,7 @@
 						<tr>
 							<th class="th-sm">CNE</th>
 							<th class="th-sm">Name</th>
-							<th class="th-sm">Prénom</th>
+							<th class="th-sm">First name</th>
 						</tr>
 					</thead>
 					<tbody id="students">

@@ -56,7 +56,7 @@ public class EnrollController {
 				nationality, gender, birth_date, birth_place, city, province, bac_year, bac_type, mention, high_school,
 				bac_place, academy, email, id_institution);
 		ModelAndView model = new ModelAndView(PAGE_SUCCES);
-		model.addObject(ATTRIBUTE_MESSAGE,"Vous allez receive un email de confirmation de votre enrollment");
+		model.addObject(ATTRIBUTE_MESSAGE,"We sent you an email. Open the link in it to confirm your registration.");
 		return model;
 	}
 
@@ -64,7 +64,7 @@ public class EnrollController {
 	public ModelAndView confirmPerSms(@PathVariable("id_online_registration") Long id_online_registration) {
 		enrollment_business.confirmOnlineRegistration(id_online_registration);
 		ModelAndView model = new ModelAndView(PAGE_SUCCES);
-		model.addObject(ATTRIBUTE_MESSAGE,"Votre enrollment a été confirmé avec succes");
+		model.addObject(ATTRIBUTE_MESSAGE,"Your registration is confirmed.");
 		return model;
 	}
 }

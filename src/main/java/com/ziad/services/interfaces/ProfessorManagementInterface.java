@@ -23,7 +23,7 @@ public interface ProfessorManagementInterface {
 	
 	/**
 	 * 
-	 * Elements by professor opérations
+	 * Elements by professor operations
 	 * 
 	 * */
 	public static final String ATTRIBUTE_ELEMENTS = "elements";

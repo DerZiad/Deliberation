@@ -10,18 +10,18 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des enrollments d'étudiants</h5>
+				<h5 class="card-title">Student enrollments</h5>
 				<table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Element</th>
-							<th>Année</th>
+							<th>Year</th>
 							<th>Module</th>
 							<th>Semester</th>
 							<th>Level</th>
 							<th>Program</th>
 							<th>Institution</th>
-							<th>Type Enrollment</th>
+							<th>Enrollment type</th>
 							<th>Action</th>
 
 						</tr>

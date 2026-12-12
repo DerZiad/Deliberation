@@ -10,8 +10,8 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Grades de l'élément</h5>
-				<form method="POST" action="/professor/grade/add"
+				<h5 class="card-title">Element grades</h5>
+				<form method="POST" action="/gradeManagement/add"
 					enctype="multipart/form-data">
 					<div class="form-row">
 						<div class="col-md-3">
@@ -37,7 +37,7 @@
 							</div>
 						</div>
 						<button class="mt-2 btn btn-primary col-md-12" id="valider"
-							type="submit">Valider</button>
+							type="submit">Save</button>
 					</div>
 				</form>
 			</div>

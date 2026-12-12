@@ -32,7 +32,7 @@
 					</div>
 					<div class="col-md-6">
 						<div class="position-relative form-group">
-							<button class="btn btn-success">Download Pdf Resument</button>
+							<button class="btn btn-success">Download PDF summary</button>
 						</div>
 					</div>
 
@@ -45,7 +45,7 @@
 						<tr>
 							<th class="th-sm">Massar</th>
 							<th class="th-sm">Name</th>
-							<th class="th-sm">Prénom</th>
+							<th class="th-sm">First name</th>
 							<th class="th-sm">Grade</th>
 							<th class="th-sm">Status</th>
 						</tr>
@@ -72,7 +72,7 @@
 		<c:if test="${not deliberation.isDelibered() }">
 			<div class="main-card mb-3 card">
 				<div class="card-body">
-					<h5 class="card-title">Déliberation d'element en Retake</h5>
+					<h5 class="card-title">Element deliberation (retake)</h5>
 					<form class=""
 						action="/delib/deliberationelementprofile/${deliberation.idDeliberation }"
 						method="POST" enctype="multipart/form-data">
@@ -97,8 +97,7 @@
 								<div class="form-check">
 									<input type="checkbox" class="form-check-input"
 										id="consideration" name="consideration" value="1"> <label
-										class="form-check-label" for="consideration">Les grades
-										controles et Tp seront considérés dans le calculate</label>
+										class="form-check-label" for="consideration">Include continuous assessment and lab grades in the calculation</label>
 								</div>
 							</div>
 						</div>
@@ -106,7 +105,7 @@
 							formaction="/delib/downloadRetake/${deliberation.idDeliberation }"
 							class="mt-2 btn btn-primary col-md-12" type="submit">Download
 							List Retake</button>
-						<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+						<button class="mt-2 btn btn-primary col-md-12" type="submit">Run deliberation</button>
 					</form>
 				</div>
 				${error}

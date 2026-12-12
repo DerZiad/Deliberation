@@ -13,7 +13,7 @@
 				<div class="main-card mb-3 card">
 					<div class="card-body">
 						<h5 class="card-title">module: ${module.module_label }</h5>
-						<a href="/admin/module/profile/${module.id_module}/element/create"><button class="mb-2 mr-2 btn btn-primary btn-block">Les éléments du module</button></a>
+						<a href="/admin/module/profile/${module.id_module}/element/create"><button class="mb-2 mr-2 btn btn-primary btn-block">Module elements</button></a>
 
 					</div>
 				</div>
@@ -21,12 +21,12 @@
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification</h5>
+						<h5 class="card-title">Edit details</h5>
 						<form action="/admin/module/modify/${module.id_module}"
 							method="POST">
 							<div class="position-relative form-group">
 								<label for="name" class="">Name: </label><input name="name"
-									id="name" placeholder="Name de l'établissement" type="text"
+									id="name" placeholder="Name" type="text"
 									class="form-control" value="${module.module_label }">
 							</div>
 							<div class="position-relative form-group">
@@ -38,7 +38,7 @@
 								</select>
 							</div>
 							<div class="position-relative form-group">
-								<label for="professor_id" class="">Professor Head:</label>
+								<label for="professor_id" class="">Module head</label>
 								<select name="professor_id" id="exampleSelect" class="form-control">
 									<c:forEach var="professor" items="${professors }">
 										<option value="${professor.id_professor}" <c:if test="${module.module_head.id_professor eq professor.id_professor }"> selected</c:if>> ${professor.professor_name } ${professor.professor_firstname}</option>
@@ -46,7 +46,7 @@
 								</select>
 							</div>
 							<button class="mt-1 btn btn-primary"
-								formaction="/admin/module/profile/${module.id_module}" formmethod="POST">Modify</button>
+								formaction="/admin/module/profile/${module.id_module}" formmethod="POST">Save changes</button>
 							<button class="mt-1 btn btn-danger"
 								formaction="/admin/module/delete/${module.id_module}" formmethod="GET">Delete</button>
 						</form>

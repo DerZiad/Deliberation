@@ -10,18 +10,18 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Création d'un établissement</h5>
+				<h5 class="card-title">New institution</h5>
 				<form class="" action="/admin/institution/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Name de l'établissement</label><input
-									name="name" id="name" placeholder="Name de l'établissement"
+								<label for="name" class="">Name</label><input
+									name="name" id="name" placeholder="Name"
 									type="text" class="form-control">
 							</div>
 						</div>
 					</div>
-					<button class="mt-2 btn btn-primary col-md-6" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-6" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

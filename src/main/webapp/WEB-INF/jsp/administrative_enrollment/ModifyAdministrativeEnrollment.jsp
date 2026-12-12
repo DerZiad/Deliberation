@@ -10,7 +10,7 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Enrollment Administrative de l'Student</h5>
+				<h5 class="card-title">Administrative enrollment</h5>
 				<form class=""
 					action="/admin/enrollment/ModifyAdministrativeEnrollment/${ia.composite_association_id.program.id_program}/${ia.composite_association_id.student.id_student}"
 					method="POST" enctype="multipart/form-data">
@@ -18,7 +18,7 @@
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="last_name_fr" class="">Name en français</label><input
+								<label for="last_name_fr" class="">Last name</label><input
 									name="last_name_fr" id="last_name_fr" placeholder=""
 									type="text" class="form-control"
 									value="<c:out value="${ia.composite_association_id.student.first_name_fr }"/>">
@@ -26,7 +26,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="last_name_ar" class="">Name en arabe</label><input
+								<label for="last_name_ar" class="">Last name (Arabic)</label><input
 									name="last_name_ar" id="last_name_ar" placeholder=""
 									type="text" class="form-control"
 									value="<c:out value="${ia.composite_association_id.student.first_name_ar }" />" />
@@ -36,7 +36,7 @@
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="first_name_fr" class="">Prénom en français</label><input
+								<label for="first_name_fr" class="">First name</label><input
 									name="first_name_fr" id="first_name_fr" placeholder=""
 									type="text" class="form-control"
 									value="<c:out value="${ia.composite_association_id.student.last_name_fr }"/>" />
@@ -44,7 +44,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="first_name_ar" class="">Prénom en arabe</label><input
+								<label for="first_name_ar" class="">First name (Arabic)</label><input
 									name="first_name_ar" id="first_name_ar" placeholder=""
 									type="text" class="form-control"
 									value="<c:out value="${ia.composite_association_id.student.last_name_ar }"/>" />
@@ -73,7 +73,7 @@
 					<div class="form-row">
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="nationality" class="">Nationalité</label> <select
+								<label for="nationality" class="">Nationality</label> <select
 									name="nationality" id="exampleSelect" class="form-control">
 									<c:forEach var="country" items="${countries}">
 										<option value="${country.keyCountry}"
@@ -85,7 +85,7 @@
 						</div>
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="city" class="">Ville</label><input name="city"
+								<label for="city" class="">City</label><input name="city"
 									id="city" placeholder="" type="text" class="form-control"
 									value="<c:out value="${ia.composite_association_id.student.city }"/>" />
 							</div>
@@ -94,7 +94,7 @@
 						<div class="col-md-6">
 
 							<div class="card-body">
-								<h5 class="card-title">Sexe</h5>
+								<h5 class="card-title">Gender</h5>
 								<div class="position-relative form-group">
 									<div>
 										<div class="custom-radio custom-control">
@@ -117,7 +117,7 @@
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="birth_date" class="">Date de birth</label><input
+								<label for="birth_date" class="">Date of birth</label><input
 									name="birth_date" id="birth_date" type="date"
 									class="form-control"
 									value="<c:out value="${ia.composite_association_id.student.birth_date.toString().substring(0,10)}"/>" />
@@ -125,7 +125,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="birth_place" class="">Lieu de birth</label><input
+								<label for="birth_place" class="">Place of birth</label><input
 									name="birth_place" id="birth_place" placeholder="" type="text"
 									class="form-control"
 									value="<c:out value="${ia.composite_association_id.student.birth_place}"/>" />
@@ -143,7 +143,7 @@
 						</div>
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="bac_year" class="">Année bac</label><input
+								<label for="bac_year" class="">Baccalaureate year</label><input
 									name="bac_year" id="bac_year" placeholder="" type="number"
 									value="<c:out value="${ia.composite_association_id.student.bac_year}"/>"
 									class="form-control">
@@ -153,7 +153,7 @@
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="bac_type" class="">Type du bac</label><input
+								<label for="bac_type" class="">Baccalaureate type</label><input
 									name="bac_type" id="bac_type" placeholder="" type="text"
 									value="<c:out value="${ia.composite_association_id.student.bac_type}"/>"
 									class="form-control" />
@@ -171,7 +171,7 @@
 					<div class="form-row">
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="high_school" class="">Lycée</label><input
+								<label for="high_school" class="">High school</label><input
 									name="high_school" id="high_school" placeholder="" type="text"
 									value="<c:out value="${ia.composite_association_id.student.high_school}"/>"
 									class="form-control" />
@@ -179,7 +179,7 @@
 						</div>
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="bac_place" class="">Lieu d'obtention du bac</label><input
+								<label for="bac_place" class="">Baccalaureate place</label><input
 									name="bac_place" id="bac_place" placeholder="" type="text"
 									value="<c:out value="${ia.composite_association_id.student.bac_place}"/>"
 									class="form-control" />
@@ -187,7 +187,7 @@
 						</div>
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="academy" class="">Académie</label><input
+								<label for="academy" class="">Academy</label><input
 									name="academy" id="academy" placeholder="" type="text"
 									value="<c:out value="${ia.composite_association_id.student.academy}"/>"
 									class="form-control">
@@ -219,8 +219,7 @@
 					<div class="form-row">
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="date_pre_enrollment" class="">Date de
-									preinscription</label><input name="date_pre_enrollment"
+								<label for="date_pre_enrollment" class="">Pre-registration date</label><input name="date_pre_enrollment"
 									id="date_pre_enrollment"
 									value="${ia.date_pre_enrollment.toString().substring(0,10)}"
 									type="date" class="form-control">
@@ -228,8 +227,7 @@
 						</div>
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="date_valid_enrollment" class="">Date
-									Validation d'enrollment</label><input name="date_valid_enrollment"
+								<label for="date_valid_enrollment" class="">Enrollment date</label><input name="date_valid_enrollment"
 									id="date_valid_enrollment"
 									value="<c:out value="${ia.date_valid_enrollment.toString().substring(0,10)}"/>"
 									type="date" class="form-control">
@@ -237,7 +235,7 @@
 						</div>
 						<div class="col-md-3">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Année academic</label>
+								<label for="academic_year" class="">Academic year</label>
 								<select id="academic_year" name="academic_year"
 									class="form-control">
 									<option value="${ia.academic_year }">${ia.academic_year}
@@ -259,7 +257,7 @@
 									</div>
 									<div class="col-md-6">
 										<div class="col-md-6">
-											<label for="photo" class="">Inserer Photo</label> <input
+											<label for="photo" class="">Photo</label> <input
 												name="photo" id="file" type="file" />
 										</div>
 									</div>
@@ -279,7 +277,7 @@
 									</div>
 									<div class="col-md-6">
 										<div class="col-md-6">
-											<label for="file" class="">Inserer Bac</label> <input
+											<label for="file" class="">Baccalaureate certificate</label> <input
 												class="form-control-file" name="bac" id="file" type="file" />
 										</div>
 									</div>
@@ -298,7 +296,7 @@
 									</div>
 									<div class="col-md-6">
 										<div class="col-md-6">
-											<label for="photo" class="">Inserer Acte de birth</label>
+											<label for="photo" class="">Birth certificate</label>
 											<input name="an" id="file" type="file" />
 										</div>
 									</div>
@@ -318,7 +316,7 @@
 									</div>
 									<div class="col-md-6">
 										<div class="col-md-6">
-											<label for="file" class="">Inserer Relevé de grade</label> <input
+											<label for="file" class="">Grade transcript</label> <input
 												name="rn" id="file" type="file" />
 										</div>
 									</div>
@@ -339,7 +337,7 @@
 									</div>
 									<div class="col-md-6">
 										<div class="col-md-6">
-											<label for="cin" class="">Inserer Cin</label> <input
+											<label for="cin" class="">National ID card</label> <input
 												name="cin" id="file" type="file" />
 										</div>
 									</div>
@@ -352,7 +350,7 @@
 
 
 
-					<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-12" type="submit">Save</button>
 
 				</form>
 

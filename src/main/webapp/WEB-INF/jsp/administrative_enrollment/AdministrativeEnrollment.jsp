@@ -10,7 +10,7 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Enrollment Administrative de l'Student</h5>
+				<h5 class="card-title">Administrative enrollment</h5>
 				<form class=""
 					action="/admin/enrollment/AdministrativeEnrollment/${onlineRegistration}"
 					method="Post" enctype="multipart/form-data">
@@ -35,7 +35,7 @@
 
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Année academic</label>
+								<label for="academic_year" class="">Academic year</label>
 								<select id="academic_year" name="academic_year" class="form-control">
 									<option value="${year.id_academic_year}" selected>${year}</option>
 								</select>
@@ -45,40 +45,38 @@
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Inserer photo</label><input
+								<label for="academic_year" class="">Photo</label><input
 									name="photo" id="file" type="file" class="form-control-file">
 							</div>
 						</div>
 						<div class="col-md-6" id="bac">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Inserer Bac</label><input
+								<label for="academic_year" class="">Baccalaureate certificate</label><input
 									name="bac" id="file" type="file" class="form-control-file">
 							</div>
 						</div>
 
 						<div class="col-md-6" id="rn">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Inserer Relevé de
-									grade</label><input name="rn" id="file" type="file"
+								<label for="academic_year" class="">Grade transcript</label><input name="rn" id="file" type="file"
 									class="form-control-file">
 							</div>
 						</div>
 						<div class="col-md-6" id="an">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Inserer Acte de
-									birth</label><input name="an" id="file" type="file"
+								<label for="academic_year" class="">Birth certificate</label><input name="an" id="file" type="file"
 									class="form-control-file">
 							</div>
 						</div>
 						<div class="col-md-6" id="cin">
 							<div class="position-relative form-group">
-								<label for="academic_year" class="">Inserer Cin</label><input
+								<label for="academic_year" class="">National ID card</label><input
 									name="cin" id="file" type="file" class="form-control-file">
 							</div>
 						</div>
 					</div>
 					
-					<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+					<button class="mt-2 btn btn-primary col-md-12" type="submit">Save</button>
 				</form>
 			</div>
 		</div>

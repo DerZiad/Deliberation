@@ -4,7 +4,7 @@
 	prefix="layout"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
-<layout:extends name="${mero}">
+<layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
 
 
@@ -12,15 +12,15 @@
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification de profile</h5>
+						<h5 class="card-title">Edit profile</h5>
 						<form action="/account" method="POST" class="alert alert-primary">
 							<input type="hidden" name="action" value="changepassword" />
 							<div class="position-relative form-group">
-								<label for="name" class="">Mot de passe: </label><input
+								<label for="name" class="">Password</label><input
 									name="password" type="password" class="form-control">
 							</div>
 							<div class="position-relative form-group">
-								<label for="name" class="">Confirm mot de passe: </label><input
+								<label for="name" class="">Confirm password</label><input
 									name="cfpassword" type="password" class="form-control">
 							</div>
 							<c:if test="${message ne null }">
@@ -33,7 +33,7 @@
 									<c:out value="${error}" />
 								</div>
 							</c:if>
-							<button class="mt-1 btn btn-primary" type="submit">Modify</button>
+							<button class="mt-1 btn btn-primary" type="submit">Save changes</button>
 						</form>
 						<c:if test="${not user.isAdministrator() }">
 							<form action="/account" method="POST" class="alert alert-primary">
@@ -52,7 +52,7 @@
 										<c:out value="${error}" />
 									</div>
 								</c:if>
-								<button class="mt-1 btn btn-primary" type="submit">Modify</button>
+								<button class="mt-1 btn btn-primary" type="submit">Save changes</button>
 							</form>
 						</c:if>
 					</div>

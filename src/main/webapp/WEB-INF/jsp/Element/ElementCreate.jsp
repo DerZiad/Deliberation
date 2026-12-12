@@ -11,13 +11,13 @@
 		<div class="main-card mb-3 card">
 			<div class="card-body">
 				<form class="from-group" action="/admin/module/profile/${module.id_module}/element/create" method="POST">
-					<h5 class="card-title">Création d'un element</h5>
+					<h5 class="card-title">New element</h5>
 
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Name d'element</label><input
-									name="name" id="name" placeholder="Name d'element" type="text"
+								<label for="name" class="">Element name</label><input
+									name="name" id="name" placeholder="Element name" type="text"
 									class="form-control">
 							</div>
 						</div>
@@ -56,7 +56,7 @@
 			</div>
 			<div class="main-card mb-3">
 				<div class="card-body">
-					<h5 class="card-title">List des modules</h5>
+					<h5 class="card-title">Modules</h5>
 					<table class="mb-0 table table-striped">
 						<thead>
 							<tr>

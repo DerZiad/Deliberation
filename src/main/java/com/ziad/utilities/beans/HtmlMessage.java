@@ -4,7 +4,7 @@ public class HtmlMessage {
 
 	protected String html = "\r\n"
 			+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n"
-			+ "<title>Welcome to One Touch</title>\r\n"
+			+ "<title>Deliberation</title>\r\n"
 			+ "<style type=\"text/css\">\r\n"
 			+ "#emailWrapperTable table {\r\n"
 			+ "	font: 13px Arial, Verdana, Helvetica, sans-serif;\r\n"
@@ -210,7 +210,7 @@ public class HtmlMessage {
 
 		this.html = "\r\n"
 				+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n"
-				+ "<title>Welcome to One Touch</title>\r\n"
+				+ "<title>Deliberation</title>\r\n"
 				+ "<style type=\"text/css\">\r\n"
 				+ "#emailWrapperTable table {\r\n"
 				+ "	font: 13px Arial, Verdana, Helvetica, sans-serif;\r\n"

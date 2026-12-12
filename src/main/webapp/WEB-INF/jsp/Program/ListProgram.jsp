@@ -9,12 +9,12 @@
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">List des filières</h5>
+				<h5 class="card-title">Programs</h5>
 				<table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Name</th>
-							<th>Établissement</th>
+							<th>Institution</th>
 						</tr>
 					</thead>
 					<tbody>

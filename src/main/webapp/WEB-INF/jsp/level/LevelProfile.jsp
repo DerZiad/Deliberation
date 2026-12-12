@@ -17,21 +17,21 @@
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification</h5>
+						<h5 class="card-title">Edit details</h5>
 						<form action="/admin/program/profile/${level.program.id_program}/levels/modify/${level.id_level}"
 							method="POST">
 							<div class="position-relative form-group">
 								<label for="name" class="">Name: </label><input name="level_label"
-									id="name" placeholder="Name de la filière" type="text"
+									id="name" placeholder="Name" type="text"
 									class="form-control" value="${level.level_label }">
 							</div>
 							<div class="position-relative form-group">
 								<label for="name" class="">Validation: </label><input name="validation"
-									id="name" placeholder="grade de validation" type="text"
+									id="name" placeholder="Validation grade" type="text"
 									class="form-control" value="${level.validation }">
 							</div>
 							
-							<button class="mt-1 btn btn-primary" type="submit">Modify</button>
+							<button class="mt-1 btn btn-primary" type="submit">Save changes</button>
 						</form>
 					</div>
 				</div>

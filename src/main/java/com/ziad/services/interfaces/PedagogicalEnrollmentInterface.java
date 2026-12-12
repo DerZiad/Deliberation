@@ -11,7 +11,7 @@ import com.ziad.models.PedagogicalEnrollment;
 
 public interface PedagogicalEnrollmentInterface {
 	/*
-	 * Créer enrollment pédagogique
+	 * Create a pedagogical enrollment
 	 * **/
 	public ArrayList<Object> preparePedagogicalEnrollmentPage(Long id_enrollment_program,Long id_enrollment_student) throws EntityNotFoundException;
 	public void saveInformation(Long id_student,Long idAcademicYear, HttpServletRequest request)
@@ -20,13 +20,13 @@ public interface PedagogicalEnrollmentInterface {
 	public ArrayList<Object> listEnrollmentsPedagogical() throws DataNotFoundExceptions;
 	
 	/**
-	 * List enrollment pédagogique
+	 * List pedagogical enrollments
 	 * */
 	public List<PedagogicalEnrollment> prepareEnrollmentListpage(Long id_student) throws EntityNotFoundException,DataNotFoundExceptions;
 
 
 	/**
-	 * Delete Enrollment pédagogique
+	 * Delete Pedagogical enrollment
 	 * */
 	
 }

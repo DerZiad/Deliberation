@@ -57,8 +57,8 @@ public class HomeController {
 	private AdministrativeEnrollmentRepository administrativeEnrollmentRepository;
 
 	/**
-	 * Je n'ai pas met de business car on aura pas beaucoup de traitement <3
-	 * 
+	 * Dashboards only read a few lists, so this controller talks to the
+	 * repositories directly instead of going through a service.
 	 **/
 
 	@Autowired
@@ -68,11 +68,10 @@ public class HomeController {
 	public ModelAndView getAdministratorHomePage(HttpServletRequest req) throws AnonymousException {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		if (authentication instanceof AnonymousAuthenticationToken)
-			throw new AnonymousException("Acces Denied");
+			throw new AnonymousException("Access denied");
 		ModelAndView model = new ModelAndView(PAGE_ADMINISTRATOR);
 		saveSession(req);
 		model.addObject("dashboard", ACTIVE);
-		model.addObject("message", "HELLO WORLD");
 		model.addObject(ATTRIBUTE_PROGRAMS, programRepository.findAll());
 		model.addObject(ATTRIBUTE_STUDENTS, studentRepository.findAll());
 
@@ -81,7 +80,7 @@ public class HomeController {
 		model.addObject(ATTRIBUTE_PROFESSORS, lists);
 
 		List<SemesterGrade> grades = semesterGradeRepository.findAll();
-		Collections.sort(grades);
+		grades.sort(Collections.reverseOrder());
 		model.addObject(ATTRIBUTE_SEMESTER_GRADES, grades);
 		model.addObject(ATTRIBUTE_DICTS,loadImages());
 
@@ -92,20 +91,15 @@ public class HomeController {
 	public ModelAndView getProfessorHomePage(HttpServletRequest req) throws AnonymousException {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		if (authentication instanceof AnonymousAuthenticationToken)
-			throw new AnonymousException("Acces Denied");
-		/**
-		 * Verifier le role de la connexion
-		 **/
+			throw new AnonymousException("Access denied");
 
 		String username = authentication.getName();
 		User user = userRepository.getUserByUsername(username);
-		System.out.println("i m professor");
 		saveSession(req);
 
 		ModelAndView model = new ModelAndView(PAGE_PROFESSOR);
 		model.addObject("dashboard", ACTIVE);
 		model.addObject("user", user);
-		model.addObject("message", "HELLO WORLD");
 		return model;
 	}
 	
@@ -113,7 +107,7 @@ public class HomeController {
 	public ModelAndView getStudentHomePage(HttpServletRequest req) throws AnonymousException {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		if (authentication instanceof AnonymousAuthenticationToken)
-			throw new AnonymousException("Acces Denied");
+			throw new AnonymousException("Access denied");
 		saveSession(req);
 
 		ModelAndView model = new ModelAndView("redirect:/student/view");

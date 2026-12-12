@@ -56,7 +56,6 @@ public class EnrollmentService implements EnrollmentInterface {
 		online_registration.setFirst_name_ar(first_name_ar);
 		online_registration.setMassar_edu(massar_edu);
 		online_registration.setCne(cne);
-		System.out.println(birth_date);
 		/**
 		 * Grabbing country
 		 */
@@ -80,26 +79,20 @@ public class EnrollmentService implements EnrollmentInterface {
 		online_registration.setInstitution(institution);
 		online_registration_repository.save(online_registration);
 		ContinueMessage message = new ContinueMessage(online_registration.getEmail(),
-				"Veuillez confirm votre enrollment en ligne", "Confirmation email",
+				"Please confirm your online registration", "Confirmation email",
 				online_registration.getFirst_name_fr() + " " + online_registration.getLast_name_fr(),
 				"/student/confirmation/" + online_registration.getId_online_registration());
 		mailer.sendEmail(message);
 		
 		history_repository
-				.save(new History("student " + first_name_fr + " " + last_name_fr + " créé", new java.util.Date()));
+				.save(new History("Student " + first_name_fr + " " + last_name_fr + " created", new java.util.Date()));
 	}
 
 	@SuppressWarnings({ "deprecation"})
 	private Date convertDate(String dateString) throws EntityNotFoundException {
 		try {
-			Date date = new Date();
-			String year = dateString.substring(0, 4);
-			String month = dateString.substring(5, 7);
-			String day = dateString.substring(8, 10);
-			date.setYear(Integer.parseInt(year)); 
-			date.setMonth(Integer.parseInt(month));
-			date.setDate(Integer.parseInt(day));
-			return date;
+			java.time.LocalDate day = java.time.LocalDate.parse(dateString.substring(0, 10));
+			return Date.from(day.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
 		} catch (Exception e) {
 			throw new EntityNotFoundException();
 		}
@@ -116,7 +109,7 @@ public class EnrollmentService implements EnrollmentInterface {
 	public List<Institution> listInstitutions() throws DataNotFoundExceptions {
 		List<Institution> institutions = institution_repository.findAll();
 		if (institutions.size() == 0)
-			throw new DataNotFoundExceptions("La list des établissements est empty");
+			throw new DataNotFoundExceptions("No institutions found");
 		return institutions;
 	}
 }

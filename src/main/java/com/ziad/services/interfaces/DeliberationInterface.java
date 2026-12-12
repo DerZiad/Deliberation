@@ -25,7 +25,7 @@ public interface DeliberationInterface {
 	
 	/**
 	 * 
-	 * Déliberations Méthodes
+	 * Deliberation methods
 	 * 
 	 * **/
 	public Deliberation deliberateModule(Long idModule,Long idYear) throws DeliberationModuleNotAllowed, DeliberationElementNotAllowed;

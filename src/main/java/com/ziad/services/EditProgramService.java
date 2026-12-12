@@ -48,17 +48,17 @@ public class EditProgramService implements EditProgramInterface {
 		ArrayList<Object> requirements = new ArrayList<Object>();
 
 		/*
-		 * Dumping list module de chaque program
+		 * Modules of each program
 		 **/
 		List<CourseModule> modules = new ArrayList<CourseModule>();
 
 		getModuleByPrograms(professor, modules);
 
 		if (professor.getPrograms().size() == 0)
-			throw new DataNotFoundExceptions("La list des programs est empty");
+			throw new DataNotFoundExceptions("No programs found");
 
 		if (modules.size() == 0)
-			throw new DataNotFoundExceptions("La list des modules est empty");
+			throw new DataNotFoundExceptions("No modules found");
 
 		requirements.add(professor.getPrograms());
 		requirements.add(Converter.convertCourseModule(modules));

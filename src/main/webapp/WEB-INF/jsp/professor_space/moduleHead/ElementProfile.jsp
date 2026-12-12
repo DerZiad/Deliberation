@@ -17,7 +17,7 @@
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Modification</h5>
+						<h5 class="card-title">Edit details</h5>
 						<form
 							action="/professor/moduleHead/element/${element.id_element}"
 							method="POST">
@@ -34,7 +34,7 @@
 									name="validation" id="validation" placeholder="Validation"
 									type="text" class="form-control" value="${element.validation }">
 							</div>
-							<button class="mt-1 btn btn-primary">Modify</button>
+							<button class="mt-1 btn btn-primary">Save changes</button>
 						</form>
 					</div>
 				</div>

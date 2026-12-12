@@ -40,7 +40,7 @@ public class ProfileManagementAccountController {
 		} else {
 			ex = "../student/layout.jsp";
 		}
-		model.addObject("mero", ex);
+		model.addObject("baseLayout", ex);
 		model.addObject(ATTRIBUTE_USER, accountService.getAccount());
 		return model;
 	}
@@ -64,7 +64,7 @@ public class ProfileManagementAccountController {
 			} else {
 				ex = "../student/layout.jsp";
 			}
-			model.addObject("mero", ex);
+			model.addObject("baseLayout", ex);
 			try {
 				accountService.changePassword(password, cfpassword);
 			} catch (InvalidCredentialsException e) {
@@ -83,10 +83,10 @@ public class ProfileManagementAccountController {
 			} else {
 				ex = "../studentSpace/layout.jsp";
 			}
-			model.addObject("mero", ex);
+			model.addObject("baseLayout", ex);
 			try {
 				accountService.changePassword(password, cfpassword);
-				model.addObject(ATTRIBUTE_MESSAGE, "Le mot de passe a été changé avec succes");
+				model.addObject(ATTRIBUTE_MESSAGE, "Your password has been changed.");
 			} catch (InvalidCredentialsException e) {
 				model.addObject(ATTRIBUTE_ERROR, e.getMessage());
 			}

@@ -59,7 +59,7 @@ public class AccountManagementService implements AccountManagementInterface{
 			user.setPassword(encoder.encode(password));
 			userRepository.save(user);
 		}else {
-			throw new InvalidCredentialsException("Le mot de passe est different de la confirmation");
+			throw new InvalidCredentialsException("The password and its confirmation do not match");
 		}
 	}
 
@@ -80,7 +80,7 @@ public class AccountManagementService implements AccountManagementInterface{
 		confirmator.setEmail(email);
 		confirmatorRepository.save(confirmator);
 		
-		ContinueMessage message = new ContinueMessage(email, "Veuillez confirm votre email afin de le modify", "", name, "/account/confirm?id="+confirmator.getIdConfirmator()+"&code="+confirmator.getCode());
+		ContinueMessage message = new ContinueMessage(email, "Please confirm your email address to change it", "", name, "/account/confirm?id="+confirmator.getIdConfirmator()+"&code="+confirmator.getCode());
 		emailSend.sendEmail(message);
 	}
 
@@ -100,7 +100,7 @@ public class AccountManagementService implements AccountManagementInterface{
 				studentRepository.save(student);
 			}
 		}else {
-			throw new InvalidCredentialsException("La confirmation est incorrecte");
+			throw new InvalidCredentialsException("The confirmation is incorrect");
 		}
 		
 	}
