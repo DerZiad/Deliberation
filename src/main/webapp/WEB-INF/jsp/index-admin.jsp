@@ -30,7 +30,7 @@
 				<span class="stat__hint">Degree programs on offer</span>
 			</a>
 			<a class="stat" href="/delib/listDelib">
-				<span class="stat__label"><i class="fa fa-check-square-o" aria-hidden="true"></i> Semester results</span>
+				<span class="stat__label"><i class="fa fa-balance-scale" aria-hidden="true"></i> Semester results</span>
 				<span class="stat__value">${fn:length(semestersGrades)}</span>
 				<span class="stat__hint">Deliberated semester grades</span>
 			</a>

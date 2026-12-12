@@ -28,7 +28,7 @@
 						</sec:authorize>
 						<sec:authorize access="hasAnyRole('PROGRAM_HEAD')">
 							<a class="quick-link" href="/professor/programHead/listModules"><i class="fa fa-sitemap" aria-hidden="true"></i><span>Program I lead</span><small>Program head</small></a>
-							<a class="quick-link" href="/delib/deliberationSemester"><i class="fa fa-check-square-o" aria-hidden="true"></i><span>Deliberate a semester</span><small>Deliberation</small></a>
+							<a class="quick-link" href="/delib/deliberationSemester"><i class="fa fa-balance-scale" aria-hidden="true"></i><span>Deliberate a semester</span><small>Deliberation</small></a>
 							<a class="quick-link" href="/gradeManagement"><i class="fa fa-pencil" aria-hidden="true"></i><span>Edit grades</span><small>Grades</small></a>
 						</sec:authorize>
 					</nav>
