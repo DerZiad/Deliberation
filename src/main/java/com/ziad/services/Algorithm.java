@@ -1,4 +1,6 @@
 package com.ziad.services;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -151,16 +153,23 @@ public class Algorithm {
 		List<PedagogicalEnrollment> enrollmentsListPedagogical = pedagogicalEnrollmentRepository
 				.getPedagogicalEnrollmentByModule(module, year);
 
+		// one enrollment exists per element: grade each student once, over all elements
+		Map<Long, Student> students = new LinkedHashMap<Long, Student>();
 		for (PedagogicalEnrollment enrollment : enrollmentsListPedagogical) {
+			students.putIfAbsent(enrollment.getStudent().getId_student(), enrollment.getStudent());
+		}
+		List<Element> elements = elementRepository.getElementsByModule(module);
+		for (Student student : students.values()) {
 			Double coefficient = 0d;
 			Double gradeDouble = 0d;
-			for (Element element : elementRepository.getElementsByModule(module)) {
-				ElementGrade grade = elementGradeRepository.getOne(enrollment.getId_pedagogical_enrollment());
+			for (Element element : elements) {
+				ElementGrade grade = elementGradeRepository
+						.getOne(new ComposedPedagogicalEnrollment(student, element, year));
 				gradeDouble = gradeDouble + grade.getElement_grade() * element.getCoefficient();
 				coefficient = coefficient + element.getCoefficient();
 			}
 			gradeDouble = gradeDouble / coefficient;
-			ModuleGrade gradeByModule = new ModuleGrade(new ComposedModuleGrade(module, enrollment.getStudent(), year),
+			ModuleGrade gradeByModule = new ModuleGrade(new ComposedModuleGrade(module, student, year),
 					gradeDouble, deliberation, year);
 			gradeByModule.deliberateModule();
 			deliberation.addModuleGrade(gradeByModule);

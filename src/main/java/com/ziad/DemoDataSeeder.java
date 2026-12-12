@@ -20,6 +20,14 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.ziad.enums.Gender;
 import com.ziad.models.AcademicYear;
+import com.ziad.models.Element;
+import com.ziad.models.ElementGrade;
+import com.ziad.models.Grade;
+import com.ziad.enums.GradeType;
+import com.ziad.repositories.ElementRepository;
+import com.ziad.repositories.ElementGradeRepository;
+import com.ziad.services.Algorithm;
+import java.util.Random;
 import com.ziad.models.CourseModule;
 import com.ziad.models.Institution;
 import com.ziad.models.OnlineRegistration;
@@ -90,6 +98,12 @@ public class DemoDataSeeder {
 	private OnlineRegistrationRepository onlineRegistrationRepository;
 	@Autowired
 	private AcademicYearRepository academicYearRepository;
+	@Autowired
+	private ElementRepository elementRepository;
+	@Autowired
+	private ElementGradeRepository elementGradeRepository;
+	@Autowired
+	private Algorithm algorithm;
 
 	/** Runs once the application (and its own start-up data) is ready. */
 	@EventListener(ApplicationReadyEvent.class)
@@ -104,6 +118,7 @@ public class DemoDataSeeder {
 			tx.executeWithoutResult(s -> seedModules());
 			tx.executeWithoutResult(s -> seedRegistrations());
 			enrollRegistrations(tx);
+			deliberateFirstSemester(tx);
 			LOG.info("Demo data ready.");
 		} catch (RuntimeException e) {
 			LOG.warn("Demo data could not be fully created: {}", e.getMessage());
@@ -199,6 +214,87 @@ public class DemoDataSeeder {
 				}
 			});
 		}
+	}
+
+	/**
+	 * Enters realistic grades for the first semester of Computer Science and runs
+	 * the same deliberations an administrator would: every element (regular, then
+	 * retake), every module, then the semester. Students then see published grades.
+	 */
+	private void deliberateFirstSemester(TransactionTemplate tx) {
+		Program cs = program("Computer Science");
+		Semester s1 = semesterRepository.getSemesterOrderProgram(cs).stream()
+				.min(Comparator.comparingInt(Semester::getOrder)).orElseThrow();
+		AcademicYear year = algorithms.grabCurrentAcademicYear();
+		if (year == null) {
+			year = academicYearRepository.findAll().get(0);
+		}
+		final long yearId = year.getId_academic_year();
+		Random random = new Random(2026);
+
+		List<Long> elementIds = tx.execute(st -> semesterRepository.getOne(s1.getId_semester()).getModules().stream()
+				.flatMap(m -> m.getElements().stream()).map(Element::getId_element).collect(Collectors.toList()));
+
+		for (Long elementId : elementIds) {
+			tx.executeWithoutResult(st -> {
+				Element element = elementRepository.getOne(elementId);
+				for (ElementGrade grade : elementGradeRepository.getElementGradeYear(element, academicYearRepository.getOne(yearId))) {
+					// a stable level per student, so the same student does well (or not) across modules
+					double level = 9.5 + (grade.getStudent().getId_student() * 7 % 11) * 0.65;
+					grade.addGrade(new Grade(note(level, random), 0.25, GradeType.CONTROL, grade));
+					grade.addGrade(new Grade(note(level, random), 0.25, GradeType.TP, grade));
+					grade.addGrade(new Grade(note(level, random), 0.5, GradeType.EXAM_REGULAR, grade));
+				}
+			});
+			tx.executeWithoutResult(st -> {
+				try {
+					algorithm.deliberateElementRegular(elementRepository.getOne(elementId), academicYearRepository.getOne(yearId));
+				} catch (Exception e) {
+					throw new IllegalStateException(e.getMessage(), e);
+				}
+			});
+			tx.executeWithoutResult(st -> {
+				Element element = elementRepository.getOne(elementId);
+				for (ElementGrade grade : elementGradeRepository.getElementGradeYear(element, academicYearRepository.getOne(yearId))) {
+					if (!grade.isValid()) {
+						grade.addGrade(new Grade(note(grade.getElement_grade() + 1.5, random), 1d,
+								GradeType.EXAM_RETAKE, grade));
+					}
+				}
+			});
+			tx.executeWithoutResult(st -> {
+				try {
+					algorithm.deliberateElementRetake(elementRepository.getOne(elementId), academicYearRepository.getOne(yearId), null);
+				} catch (Exception e) {
+					throw new IllegalStateException(e.getMessage(), e);
+				}
+			});
+		}
+
+		List<Long> moduleIds = tx.execute(st -> semesterRepository.getOne(s1.getId_semester()).getModules().stream()
+				.map(CourseModule::getId_module).collect(Collectors.toList()));
+		for (Long moduleId : moduleIds) {
+			tx.executeWithoutResult(st -> {
+				try {
+					algorithm.deliberateModule(moduleRepository.getOne(moduleId), academicYearRepository.getOne(yearId));
+				} catch (Exception e) {
+					throw new IllegalStateException(e.getMessage(), e);
+				}
+			});
+		}
+		tx.executeWithoutResult(st -> {
+			try {
+				algorithm.deliberateSemester(semesterRepository.getOne(s1.getId_semester()), academicYearRepository.getOne(yearId));
+			} catch (Exception e) {
+				throw new IllegalStateException(e.getMessage(), e);
+			}
+		});
+	}
+
+	/** A grade out of 20 around the given level, with two decimals. */
+	private static double note(double level, Random random) {
+		double value = level + random.nextGaussian() * 1.6;
+		return Math.round(Math.max(0, Math.min(20, value)) * 4) / 4.0;
 	}
 
 	private Institution institution(String name) {

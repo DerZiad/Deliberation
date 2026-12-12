@@ -198,7 +198,7 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 				+ administrative_enrollment.getStudent().getLast_name_fr().toLowerCase();
 
 		HtmlMessage htmlmessage = new HtmlMessage(administrative_enrollment.getStudent().getEmail(), body,
-				"L'enrollment administrative faites", administrative_enrollment.getStudent().getLast_name_fr() + " "
+				"Your administrative enrollment is complete", administrative_enrollment.getStudent().getLast_name_fr() + " "
 						+ administrative_enrollment.getStudent().getFirst_name_fr());
 		mailer.sendEmail(htmlmessage);
 

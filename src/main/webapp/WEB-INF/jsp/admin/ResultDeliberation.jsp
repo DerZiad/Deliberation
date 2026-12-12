@@ -60,7 +60,7 @@
 									<td>${grade.idComposed.student.last_name_fr}</td>
 									<td>${grade.idComposed.student.first_name_fr}</td>
 									<td>${grade.grade}</td>
-									<td>${grade.state}</td>
+									<td><jsp:include page="/WEB-INF/jsp/common/state-badge.jsp"><jsp:param name="state" value="${grade.state}"/></jsp:include></td>
 								</tr>
 							</c:forEach>
 						</c:if>
@@ -71,7 +71,7 @@
 									<td>${grade.idComposed.student.last_name_fr}</td>
 									<td>${grade.idComposed.student.first_name_fr}</td>
 									<td>${grade.grade}</td>
-									<td>${grade.state}</td>
+									<td><jsp:include page="/WEB-INF/jsp/common/state-badge.jsp"><jsp:param name="state" value="${grade.state}"/></jsp:include></td>
 								</tr>
 							</c:forEach>
 						</c:if>
@@ -82,7 +82,7 @@
 									<td>${grade.idComposed.student.last_name_fr}</td>
 									<td>${grade.idComposed.student.first_name_fr}</td>
 									<td>${grade.grade}</td>
-									<td>${grade.state}</td>
+									<td><jsp:include page="/WEB-INF/jsp/common/state-badge.jsp"><jsp:param name="state" value="${grade.state}"/></jsp:include></td>
 								</tr>
 							</c:forEach>
 						</c:if>

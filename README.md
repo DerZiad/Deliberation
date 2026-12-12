@@ -50,7 +50,7 @@ The first build downloads the Maven dependencies and takes a few minutes. The ap
 
 ## Demo accounts
 
-On first start the application creates the administrator account. With `DEMO_DATA=true`, the Docker default, it also fills an empty database with a small but complete data set: two institutions, three programs (Computer Science, Applied Mathematics, Software Engineering) with their levels and semesters, modules and elements, four professors and eight student registrations, six of them already enrolled.
+On first start the application creates the administrator account. With `DEMO_DATA=true`, the Docker default, it also fills an empty database with a small but complete data set: two institutions, three programs (Computer Science, Applied Mathematics, Software Engineering) with their levels and semesters, modules and elements, four professors and eight student registrations. Six students are enrolled in Computer Science, and their Semester 1 grades are already entered and deliberated, so every results page has something to show.
 
 | Role | Username | Password | Space |
 | --- | --- | --- | --- |

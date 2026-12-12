@@ -69,7 +69,7 @@
 								<c:if test="${ not grade.isAbsent() }">
 									<td>${grade.element_grade}</td>
 								</c:if>
-								<td>${grade.state}</td>
+								<td><jsp:include page="/WEB-INF/jsp/common/state-badge.jsp"><jsp:param name="state" value="${grade.state}"/></jsp:include></td>
 							</tr>
 						</c:forEach>
 					</tbody>

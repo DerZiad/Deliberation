@@ -58,7 +58,7 @@
 										<span class="rank">${loop.index + 1}</span>
 										<div class="data-row__main">
 											<div class="data-row__title">${grade.idComposed.student.first_name_fr} ${grade.idComposed.student.last_name_fr}</div>
-											<div class="data-row__sub">${grade.idComposed.semester.semester_label} &middot; ${grade.state}</div>
+											<div class="data-row__sub">${grade.idComposed.semester.semester_label} &middot; ${grade.state == 'VALID' ? 'Validated' : (grade.state == 'COMPENSATED' ? 'Compensated' : (grade.state == 'NONVALID' ? 'Not validated' : grade.state))}</div>
 										</div>
 										<span class="data-row__value"><fmt:formatNumber value="${grade.grade}" minFractionDigits="2" maxFractionDigits="2"/></span>
 									</div>

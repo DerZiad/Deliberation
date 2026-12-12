@@ -610,3 +610,17 @@ hr { border-color: var(--border); }
 .card-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .card-toolbar .card-title { margin: 0; }
 .table-compact td, .table-compact th { padding: 10px 12px; white-space: nowrap; font-size: 13.5px; }
+
+/* vertical rhythm: blocks stacked in the page or in a column never touch */
+.content > * + *, .content > form > * + * { margin-top: 20px; }
+[class*="col-"] > .card + *, [class*="col-"] > * + .card { margin-top: 20px; }
+
+/* deliberation results */
+.badge-state { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 600; background: var(--surface-2); color: var(--text-2); }
+.badge-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge-state--valid { background: #e3f4ea; color: #1e7a46; }
+.badge-state--comp { background: var(--gold-soft); color: #7a5d00; }
+.badge-state--retake { background: var(--sun-soft); color: var(--sun-text); }
+.badge-state--fail { background: var(--danger-soft); color: var(--danger); }
+.stat__value .badge-state { font-size: 20px; padding: 6px 14px; border-radius: 10px; }
+.stat__value .badge-state::before { width: 9px; height: 9px; }

@@ -55,7 +55,7 @@
 					</div>
 					<div class="stat">
 						<span class="stat__label">Result</span>
-						<span class="stat__value">${empty gradeSemester.state ? 'Pending' : gradeSemester.state}</span>
+						<span class="stat__value"><jsp:include page="/WEB-INF/jsp/common/state-badge.jsp"><jsp:param name="state" value="${gradeSemester.state}"/></jsp:include></span>
 						<span class="stat__hint">After deliberation</span>
 					</div>
 				</section>
@@ -82,7 +82,7 @@
 											<tr>
 												<td>${grade.idComposed.module.module_label}</td>
 												<td class="num"><fmt:formatNumber value="${grade.grade}" minFractionDigits="2" maxFractionDigits="2"/></td>
-												<td>${grade.state}</td>
+												<td><jsp:include page="/WEB-INF/jsp/common/state-badge.jsp"><jsp:param name="state" value="${grade.state}"/></jsp:include></td>
 											</tr>
 										</c:forEach>
 									</tbody>
