@@ -2,7 +2,7 @@ package com.ziad.services;
 
 import javax.mail.MessagingException;
 
-import org.apache.http.auth.InvalidCredentialsException;
+import com.ziad.exceptions.InvalidCredentialsException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.security.core.Authentication;

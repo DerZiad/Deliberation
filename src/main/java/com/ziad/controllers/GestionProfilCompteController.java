@@ -1,7 +1,7 @@
 package com.ziad.controllers;
 
 import javax.persistence.EntityNotFoundException;
-import org.apache.http.auth.InvalidCredentialsException;
+import com.ziad.exceptions.InvalidCredentialsException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

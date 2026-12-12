@@ -2,7 +2,7 @@ package com.ziad.services.interfaces;
 
 import javax.mail.MessagingException;
 
-import org.apache.http.auth.InvalidCredentialsException;
+import com.ziad.exceptions.InvalidCredentialsException;
 
 import com.ziad.models.User;
 

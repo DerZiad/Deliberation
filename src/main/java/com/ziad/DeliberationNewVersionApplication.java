@@ -46,7 +46,7 @@ public class DeliberationNewVersionApplication implements CommandLineRunner {
 		
 		
 		if (userRepository.findAll().size() == 0) {
-			User user = new User("admin", passwordEncoder.encode("test123"), "");
+			User user = new User(server.getAdminUsername(), passwordEncoder.encode(server.getAdminPassword()), "");
 			user.addRole(MonRole.ROLEADMIN);
 			userRepository.save(user);
 		}
@@ -54,7 +54,7 @@ public class DeliberationNewVersionApplication implements CommandLineRunner {
 
 		if (countryInitializer.isEmpty())
 			countryInitializer.remplirBaseDonnee();
-		System.out.println("Server Link =======+> " + SERVER_LINK);
+		System.out.println("Application URL: " + SERVER_LINK);
 	}
 
 }

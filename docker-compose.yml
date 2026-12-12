@@ -1,31 +1,56 @@
-version: "3.7"
+name: deliberation
+
 services:
-  api_service:
-    build: .
-    restart: always
-    ports:
-      - 8080:8080
-    networks:
-      - springapimysql-net
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
     environment:
-      - spring.datasource.url=jdbc:mysql://mysqldb:3306/basics?allowPublicKeyRetrieval=true    
-    depends_on:
-      - mysqldb
-    
+      MYSQL_DATABASE: ${DB_NAME:-deliberation}
+      MYSQL_USER: ${DB_USER:-deliberation}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-deliberation}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "${DB_PORT:-3306}:3306"
     volumes:
-      - .m2:/root/.m2
-      
-  mysqldb:
-    image: "mysql:8.0"
-    restart: always
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mail:
+    # Catches every email the app sends (password reset, registration
+    # confirmation). Open http://localhost:8025 to read them.
+    image: axllent/mailpit:latest
+    restart: unless-stopped
     ports:
-      - 3306:3306
-    networks:
-      - springapimysql-net  
+      - "${MAIL_UI_PORT:-8025}:8025"
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
     environment:
-      MYSQL_DATABASE: basics
-      MYSQL_USER: deliberation
-      MYSQL_PASSWORD: deliberation
-      MYSQL_ROOT_PASSWORD: deliberation
-networks:
-  springapimysql-net:
+      DB_URL: jdbc:mysql://db:3306/${DB_NAME:-deliberation}?allowPublicKeyRetrieval=true&useSSL=false&createDatabaseIfNotExist=true&tinyInt1isBit=false
+      DB_USER: ${DB_USER:-deliberation}
+      DB_PASSWORD: ${DB_PASSWORD:-deliberation}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      MAIL_HOST: mail
+      MAIL_PORT: 1025
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      MAIL_SMTP_AUTH: "false"
+      MAIL_SMTP_STARTTLS: "false"
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+
+volumes:
+  db-data:
