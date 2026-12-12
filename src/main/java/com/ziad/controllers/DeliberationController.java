@@ -195,12 +195,10 @@ public class DeliberationController {
 	}
 
 	@GetMapping("/generatePvElement/{idDeliberation}")
-	public ModelAndView generatePvElement(@PathVariable("idDeliberation") Long idDeliberation,
+	public void generatePvElement(@PathVariable("idDeliberation") Long idDeliberation,
 			HttpServletResponse response) throws EntityNotFoundException, DataNotFoundExceptions, DocumentException,
 			IOException, DataNotFoundExceptions {
 		deliberationBusiness.generatePvDeliberationElement(idDeliberation, response);
-		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
-		return model;
 	}
 
 	/**
@@ -388,29 +386,23 @@ public class DeliberationController {
 	}
 
 	@GetMapping("/generatePvModule")
-	public ModelAndView generatePvModule(@RequestParam("idDeliberation") Long idDeliberation,
+	public void generatePvModule(@RequestParam("idDeliberation") Long idDeliberation,
 			@RequestParam(name = "retake", required = false) Integer retake, HttpServletResponse response)
 			throws EntityNotFoundException, DocumentException, IOException {
 		deliberationBusiness.generateExcel(response, idDeliberation, retake);
-		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
-		return model;
 	}
 
 	@GetMapping("/generatePvLevel")
-	public ModelAndView generatePvLevel(@RequestParam("idDeliberation") Long idDeliberation,
+	public void generatePvLevel(@RequestParam("idDeliberation") Long idDeliberation,
 			HttpServletResponse response) throws EntityNotFoundException, DocumentException, IOException {
 		deliberationBusiness.generateExcelLevel(response, idDeliberation);
-		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
-		return model;
 	}
 
 	@GetMapping("/generateUltimatePv")
-	public ModelAndView generateUltimatePv(@RequestParam("idDeliberation") Long idDeliberation,
+	public void generateUltimatePv(@RequestParam("idDeliberation") Long idDeliberation,
 			@RequestParam(name = "retake", required = false) Integer retake, HttpServletResponse response)
 			throws EntityNotFoundException, DocumentException, IOException {
 		deliberationBusiness.generateUltimatePv(idDeliberation, response);
-		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
-		return model;
 	}
 
 }

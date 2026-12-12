@@ -138,7 +138,7 @@ public class StudentSpaceService implements StudentSpaceInterface {
 	public void generateEnrollmentCertificate(Long idSemester, HttpServletResponse response)
 			throws EntityNotFoundException, DocumentException, IOException {
 		Semester semester = semesterRepository.getOne(idSemester);
-		PDFExport pdf = new PDFExport(response, "EnrollmentCertificateSemester");
+		PDFExport pdf = new PDFExport(response, "EnrollmentCertificate");
 		pdf.generateEnrollmentCertificate(semester, getSessionStudent());
 		pdf.closeDocument();
 	}
@@ -148,8 +148,11 @@ public class StudentSpaceService implements StudentSpaceInterface {
 			throws DocumentException, IOException {
 		AcademicYear year = resolveAcademicYear(idAcademicYear);
 		Semester semester = semesterRepository.getOne(idSemester);
-		PDFExport pdf = new PDFExport(response, "EnrollmentCertificateSemester");
-		pdf.generateStudentTranscript(semester, getSessionStudent(), moduleGradesRepository,year);
+		Student student = getSessionStudent();
+		SemesterGrade semesterGrade = semesterGradeRepository
+				.findById(new ComposedSemesterGrade(semester, student, year)).orElse(null);
+		PDFExport pdf = new PDFExport(response, "Transcript");
+		pdf.generateStudentTranscript(semester, student, moduleGradesRepository, year, semesterGrade);
 		pdf.closeDocument();
 	}
 

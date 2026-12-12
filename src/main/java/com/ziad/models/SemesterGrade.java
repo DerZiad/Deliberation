@@ -93,6 +93,7 @@ public class SemesterGrade implements Comparable<SemesterGrade>, GradeNorm {
 
 		if (grade >= idComposed.getSemester().getValidation() && moduleValid) {
 			state = State.VALID.name();
+			isValid = true;
 		} else {
 			boolean validByCompensation = true;
 			for (ModuleGrade moduleGrade : moduleGrades) {
@@ -104,6 +105,7 @@ public class SemesterGrade implements Comparable<SemesterGrade>, GradeNorm {
 				isValid = true;
 			} else {
 				state = State.NONVALID.name();
+				isValid = false;
 			}
 		}
 

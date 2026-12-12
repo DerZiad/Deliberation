@@ -186,7 +186,8 @@ public class AdministrativeEnrollmentController {
 	public ModelAndView enrollByExcel(@RequestParam("excel") MultipartFile file)
 			throws FormatReaderException, IOException, CSVReaderOException {
 		ModelAndView model = new ModelAndView(PAGE_UPLOAD_ADMINISTRATIVE_ENROLLMENT);
-		enrollment_business.uploadAdministrativeEnrollment(file);
+		model.addObject("errors", enrollment_business.uploadAdministrativeEnrollment(file));
+		model.addObject("imported", true);
 		return model;
 	}
 

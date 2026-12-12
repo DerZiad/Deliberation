@@ -24,8 +24,6 @@ public class StudentSpaceController {
 
 	private final static String PAGE_STUDENT = "studentSpace/studentPage";
 
-	private final static String REDIRECT_ENROLLMENT_CERTIFICATE = "redirect:/enrollmentCertificate";
-	private final static String REDIRECT_VIEW_CERTIFICATE = "redirect:/view";
 
 	private final static String PAGE_ENROLLMENT_CERTIFICATE = "studentSpace/certificate";
 
@@ -44,12 +42,10 @@ public class StudentSpaceController {
 	}
 
 	@GetMapping("/view/download")
-	public ModelAndView getPageStudent(@RequestParam("id_semester") Long id_semester,
+	public void getPageStudent(@RequestParam("id_semester") Long id_semester,
 			@RequestParam(value = "idAcademicYear", required = false) Long idAcademicYear, HttpServletResponse response)
 			throws EntityNotFoundException, DataNotFoundExceptions, DocumentException, IOException {
 		studentBusiness.generateTranscript(id_semester, idAcademicYear, response);
-		ModelAndView model = new ModelAndView(REDIRECT_VIEW_CERTIFICATE);
-		return model;
 	}
 
 	@PostMapping("/view")
@@ -74,10 +70,8 @@ public class StudentSpaceController {
 	}
 
 	@GetMapping("/enrollmentCertificate/download")
-	public ModelAndView getCertificatePage(@RequestParam("id_semester") Long idSemester, HttpServletResponse response)
+	public void getCertificatePage(@RequestParam("id_semester") Long idSemester, HttpServletResponse response)
 			throws DataNotFoundExceptions, EntityNotFoundException, DocumentException, IOException {
-		ModelAndView model = new ModelAndView(REDIRECT_ENROLLMENT_CERTIFICATE);
 		studentBusiness.generateEnrollmentCertificate(idSemester, response);
-		return model;
 	}
 }

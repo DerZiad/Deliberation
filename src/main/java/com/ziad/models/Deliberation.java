@@ -199,14 +199,8 @@ public class Deliberation {
 
 	@Override
 	public String toString() {
-		String ch = "";
-		for (ModuleGrade moduleGrade : moduleGrades) {
-			ch = ch + moduleGrade.getState() + " : " + moduleGrade.getGrade();
-		}
-
-		return "Deliberation [idDeliberation=" + idDeliberation + ", academicYear=" + academicYear + ", module="
-				+ module + ", semester=" + semester + ", level=" + level + ch + "]";
-
+		// identifiers only: the grade lists are lazy and must not be loaded just to print
+		return "Deliberation [idDeliberation=" + idDeliberation + ", delibered=" + delibered + "]";
 	}
 
 }

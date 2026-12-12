@@ -275,7 +275,9 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 		List<String> errors = new ArrayList<String>();
 		Iterator<Row> rows = excel_service.readAdministrativeEnrollment(file);
 		rows.next();
+		int line = 1;
 		while (rows.hasNext()) {
+			line++;
 			try {
 				Row row = rows.next();
 				String academic_year_string = row.getCell(0).getStringCellValue();
@@ -293,6 +295,10 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 				List<Program> programs_filtered = programs.stream()
 						.filter(programI -> programI.getProgram_name().toLowerCase().equals(program.toLowerCase()))
 						.collect(Collectors.toList());
+				if (programs_filtered.isEmpty()) {
+					errors.add("Row " + line + ": the program \"" + program + "\" does not exist");
+					continue;
+				}
 				Program programObject = programs_filtered.get(0);
 
 				/**
@@ -305,6 +311,17 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 								&& enrollment.getMassar_edu().toLowerCase().equals(massar.toLowerCase()))
 						.collect(Collectors.toList());
 
+				if (online_registrations_filtered.isEmpty()) {
+					errors.add("Row " + line + ": no online registration matches " + massar + " " + name + " "
+							+ firstname);
+					continue;
+				}
+				boolean alreadyEnrolled = studentRepository.findAll().stream()
+						.anyMatch(existing -> massar.equalsIgnoreCase(existing.getMassar_edu()));
+				if (alreadyEnrolled) {
+					errors.add("Row " + line + ": " + name + " " + firstname + " (" + massar + ") is already enrolled");
+					continue;
+				}
 				OnlineRegistration enrollmentEnLigneObject = online_registrations_filtered.get(0);
 				Integer year = convertYear(academic_year_string);
 				List<AcademicYear> academic_years = academic_year_repository.findAll();
@@ -392,9 +409,8 @@ public class AdministrativeEnrollmentService implements AdministrativeEnrollment
 					}
 				}
 
-			} catch (IndexOutOfBoundsException e) {
-				errors.add("The file does not follow the expected column format");
-				break;
+			} catch (IndexOutOfBoundsException | IllegalStateException | NullPointerException e) {
+				errors.add("Row " + line + ": the row does not follow the expected column format");
 			} catch (FormatReaderException e1) {
 				errors.add(e1.getMessage());
 			} catch (NumberFormatException e2) {

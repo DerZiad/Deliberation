@@ -15,6 +15,21 @@
 				<p>Enroll many students at once from a spreadsheet.</p>
 			</div>
 		</header>
+		<c:if test="${imported}">
+			<c:choose>
+				<c:when test="${empty errors}">
+					<div class="alert alert-success">The file was imported. Every row is now an enrolled student.</div>
+				</c:when>
+				<c:otherwise>
+					<div class="alert alert-danger">
+						<strong>Some rows were not imported.</strong> The other rows were enrolled.
+						<ul class="mb-0 mt-2">
+							<c:forEach var="error" items="${errors}"><li>${error}</li></c:forEach>
+						</ul>
+					</div>
+				</c:otherwise>
+			</c:choose>
+		</c:if>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">

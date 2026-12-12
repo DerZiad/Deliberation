@@ -15,7 +15,8 @@
   <a href="#what-each-role-can-do">Features</a> ·
   <a href="#how-a-deliberation-works">Deliberation</a> ·
   <a href="#configuration">Configuration</a> ·
-  <a href="#development">Development</a>
+  <a href="#development">Development</a> ·
+  <a href="#tests">Tests</a>
 </p>
 
 ![Administrator dashboard](docs/screenshots/03-admin-dashboard.png)
@@ -208,6 +209,33 @@ The interface uses the colors of Moulay Ismail University: its blue `#00799a`, o
 ### Roles and access
 
 Spring Security roles are `ADMIN`, `PROF`, `MODULE_HEAD`, `PROGRAM_HEAD` and `STUDENT`. After signing in, each role lands in its own space (`/admin`, `/professor`, `/student`). Opening a page of another space shows an access denied page, and signed-out visitors are sent to the sign-in page.
+
+## Tests
+
+The backend has 96 automated tests. Most of them run against a real MySQL database, filled with the same demo data you get in Docker. One command runs all of them, with nothing to install but Docker:
+
+```bash
+docker compose --profile test run --rm tests
+```
+
+It starts a throwaway MySQL that lives in memory, runs `mvn test` in a Maven container, and leaves your demo database alone. The first run downloads the dependencies; later runs take about a minute.
+
+| Suite | What it checks |
+| --- | --- |
+| `GradingRulesTest` | The grading rules on their own: weighted element grades, validation thresholds, absences, the retake session keeping the best grade, module and semester results (validated, compensated, failed). |
+| `DeliberationPipelineIT` | The deliberations the demo data runs end to end: one grade per student and module, module grades weighted by element coefficients, semester grades weighted by module coefficients, and the order rules (no double deliberation, no semester before its modules). |
+| `ElementDeliberationIT` | Deliberating an element from an uploaded Excel grade sheet: computed grades, retake and absent students, duplicate deliberations, missing or unknown students. |
+| `EnrollmentImportIT` | Enrolling a class from Excel with the sample file: accounts and enrollments created, a second import refused row by row, unknown rows reported while the rest is imported. |
+| `SecurityIT` | Sign-in for every role, wrong passwords, signed-out visitors, and who may open which space. |
+| `PagesIT` | Every page of the administration, professor and student spaces answers, with the data its view needs. |
+| `StudentSpaceIT` | What a student sees: her deliberated grades, and the transcript and certificate PDFs with her name, modules and semester grade. |
+
+To run them from your IDE or with a local Maven (JDK 11), start the test database on port 3307 and point the tests at it:
+
+```bash
+docker compose --profile test up -d test-db mail
+DB_URL="jdbc:mysql://localhost:3307/deliberation_test?allowPublicKeyRetrieval=true&useSSL=false" mvn test
+```
 
 ## Troubleshooting
 

@@ -752,119 +752,110 @@ public class PDFExport {
 
 	}
 
-	public void generateStudentTranscript(Semester semester, Student student, ModuleGradesRepository moduleGradeRepository,AcademicYear year)
-			throws DocumentException, MalformedURLException, IOException {
+	public void generateStudentTranscript(Semester semester, Student student, ModuleGradesRepository moduleGradeRepository,
+			AcademicYear year, SemesterGrade semesterGrade) throws DocumentException, MalformedURLException, IOException {
+		Color blue = new Color(0, 121, 154);
+		Color ink = new Color(19, 35, 43);
+		Color muted = new Color(120, 136, 145);
+		Font heading = new Font(Font.HELVETICA, 20, Font.BOLD, ink);
+		Font label = new Font(Font.HELVETICA, 9, Font.NORMAL, muted);
+		Font value = new Font(Font.HELVETICA, 11, Font.BOLD, ink);
+		Font cellText = new Font(Font.HELVETICA, 10, Font.NORMAL, ink);
+		Font headerText = new Font(Font.HELVETICA, 10, Font.BOLD, Color.WHITE);
 
 		document.addTitle("Grade transcript");
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
 		img.scaleToFit(110, 68);
 		document.add(img);
-		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
-		valueText.setColor(Color.RED);
 
-		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
+		Paragraph title = new Paragraph("Grade transcript", heading);
+		title.setSpacingBefore(14);
+		document.add(title);
+		document.add(new Paragraph("Moulay Ismail University", label));
 
-		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Moulay Ismail University");
-		title.setFont(valueText);
-		paragTitle.add(title);
-		document.add(paragTitle);
+		// who and what the transcript is about
+		PdfPTable identity = new PdfPTable(2);
+		identity.setWidthPercentage(100);
+		identity.setSpacingBefore(18);
+		String program = semester.getLevel() != null && semester.getLevel().getProgram() != null
+				? semester.getLevel().getProgram().getProgram_name()
+				: "";
+		String[][] facts = { { "Student", student.getFirst_name_fr() + " " + student.getLast_name_fr() },
+				{ "Massar code", student.getMassar_edu() }, { "Program", program },
+				{ "Semester", semester.getSemester_label() },
+				{ "Academic year", year.getAcademic_year() + "/" + (year.getAcademic_year() + 1) } };
+		for (String[] fact : facts) {
+			PdfPCell cell = new PdfPCell();
+			cell.setBorder(PdfPCell.NO_BORDER);
+			cell.setPaddingBottom(8);
+			cell.addElement(new Paragraph(fact[0], label));
+			cell.addElement(new Paragraph(fact[1] == null ? "" : fact[1], value));
+			identity.addCell(cell);
+		}
+		if (facts.length % 2 == 1) {
+			PdfPCell filler = new PdfPCell();
+			filler.setBorder(PdfPCell.NO_BORDER);
+			identity.addCell(filler);
+		}
+		document.add(identity);
 
-		/**
-		 * 
-		 * Setting up table
-		 * 
-		 **/
-
-		PdfPTable table = new PdfPTable(4);
+		// one row per module
+		PdfPTable table = new PdfPTable(new float[] { 4f, 1.4f, 2f, 3f });
 		table.setWidthPercentage(100);
-		table.setSpacingBefore(20);
-		/**
-		 * Making headers
-		 */
-		PdfPCell massarCell = new PdfPCell();
-		Phrase massarPhrase = new Phrase("Module");
-		massarPhrase.setFont(simpleText);
-		massarCell.setPhrase(massarPhrase);
-		massarCell.setBackgroundColor(Color.YELLOW);
-		massarCell.setPadding(5);
-
-		table.addCell(massarCell);
-
-		PdfPCell gradeCell = new PdfPCell();
-		Phrase gradePhrase = new Phrase("Grade");
-		gradePhrase.setFont(simpleText);
-		gradeCell.setPhrase(gradePhrase);
-		gradeCell.setBackgroundColor(Color.YELLOW);
-		gradeCell.setPadding(5);
-
-		table.addCell(gradeCell);
-
-		PdfPCell stateCell = new PdfPCell();
-		Phrase statePhrase = new Phrase("State");
-		statePhrase.setFont(simpleText);
-		stateCell.setPhrase(statePhrase);
-		stateCell.setBackgroundColor(Color.YELLOW);
-		stateCell.setPadding(5);
-
-		table.addCell(stateCell);
-
-		PdfPCell nameCell = new PdfPCell();
-		Phrase namePhrase = new Phrase("Professor");
-		namePhrase.setFont(simpleText);
-		nameCell.setPhrase(namePhrase);
-		nameCell.setBackgroundColor(Color.YELLOW);
-		nameCell.setPadding(5);
-
-		table.addCell(nameCell);
-
+		table.setSpacingBefore(16);
+		for (String header : new String[] { "Module", "Grade", "Result", "Module head" }) {
+			PdfPCell cell = new PdfPCell(new Phrase(header, headerText));
+			cell.setBackgroundColor(blue);
+			cell.setBorderColor(blue);
+			cell.setPadding(7);
+			table.addCell(cell);
+		}
 		for (CourseModule module : semester.getModules()) {
-
-			try {
-				ModuleGrade grade = moduleGradeRepository.getOne(new ComposedModuleGrade(module, student,year));
-				PdfPCell studentModuleCell = new PdfPCell();
-				Phrase studentModulePhrase = new Phrase(module.getModule_label());
-				studentModulePhrase.setFont(simpleText);
-				studentModuleCell.setPhrase(studentModulePhrase);
-				studentModuleCell.setPadding(5);
-
-				table.addCell(studentModuleCell);
-
-				Color c = grade.isValid() ? Color.GREEN : Color.RED;
-
-				PdfPCell studentGradeCell = new PdfPCell();
-				Phrase studentGradePhrase = new Phrase(grade.getGrade() + "");
-				studentGradePhrase.setFont(simpleText);
-				studentGradeCell.setPhrase(studentGradePhrase);
-				studentGradeCell.setBackgroundColor(c);
-				studentGradeCell.setPadding(5);
-
-				table.addCell(studentGradeCell);
-
-				PdfPCell stateStudentCell = new PdfPCell();
-				Phrase stateStudentPhrase = new Phrase(grade.getState());
-				stateStudentPhrase.setFont(simpleText);
-				stateStudentCell.setPhrase(stateStudentPhrase);
-				stateStudentCell.setBackgroundColor(c);
-				stateStudentCell.setPadding(5);
-
-				table.addCell(stateStudentCell);
-
-				PdfPCell professorNameCell = new PdfPCell();
-				Phrase professorNamePhrase = new Phrase(module.getModule_head().getProfessor_name() + " "
-						+ module.getModule_head().getProfessor_firstname());
-				professorNamePhrase.setFont(simpleText);
-				professorNameCell.setPhrase(professorNamePhrase);
-				professorNameCell.setPadding(5);
-
-				table.addCell(professorNameCell);
-			} catch (Exception e) {
-				System.out.println("Exception");
-				e.printStackTrace();
-				break;
+			java.util.Optional<ModuleGrade> found = moduleGradeRepository
+					.findById(new ComposedModuleGrade(module, student, year));
+			String head = module.getModule_head() == null ? ""
+					: module.getModule_head().getProfessor_firstname() + " " + module.getModule_head().getProfessor_name();
+			String[] row = { module.getModule_label(),
+					found.map(g -> String.format(java.util.Locale.ROOT, "%.2f", g.getGrade())).orElse("-"),
+					found.map(g -> stateLabel(g.getState())).orElse("Pending"), head };
+			for (String text : row) {
+				PdfPCell cell = new PdfPCell(new Phrase(text, cellText));
+				cell.setPadding(7);
+				cell.setBorderColor(new Color(224, 231, 234));
+				table.addCell(cell);
 			}
 		}
 		document.add(table);
+
+		Paragraph result = new Paragraph();
+		result.setSpacingBefore(18);
+		if (semesterGrade != null) {
+			result.add(new Phrase("Semester grade: ", value));
+			result.add(new Phrase(String.format(java.util.Locale.ROOT, "%.2f / 20", semesterGrade.getGrade()), heading));
+			result.add(new Phrase("   " + stateLabel(semesterGrade.getState()), value));
+		} else {
+			result.add(new Phrase("The semester has not been deliberated yet.", value));
+		}
+		document.add(result);
+	}
+
+	/** Readable wording of a deliberation state. */
+	private static String stateLabel(String state) {
+		if (state == null || state.isEmpty()) {
+			return "Pending";
+		}
+		switch (state) {
+		case "VALID":
+			return "Validated";
+		case "COMPENSATED":
+			return "Compensated";
+		case "RETAKE":
+			return "Retake";
+		case "NONVALID":
+			return "Not validated";
+		default:
+			return state;
+		}
 	}
 
 	public void generateEnrollmentCertificate(Semester semester, Student student)
