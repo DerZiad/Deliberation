@@ -125,6 +125,14 @@ code, pre, .mono { font-family: var(--font-mono); }
   font-size: 14px; font-weight: 700;
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 4px 12px -4px rgba(245, 147, 49, 0.6);
 }
+.brand-logo { height: 44px; width: auto; display: block; flex: none; }
+.sidebar .sidebar__brand { height: auto; min-height: var(--topbar-h); padding: 18px 20px 16px; gap: 10px; flex-direction: column; align-items: flex-start; }
+.sidebar .brand-logo { height: 64px; }
+.sidebar .brand-text { padding: 10px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.12); width: 100%; }
+.auth .brand-logo { height: 64px; }
+.landing .brand-logo { height: 58px; }
+.auth__emblem { position: relative; z-index: 1; width: 220px; height: auto; margin-bottom: 36px; opacity: .95; }
+.auth .brand-text, .landing .brand-text, .public-top .brand-text { padding-left: 12px; border-left: 1px solid var(--border); }
 .brand-text small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-3); letter-spacing: 0; }
 
 .sidebar__nav { flex: 1; overflow-y: auto; padding: 14px 12px 24px; }

@@ -9,7 +9,7 @@
 	<div class="auth">
 		<section class="auth__panel">
 			<a class="sidebar__brand" href="/" style="border:0;padding:0;height:auto">
-				<span class="brand-mark" aria-hidden="true">D</span>
+				<img class="brand-logo" src="/images/umi-logo.png" alt="Moulay Ismail University" width="480" height="295">
 				<span class="brand-text">Deliberation<small>Bachelor programs</small></span>
 			</a>
 			<form class="auth__form" action="/user/forgotpwd" method="POST">
@@ -25,9 +25,10 @@
 				<button type="submit" class="btn btn-primary btn-block">Send reset request</button>
 				<p class="auth__foot" style="margin-top:22px"><a href="/login"><i class="fa fa-arrow-left"></i> Back to sign in</a></p>
 			</form>
-			<div class="auth__foot">Faculty of Sciences &middot; Bachelor programs</div>
+			<div class="auth__foot">Moulay Ismail University &middot; Bachelor programs</div>
 		</section>
 		<aside class="auth__aside" aria-hidden="true">
+			<img class="auth__emblem" src="/images/umi-logo-light.png" alt="" width="480" height="295">
 			<blockquote>Lost access? Your faculty office can reset it in a minute.</blockquote>
 			<p>Professors and administrators can also reset a password from the professor profile page.</p>
 		</aside>

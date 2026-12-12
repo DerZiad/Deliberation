@@ -36,7 +36,7 @@ public class PDFExport {
 
 	private Document document;
 
-	private final static java.net.URL BACHELOR_LINK_LOGO = PDFExport.class.getResource("/pdf/logo.png");
+	private final static java.net.URL BACHELOR_LINK_LOGO = PDFExport.class.getResource("/pdf/umi-logo.png");
 
 	public PDFExport(HttpServletResponse response, String filename) throws DocumentException, IOException {
 		response.setContentType("application/pdf");
@@ -58,7 +58,7 @@ public class PDFExport {
 
 		document.addTitle("Deliberation for " + level.getLevel_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
-		img.scaleAbsolute(48, 48);
+		img.scaleToFit(110, 68);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -66,7 +66,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
+		Phrase title = new Phrase("Deliberation report / Moulay Ismail University");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -219,7 +219,7 @@ public class PDFExport {
 
 		document.addTitle("Deliberation for " + module.getModule_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
-		img.scaleAbsolute(48, 48);
+		img.scaleToFit(110, 68);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -227,7 +227,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
+		Phrase title = new Phrase("Deliberation report / Moulay Ismail University");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -379,7 +379,7 @@ public class PDFExport {
 			throws DocumentException, MalformedURLException, IOException {
 		document.addTitle("Deliberation for " + element.getElement_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
-		img.scaleAbsolute(48, 48);
+		img.scaleToFit(110, 68);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -387,7 +387,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
+		Phrase title = new Phrase("Deliberation report / Moulay Ismail University");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -549,7 +549,7 @@ public class PDFExport {
 			Deliberation deliberation) throws MalformedURLException, IOException, DocumentException {
 		document.addTitle("Deliberation for " + semester.getSemester_label());
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
-		img.scaleAbsolute(48, 48);
+		img.scaleToFit(110, 68);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -557,7 +557,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Deliberation report / Faculty of Sciences");
+		Phrase title = new Phrase("Deliberation report / Moulay Ismail University");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -757,7 +757,7 @@ public class PDFExport {
 
 		document.addTitle("Grade transcript");
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
-		img.scaleAbsolute(48, 48);
+		img.scaleToFit(110, 68);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -765,7 +765,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Faculty of Sciences");
+		Phrase title = new Phrase("Moulay Ismail University");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);
@@ -871,7 +871,7 @@ public class PDFExport {
 			throws DocumentException, MalformedURLException, IOException {
 		document.addTitle("Enrollment certificate");
 		Image img = Image.getInstance(BACHELOR_LINK_LOGO);
-		img.scaleAbsolute(48, 48);
+		img.scaleToFit(110, 68);
 		document.add(img);
 		Font valueText = new Font(Font.COURIER, 18, Font.BOLD);
 		valueText.setColor(Color.RED);
@@ -879,7 +879,7 @@ public class PDFExport {
 		Font simpleText = new Font(Font.COURIER, 18, Font.BOLDITALIC);
 
 		Paragraph paragTitle = new Paragraph();
-		Phrase title = new Phrase("Faculty of Sciences");
+		Phrase title = new Phrase("Moulay Ismail University");
 		title.setFont(valueText);
 		paragTitle.add(title);
 		document.add(paragTitle);

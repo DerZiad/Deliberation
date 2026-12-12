@@ -9,7 +9,7 @@
 	<div class="auth">
 		<section class="auth__panel">
 			<a class="sidebar__brand" href="/" style="border:0;padding:0;height:auto">
-				<span class="brand-mark" aria-hidden="true">D</span>
+				<img class="brand-logo" src="/images/umi-logo.png" alt="Moulay Ismail University" width="480" height="295">
 				<span class="brand-text">Deliberation<small>Bachelor programs</small></span>
 			</a>
 			<form class="auth__form" action="/login" method="POST" novalidate>
@@ -38,9 +38,10 @@
 				<button type="submit" class="btn btn-primary btn-block">Sign in</button>
 				<p class="auth__foot" style="margin-top:22px">New student? <a href="/signup">Register online</a></p>
 			</form>
-			<div class="auth__foot">Faculty of Sciences &middot; Bachelor programs</div>
+			<div class="auth__foot">Moulay Ismail University &middot; Bachelor programs</div>
 		</section>
 		<aside class="auth__aside" aria-hidden="true">
+			<img class="auth__emblem" src="/images/umi-logo-light.png" alt="" width="480" height="295">
 			<div class="auth__grid">
 				<span>14.2</span><span>12.8</span><span>16.5</span>
 				<span>11.0</span><span>15.7</span><span>13.4</span>

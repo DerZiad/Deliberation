@@ -8,8 +8,8 @@
 	<div class="landing">
 		<header class="landing__nav">
 			<a class="sidebar__brand" href="/" style="border:0;padding:0;height:auto">
-				<span class="brand-mark" aria-hidden="true">D</span>
-				<span class="brand-text">Deliberation<small>Faculty of Sciences</small></span>
+				<img class="brand-logo" src="/images/umi-logo.png" alt="Moulay Ismail University" width="480" height="295">
+				<span class="brand-text">Deliberation<small>Bachelor programs</small></span>
 			</a>
 			<nav aria-label="Main">
 				<a class="btn btn-link" href="/signup">Register online</a>
@@ -50,7 +50,7 @@
 			</section>
 		</main>
 		<footer class="landing__footer">
-			<span>Faculty of Sciences</span>
+			<span>Moulay Ismail University &middot; Meknes</span>
 			<a href="/login">Staff and student sign in</a>
 		</footer>
 	</div>

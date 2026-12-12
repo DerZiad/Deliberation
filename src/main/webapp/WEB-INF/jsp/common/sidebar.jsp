@@ -2,7 +2,7 @@
 <%@ taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
 	<a class="sidebar__brand" href="/">
-		<span class="brand-mark" aria-hidden="true">D</span>
+		<img class="brand-logo" src="/images/umi-logo-light.png" alt="Moulay Ismail University" width="480" height="295">
 		<span class="brand-text">Deliberation<small>Bachelor programs</small></span>
 	</a>
 	<nav class="sidebar__nav">
@@ -108,6 +108,6 @@
 		<a class="nav-link-item" href="/account"><i class="fa fa-user-circle-o"></i> Account settings</a>
 		<a class="nav-link-item" href="/logout"><i class="fa fa-sign-out"></i> Sign out</a>
 	</nav>
-	<div class="sidebar__footer">Faculty of Sciences</div>
+	<div class="sidebar__footer">Moulay Ismail University &middot; Meknes</div>
 </aside>
 <div class="overlay" aria-hidden="true"></div>
