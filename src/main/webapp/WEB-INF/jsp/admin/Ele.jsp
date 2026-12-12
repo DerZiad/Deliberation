@@ -4,32 +4,38 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
 <%@ taglib uri="http://kwonnam.pe.kr/jsp/template-inheritance"
 	prefix="layout"%>
-<layout:extends name="${mero }">
+<layout:extends name="${baseLayout }">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Deliberation by module</h1>
+				<p>Combine the element grades of a module, regular session first, then retake.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Déliberation de Module</h5>
 				<form class="" action="/delib/deliberationmodule" method="POST">
-					<input type="hidden" name="type" value="parmodule" />
+					<input type="hidden" name="type" value="byModule" />
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Années académiques</label> <select
-									name="annee" id="exampleSelect" class="form-control">
-										<option value="${annee.id_annee_academique }">${annee }</option>
+								<label for="name" class="">Academic years</label> <select
+									name="year" id="exampleSelect" class="form-control">
+										<option value="${year.id_academic_year }">${year }</option>
 								</select>
 							</div>
 						</div>
 						<c:if
-							test="${utilisateur.isResponsableFiliere() or utilisateur.isAdministrator()}">
+							test="${user.isProgramHead() or user.isAdministrator()}">
 							<div class="col-md-6">
 								<div class="position-relative form-group">
 
-									<label for="filiere" class="">Filiere</label> <select
-										name="filiere" id="exampleSelect" class="form-control">
-										<c:forEach var="filiere" items="${filieres}">
-											<option value="${filiere.id_filiere }">${filiere.nom_filiere}</option>
+									<label for="program" class="">Program</label> <select
+										name="program" id="exampleSelect" class="form-control">
+										<c:forEach var="program" items="${programs}">
+											<option value="${program.id_program }">${program.program_name}</option>
 										</c:forEach>
 									</select>
 								</div>
@@ -37,10 +43,10 @@
 
 							<div class="col-md-6">
 								<div class="position-relative form-group">
-									<label for="element-class" class="element-class">Semestre</label>
-									<select name=semestre id="exampleSelect" class="form-control">
-										<c:forEach items="${semestres }" var="semestre">
-											<option value="${semestre.id_semestre }">${semestre.libelle_semestre }</option>
+									<label for="element-class" class="element-class">Semester</label>
+									<select name=semester id="exampleSelect" class="form-control">
+										<c:forEach items="${semesters }" var="semester">
+											<option value="${semester.id_semester }">${semester.semester_label }</option>
 										</c:forEach>
 									</select>
 								</div>
@@ -53,7 +59,7 @@
 								</select>
 							</div>
 						</div>
-						<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+						<button class="mt-2 btn btn-primary col-md-12" type="submit">Run deliberation</button>
 					</div>
 				</form>
 				<c:if test="${error ne null }">
@@ -70,44 +76,44 @@
 		</div>
 		<script>
 var modules = JSON.parse('${modulesjson}');
-var semestres = JSON.parse('${semestresjson}');
+var semesters = JSON.parse('${semestersJson}');
 
 jQuery(document).ready(function(){
-	$('select[name=filiere]').change(function(){
-		filterSemestre();
+	$('select[name=program]').change(function(){
+		filterSemester();
 	});
 
-	$('select[name=semestre]').change(function(){
+	$('select[name=semester]').change(function(){
 		filterModule();
 	});
 	
-	$('input[id=ordinaire]').click(function(){
-				$('div[id=noterattrapage]').hide();
+	$('input[id=regular]').click(function(){
+				$('div[id=retakeGrade]').hide();
 	});
 			
-	$('input[id=rattrapage]').click(function(){
-			$('div[id=noterattrapage]').show();
+	$('input[id=retake]').click(function(){
+			$('div[id=retakeGrade]').show();
 	});
 	
-	filterSemestre();
+	filterSemester();
 });
 function filterModule(){
 	
-	var semestre = $('select[name=semestre]').val();
+	var semester = $('select[name=semester]').val();
 	
 	
-	<c:if test="${utilisateur.isResponsableModule()}">
+	<c:if test="${user.isModuleHead()}">
 		var chmodule = "";
 		for(let i = 0;i<modules.length;i++){
-				chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].libelle_module + '</option>';
+				chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].module_label + '</option>';
 		}
 	</c:if>
 	
-	<c:if test="${not utilisateur.isResponsableModule()}">
+	<c:if test="${not user.isModuleHead()}">
 			var chmodule = "";
 			for(let i = 0;i<modules.length;i++){
-				if(modules[i].id_semestre == semestre){
-					chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].libelle_module + '</option>';
+				if(modules[i].id_semester == semester){
+					chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].module_label + '</option>';
 				}
 			}
 	</c:if>
@@ -116,16 +122,16 @@ function filterModule(){
 	$('select[name=element]').html(chmodule);
 }
 
-function filterSemestre(){
-	var filiere = $('select[name=filiere]').val();
+function filterSemester(){
+	var program = $('select[name=program]').val();
 
-	var chsemestre = "";
-	for(let i = 0;i<semestres.length;i++){
-			if(semestres[i].id_filiere == filiere){
-			chsemestre = chsemestre + '<option value="' + semestres[i].id_semestre +'">' + semestres[i].libelle_semestre + '</option>';
+	var chSemester = "";
+	for(let i = 0;i<semesters.length;i++){
+			if(semesters[i].id_program == program){
+			chSemester = chSemester + '<option value="' + semesters[i].id_semester +'">' + semesters[i].semester_label + '</option>';
 		}
 	}
-	$('select[name=semestre]').html(chsemestre);
+	$('select[name=semester]').html(chSemester);
 	filterModule();
 }
 

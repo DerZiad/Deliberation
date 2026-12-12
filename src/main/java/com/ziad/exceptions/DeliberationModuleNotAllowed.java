@@ -1,13 +1,13 @@
 package com.ziad.exceptions;
 
-import com.ziad.models.Modulee;
+import com.ziad.models.CourseModule;
 
 public class DeliberationModuleNotAllowed extends Exception {
 
-	private Modulee module;
+	private CourseModule module;
 	private static final long serialVersionUID = 1L;
 
-	public DeliberationModuleNotAllowed(Modulee module, String msg) {
+	public DeliberationModuleNotAllowed(CourseModule module, String msg) {
 		super(msg);
 		this.module = module;
 	}
@@ -16,11 +16,11 @@ public class DeliberationModuleNotAllowed extends Exception {
 
 	}
 
-	public Modulee getModule() {
+	public CourseModule getModule() {
 		return module;
 	}
 
-	public void setModule(Modulee module) {
+	public void setModule(CourseModule module) {
 		this.module = module;
 	}
 

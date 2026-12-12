@@ -19,47 +19,47 @@ import com.ziad.services.interfaces.ModuleInterface;
 public class ModuleController {
 	
 	@Autowired
-	private ModuleInterface metier;
+	private ModuleInterface business;
 
-	@GetMapping("/creer")
+	@GetMapping("/create")
 	public ModelAndView moduleCreatePage() {
 		ModelAndView model = new ModelAndView("Module/ModuleCreate");
-		metier.makeFirstPage(model);
+		business.makeFirstPage(model);
 		return model;
 	}
 
-	@PostMapping("/creer")
-	public ModelAndView moduleCreate(@RequestParam(name = "semestre_id",required = false) Long semestre_id,
-			@RequestParam(name = "professeur_id",required = false) Long professeur_id, @RequestParam("name") String name,@RequestParam(name = "checktheelement",required = false) Integer compose_seul_element) throws EntityNotFoundException{
-		metier.creerModule(semestre_id, professeur_id, name,compose_seul_element);
-		return new ModelAndView("redirect:/admin/module/liste");
+	@PostMapping("/create")
+	public ModelAndView moduleCreate(@RequestParam(name = "semester_id",required = false) Long semester_id,
+			@RequestParam(name = "professor_id",required = false) Long professor_id, @RequestParam("name") String name,@RequestParam(name = "checktheelement",required = false) Integer composed_single_element) throws EntityNotFoundException{
+		business.createModule(semester_id, professor_id, name,composed_single_element);
+		return new ModelAndView("redirect:/admin/module/list");
 	}
 
-	@GetMapping("/liste")
+	@GetMapping("/list")
 	public ModelAndView listModule() throws DataNotFoundExceptions{
 		ModelAndView model = new ModelAndView("Module/ListModule");
-		metier.listerModules(model);
+		business.listModules(model);
 		return model;
 	}
 
 	@GetMapping("/profile/{id}")
 	public ModelAndView moduleProfile(@PathVariable("id") Long id) throws EntityNotFoundException{
 		ModelAndView model = new ModelAndView("Module/ModuleProfile");
-		metier.getProfilModuleById(model, id);
+		business.getProfileModuleById(model, id);
 		return model;
 	}
 
 	@PostMapping("/profile/{id}")
 	public ModelAndView modifyModule(@PathVariable("id") Long id, @RequestParam("name") String name,
-			@RequestParam("semestre_id") Long semestre_id, @RequestParam(name="professeur_id",required = false) Long professeur_id) throws EntityNotFoundException{
-		metier.modifyModule(id, name, semestre_id, professeur_id);
+			@RequestParam("semester_id") Long semester_id, @RequestParam(name="professor_id",required = false) Long professor_id) throws EntityNotFoundException{
+		business.modifyModule(id, name, semester_id, professor_id);
 		return new ModelAndView("redirect:/admin/module/profile/" + id);
 	}
 
-	@GetMapping("/supprimer/{id}")
+	@GetMapping("/delete/{id}")
 	public ModelAndView deleteModule(@PathVariable("id") Long id) throws EntityNotFoundException{
-		metier.deleteModule(id);
-		return new ModelAndView("redirect:/admin/module/liste");
+		business.deleteModule(id);
+		return new ModelAndView("redirect:/admin/module/list");
 	}
 
 }

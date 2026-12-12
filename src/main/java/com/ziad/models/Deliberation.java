@@ -23,66 +23,66 @@ public class Deliberation {
 	private boolean delibered = false;
 
 	@OneToOne(cascade = { CascadeType.DETACH })
-	private AnneeAcademique anneeAcademique;
+	private AcademicYear academicYear;
 	@OneToOne(cascade = { CascadeType.DETACH })
 	@JoinColumn(nullable = true)
-	private Modulee module = null;
+	private CourseModule module = null;
 	@OneToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(nullable = true)
-	private Semestre semestre = null;
+	private Semester semester = null;
 	@OneToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(nullable = true)
-	private Etape etape = null;
+	private Level level = null;
 
 	@OneToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(nullable = true)
 	private Element element = null;
 
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "deliberation")
-	private List<NoteSemestre> notesSemestre = new ArrayList<NoteSemestre>();
+	private List<SemesterGrade> semesterGrades = new ArrayList<SemesterGrade>();
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "deliberation")
-	private List<NoteModule> notesModule = new ArrayList<NoteModule>();
+	private List<ModuleGrade> moduleGrades = new ArrayList<ModuleGrade>();
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "deliberation")
-	private List<NoteEtape> notesEtape = new ArrayList<NoteEtape>();
+	private List<LevelGrade> levelGrades = new ArrayList<LevelGrade>();
 
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "deliberation")
-	private List<NoteElement> notesElement = new ArrayList<NoteElement>();
+	private List<ElementGrade> elementGrades = new ArrayList<ElementGrade>();
 
 	public Deliberation() {
 
 	}
 
-	public Deliberation(boolean delibered, AnneeAcademique anneeAcademique, Modulee module, Semestre semestre,
-			Etape etape, Element element, List<NoteSemestre> notesSemestre, List<NoteModule> notesModule,
-			List<NoteEtape> notesEtape, List<NoteElement> notesElement) {
+	public Deliberation(boolean delibered, AcademicYear academicYear, CourseModule module, Semester semester,
+			Level level, Element element, List<SemesterGrade> semesterGrades, List<ModuleGrade> moduleGrades,
+			List<LevelGrade> levelGrades, List<ElementGrade> elementGrades) {
 		super();
 		this.delibered = delibered;
-		this.anneeAcademique = anneeAcademique;
+		this.academicYear = academicYear;
 		this.module = module;
-		this.semestre = semestre;
-		this.etape = etape;
+		this.semester = semester;
+		this.level = level;
 		this.element = element;
-		this.notesSemestre = notesSemestre;
-		this.notesModule = notesModule;
-		this.notesEtape = notesEtape;
-		this.notesElement = notesElement;
+		this.semesterGrades = semesterGrades;
+		this.moduleGrades = moduleGrades;
+		this.levelGrades = levelGrades;
+		this.elementGrades = elementGrades;
 	}
 
-	public Deliberation(Long idDeliberation, boolean delibered, AnneeAcademique anneeAcademique, Modulee module,
-			Semestre semestre, Etape etape, Element element, List<NoteSemestre> notesSemestre,
-			List<NoteModule> notesModule, List<NoteEtape> notesEtape, List<NoteElement> notesElement) {
+	public Deliberation(Long idDeliberation, boolean delibered, AcademicYear academicYear, CourseModule module,
+			Semester semester, Level level, Element element, List<SemesterGrade> semesterGrades,
+			List<ModuleGrade> moduleGrades, List<LevelGrade> levelGrades, List<ElementGrade> elementGrades) {
 		super();
 		this.idDeliberation = idDeliberation;
 		this.delibered = delibered;
-		this.anneeAcademique = anneeAcademique;
+		this.academicYear = academicYear;
 		this.module = module;
-		this.semestre = semestre;
-		this.etape = etape;
+		this.semester = semester;
+		this.level = level;
 		this.element = element;
-		this.notesSemestre = notesSemestre;
-		this.notesModule = notesModule;
-		this.notesEtape = notesEtape;
-		this.notesElement = notesElement;
+		this.semesterGrades = semesterGrades;
+		this.moduleGrades = moduleGrades;
+		this.levelGrades = levelGrades;
+		this.elementGrades = elementGrades;
 	}
 
 	public Long getIdDeliberation() {
@@ -93,48 +93,48 @@ public class Deliberation {
 		this.idDeliberation = idDeliberation;
 	}
 
-	public AnneeAcademique getAnneeAcademique() {
-		return anneeAcademique;
+	public AcademicYear getAcademicYear() {
+		return academicYear;
 	}
 
-	public void setAnneeAcademique(AnneeAcademique anneeAcademique) {
-		this.anneeAcademique = anneeAcademique;
+	public void setAcademicYear(AcademicYear academicYear) {
+		this.academicYear = academicYear;
 	}
 
-	public List<NoteSemestre> getNotesSemestre() {
-		return notesSemestre;
+	public List<SemesterGrade> getSemesterGrades() {
+		return semesterGrades;
 	}
 
-	public void setNotesSemestre(ArrayList<NoteSemestre> notesSemestre) {
-		this.notesSemestre = notesSemestre;
+	public void setSemesterGrades(ArrayList<SemesterGrade> semesterGrades) {
+		this.semesterGrades = semesterGrades;
 	}
 
-	public List<NoteModule> getNotesModule() {
-		return notesModule;
+	public List<ModuleGrade> getModuleGrades() {
+		return moduleGrades;
 	}
 
-	public void setNotesModule(ArrayList<NoteModule> notesModule) {
-		this.notesModule = notesModule;
+	public void setModuleGrades(ArrayList<ModuleGrade> moduleGrades) {
+		this.moduleGrades = moduleGrades;
 	}
 
-	public List<NoteEtape> getNotesEtape() {
-		return notesEtape;
+	public List<LevelGrade> getLevelGrades() {
+		return levelGrades;
 	}
 
-	public void setNotesEtape(ArrayList<NoteEtape> notesEtape) {
-		this.notesEtape = notesEtape;
+	public void setLevelGrades(ArrayList<LevelGrade> levelGrades) {
+		this.levelGrades = levelGrades;
 	}
 
-	public void addNoteModule(NoteModule note) {
-		notesModule.add(note);
+	public void addModuleGrade(ModuleGrade grade) {
+		moduleGrades.add(grade);
 	}
 
-	public void addNoteSemestre(NoteSemestre note) {
-		notesSemestre.add(note);
+	public void addSemesterGrade(SemesterGrade grade) {
+		semesterGrades.add(grade);
 	}
 
-	public void addNoteEtape(NoteEtape note) {
-		notesEtape.add(note);
+	public void addLevelGrade(LevelGrade grade) {
+		levelGrades.add(grade);
 	}
 
 	public boolean isDelibered() {
@@ -145,40 +145,40 @@ public class Deliberation {
 		this.delibered = delibered;
 	}
 
-	public Modulee getModule() {
+	public CourseModule getModule() {
 		return module;
 	}
 
-	public void setModule(Modulee module) {
+	public void setModule(CourseModule module) {
 		this.module = module;
 	}
 
-	public Semestre getSemestre() {
-		return semestre;
+	public Semester getSemester() {
+		return semester;
 	}
 
-	public void setSemestre(Semestre semestre) {
-		this.semestre = semestre;
+	public void setSemester(Semester semester) {
+		this.semester = semester;
 	}
 
-	public Etape getEtape() {
-		return etape;
+	public Level getLevel() {
+		return level;
 	}
 
-	public void setEtape(Etape etape) {
-		this.etape = etape;
+	public void setLevel(Level level) {
+		this.level = level;
 	}
 
-	public void setNotesSemestre(List<NoteSemestre> notesSemestre) {
-		this.notesSemestre = notesSemestre;
+	public void setSemesterGrades(List<SemesterGrade> semesterGrades) {
+		this.semesterGrades = semesterGrades;
 	}
 
-	public void setNotesModule(List<NoteModule> notesModule) {
-		this.notesModule = notesModule;
+	public void setModuleGrades(List<ModuleGrade> moduleGrades) {
+		this.moduleGrades = moduleGrades;
 	}
 
-	public void setNotesEtape(List<NoteEtape> notesEtape) {
-		this.notesEtape = notesEtape;
+	public void setLevelGrades(List<LevelGrade> levelGrades) {
+		this.levelGrades = levelGrades;
 	}
 
 	public Element getElement() {
@@ -189,23 +189,23 @@ public class Deliberation {
 		this.element = element;
 	}
 
-	public List<NoteElement> getNotesElement() {
-		return notesElement;
+	public List<ElementGrade> getElementGrades() {
+		return elementGrades;
 	}
 
-	public void setNotesElement(List<NoteElement> notesElement) {
-		this.notesElement = notesElement;
+	public void setElementGrades(List<ElementGrade> elementGrades) {
+		this.elementGrades = elementGrades;
 	}
 
 	@Override
 	public String toString() {
 		String ch = "";
-		for (NoteModule notemodule : notesModule) {
-			ch = ch + notemodule.getEtat() + " : " + notemodule.getNote();
+		for (ModuleGrade moduleGrade : moduleGrades) {
+			ch = ch + moduleGrade.getState() + " : " + moduleGrade.getGrade();
 		}
 
-		return "Deliberation [idDeliberation=" + idDeliberation + ", anneeAcademique=" + anneeAcademique + ", module="
-				+ module + ", semestre=" + semestre + ", etape=" + etape + ch + "]";
+		return "Deliberation [idDeliberation=" + idDeliberation + ", academicYear=" + academicYear + ", module="
+				+ module + ", semester=" + semester + ", level=" + level + ch + "]";
 
 	}
 

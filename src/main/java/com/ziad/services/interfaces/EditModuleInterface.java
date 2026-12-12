@@ -9,8 +9,8 @@ import com.ziad.models.Element;
 
 public interface EditModuleInterface {
 	
-	public List<Object> getModulesElementsProfesseur() throws DataNotFoundExceptions;
+	public List<Object> getModulesElementsProfessor() throws DataNotFoundExceptions;
 	
 	public Element getElement(Long idElement) throws EntityNotFoundException;
-	public void saveInformations(Long idElement,Double validation,Double coeficient) throws EntityNotFoundException;
+	public void saveInformations(Long idElement,Double validation,Double coefficient) throws EntityNotFoundException;
 }

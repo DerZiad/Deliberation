@@ -21,42 +21,42 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.lowagie.text.DocumentException;
 import com.ziad.enums.DeliberationType;
-import com.ziad.enums.TypeNote;
+import com.ziad.enums.GradeType;
 import com.ziad.exceptions.CSVReaderOException;
 import com.ziad.exceptions.DataNotFoundExceptions;
 import com.ziad.exceptions.DeliberationElementNotAllowed;
-import com.ziad.exceptions.DeliberationEtapeNotAllowed;
+import com.ziad.exceptions.DeliberationLevelNotAllowed;
 import com.ziad.exceptions.DeliberationModuleNotAllowed;
-import com.ziad.exceptions.DeliberationSemestreNotAllowed;
-import com.ziad.exceptions.InvalidCredinals;
-import com.ziad.models.AnneeAcademique;
+import com.ziad.exceptions.DeliberationSemesterNotAllowed;
+import com.ziad.exceptions.InvalidCredentials;
+import com.ziad.models.AcademicYear;
 import com.ziad.models.Deliberation;
 import com.ziad.models.Element;
-import com.ziad.models.Etape;
-import com.ziad.models.Etudiant;
-import com.ziad.models.Filiere;
-import com.ziad.models.InscriptionPedagogique;
-import com.ziad.models.Modulee;
-import com.ziad.models.Note;
-import com.ziad.models.NoteElement;
-import com.ziad.models.NoteEtape;
-import com.ziad.models.NoteModule;
-import com.ziad.models.Professeur;
-import com.ziad.models.Semestre;
+import com.ziad.models.Level;
+import com.ziad.models.Student;
+import com.ziad.models.Program;
+import com.ziad.models.PedagogicalEnrollment;
+import com.ziad.models.CourseModule;
+import com.ziad.models.Grade;
+import com.ziad.models.ElementGrade;
+import com.ziad.models.LevelGrade;
+import com.ziad.models.ModuleGrade;
+import com.ziad.models.Professor;
+import com.ziad.models.Semester;
 import com.ziad.models.User;
-import com.ziad.models.compositeid.ComposedInscriptionPedagogique;
-import com.ziad.repositories.AnnneAcademiqueRepository;
+import com.ziad.models.compositeid.ComposedPedagogicalEnrollment;
+import com.ziad.repositories.AcademicYearRepository;
 import com.ziad.repositories.DeliberationRepository;
 import com.ziad.repositories.ElementRepository;
-import com.ziad.repositories.EtapeRepository;
-import com.ziad.repositories.EtudiantRepository;
-import com.ziad.repositories.FiliereRepository;
-import com.ziad.repositories.InscriptionPedagogiqueRepository;
+import com.ziad.repositories.LevelRepository;
+import com.ziad.repositories.StudentRepository;
+import com.ziad.repositories.ProgramRepository;
+import com.ziad.repositories.PedagogicalEnrollmentRepository;
 import com.ziad.repositories.ModuleRepository;
-import com.ziad.repositories.NoteElementRepository;
-import com.ziad.repositories.NotesModuleRepository;
-import com.ziad.repositories.ProfesseurRepository;
-import com.ziad.repositories.SemestreRepository;
+import com.ziad.repositories.ElementGradeRepository;
+import com.ziad.repositories.ModuleGradesRepository;
+import com.ziad.repositories.ProfessorRepository;
+import com.ziad.repositories.SemesterRepository;
 import com.ziad.repositories.UserRepository;
 import com.ziad.services.interfaces.DeliberationInterface;
 import com.ziad.utilities.Algorithms;
@@ -70,34 +70,34 @@ import com.ziad.utilities.PDFExport;
 public class DeliberationService implements DeliberationInterface {
 
 	@Autowired
-	private EtapeRepository etapeRepository;
+	private LevelRepository levelRepository;
 
 	@Autowired
 	private ModuleRepository moduleRepository;
 
 	@Autowired
-	private SemestreRepository semestreRepository;
+	private SemesterRepository semesterRepository;
 
 	@Autowired
-	private FiliereRepository filiereRepository;
+	private ProgramRepository programRepository;
 
 	@Autowired
-	private AnnneAcademiqueRepository anneeAcademiqueRepository;
+	private AcademicYearRepository academicYearRepository;
 
 	@Autowired
 	private DeliberationRepository deliberationRepository;
 
 	@Autowired
-	private Algorithme algorithme;
+	private Algorithm algorithm;
 
 	@Autowired
-	private ProfesseurRepository professeurRepository;
+	private ProfessorRepository professorRepository;
 
 	@Autowired
 	private UserRepository userRepository;
 
 	@Autowired
-	private NotesModuleRepository noteModuleRepository;
+	private ModuleGradesRepository moduleGradeRepository;
 
 	@Autowired
 	private JSONConverter converter;
@@ -106,45 +106,45 @@ public class DeliberationService implements DeliberationInterface {
 	private ElementRepository elementRepository;
 
 	@Autowired
-	private InscriptionPedagogiqueRepository inscriptionPedagogiqueRepository;
+	private PedagogicalEnrollmentRepository pedagogicalEnrollmentRepository;
 
 	@Autowired
 	private ExcelReader reader;
 
 	@Autowired
-	private EtudiantRepository etudiantRepository;
+	private StudentRepository studentRepository;
 
 	@Autowired
-	private NoteElementRepository noteElementRepository;
+	private ElementGradeRepository elementGradeRepository;
 
 	private ExcelExport generator_excel;
 
 	@Autowired
-	private Algorithms algorithmeRepository;
+	private Algorithms algorithmRepository;
 
-	private static final String ATTRIBUT_CLASSE_MERE = "mero";
+	private static final String ATTRIBUTE_PARENT_CLASS = "baseLayout";
 
-	public void generateExcel(Long id_element, Long id_annee, HttpServletResponse response)
+	public void generateExcel(Long id_element, Long id_year, HttpServletResponse response)
 			throws EntityNotFoundException, IOException {
 		Element element = elementRepository.getOne(id_element);
-		AnneeAcademique annee = anneeAcademiqueRepository.getOne(id_annee);
-		List<Etudiant> etudiants = inscriptionPedagogiqueRepository.getEtudiantsByElementAndAnneeAcademique(element,
-				annee);
+		AcademicYear year = academicYearRepository.getOne(id_year);
+		List<Student> students = pedagogicalEnrollmentRepository.getStudentsByElementAndAcademicYear(element,
+				year);
 
-		generator_excel = new ExcelExport(etudiants);
-		generator_excel.export(response, TypeNote.EXAM_ORDINAIRE);
+		generator_excel = new ExcelExport(students);
+		generator_excel.export(response, GradeType.EXAM_REGULAR);
 
 	}
 
-	private void readExcelOrdinaire(AnneeAcademique annee, Element element, MultipartFile file,
+	private void readExcelRegular(AcademicYear year, Element element, MultipartFile file,
 			Double coefficientControl, Double coefficientTp, Double coefficientExam)
-			throws DataNotFoundExceptions, EntityNotFoundException, IOException, CSVReaderOException, InvalidCredinals {
+			throws DataNotFoundExceptions, EntityNotFoundException, IOException, CSVReaderOException, InvalidCredentials {
 		// Exception
-		InvalidCredinals credinals = new InvalidCredinals();
+		InvalidCredentials credentials = new InvalidCredentials();
 
-		List<NoteElement> notesElement = new ArrayList<NoteElement>();
+		List<ElementGrade> elementGrades = new ArrayList<ElementGrade>();
 
-		Iterator<Row> rows = reader.readInscriptionAdministrative(file);
+		Iterator<Row> rows = reader.readAdministrativeEnrollment(file);
 		rows.next();
 		int cmp = 1;
 		while (rows.hasNext()) {
@@ -152,70 +152,70 @@ public class DeliberationService implements DeliberationInterface {
 
 				Row row = rows.next();
 				String massar = row.getCell(0).getStringCellValue();
-				String nom = row.getCell(1).getStringCellValue();
-				String prenom = row.getCell(2).getStringCellValue();
-				Double noteControl = null;
+				String name = row.getCell(1).getStringCellValue();
+				String firstname = row.getCell(2).getStringCellValue();
+				Double gradeControl = null;
 				try {
-					noteControl = row.getCell(3).getNumericCellValue();
+					gradeControl = row.getCell(3).getNumericCellValue();
 				} catch (Exception e) {
-					noteControl = 0d;
+					gradeControl = 0d;
 				}
 
-				Double noteTp = null;
+				Double gradeTp = null;
 				try {
-					noteTp = row.getCell(4).getNumericCellValue();
+					gradeTp = row.getCell(4).getNumericCellValue();
 				} catch (Exception e) {
-					noteTp = 0d;
+					gradeTp = 0d;
 				}
 
-				Double noteExam = null;
-				boolean abscent = false;
+				Double gradeExam = null;
+				boolean absent = false;
 				try {
-					noteExam = row.getCell(5).getNumericCellValue();
+					gradeExam = row.getCell(5).getNumericCellValue();
 				} catch (Exception e) {
-					noteExam = 0d;
-					abscent = true;
+					gradeExam = 0d;
+					absent = true;
 				}
 
-				List<Etudiant> etudiant = etudiantRepository.listerEtudiantParMassarNomPrenom(massar, nom, prenom);
-				if (etudiant.size() != 1) {
-					credinals.addErreur("Erreur " + cmp,
-							"l'etudiant " + massar + " " + nom + " " + prenom + " est introuvable");
+				List<Student> student = studentRepository.listStudentByMassarNameFirstname(massar, name, firstname);
+				if (student.size() != 1) {
+					credentials.addError("Error " + cmp,
+							"Student " + massar + " " + name + " " + firstname + " was not found");
 
 				} else {
-					NoteElement noteElement = noteElementRepository
-							.getOne(new ComposedInscriptionPedagogique(etudiant.get(0), element, annee));
-					Note noteControlObj = new Note(noteControl, coefficientControl, TypeNote.CONTROL, noteElement);
-					Note noteTpObj = new Note(noteTp, coefficientTp, TypeNote.TP, noteElement);
-					Note noteExamObj = new Note(noteExam, coefficientExam, TypeNote.EXAM_ORDINAIRE, noteElement);
-					noteElement.addNote(noteExamObj);
-					noteElement.addNote(noteControlObj);
-					noteElement.addNote(noteTpObj);
-					noteElement.setAbscent(abscent);
-					notesElement.add(noteElement);
+					ElementGrade elementGrade = elementGradeRepository
+							.getOne(new ComposedPedagogicalEnrollment(student.get(0), element, year));
+					Grade gradeControlObj = new Grade(gradeControl, coefficientControl, GradeType.CONTROL, elementGrade);
+					Grade gradeTpObj = new Grade(gradeTp, coefficientTp, GradeType.TP, elementGrade);
+					Grade gradeExamObj = new Grade(gradeExam, coefficientExam, GradeType.EXAM_REGULAR, elementGrade);
+					elementGrade.addGrade(gradeExamObj);
+					elementGrade.addGrade(gradeControlObj);
+					elementGrade.addGrade(gradeTpObj);
+					elementGrade.setAbsent(absent);
+					elementGrades.add(elementGrade);
 				}
 
 				cmp++;
 			} catch (Exception e) {
-				credinals.addErreur("Erreur " + cmp, " il se trouve une erreur dans la ligne " + cmp);
+				credentials.addError("Error " + cmp, "There is an error on line " + cmp);
 			}
 
 		}
-		if (credinals.allow()) {
-			noteElementRepository.saveAll(notesElement);
+		if (credentials.allow()) {
+			elementGradeRepository.saveAll(elementGrades);
 		} else {
-			throw credinals;
+			throw credentials;
 		}
 
 	}
 
-	private void readExcelRattrapage(AnneeAcademique annee, Element element, MultipartFile file, Double coefficientExam)
-			throws CSVReaderOException, IOException, InvalidCredinals {
+	private void readExcelRetake(AcademicYear year, Element element, MultipartFile file, Double coefficientExam)
+			throws CSVReaderOException, IOException, InvalidCredentials {
 		// Exception
-		InvalidCredinals credinals = new InvalidCredinals();
-		List<NoteElement> notesElement = new ArrayList<NoteElement>();
+		InvalidCredentials credentials = new InvalidCredentials();
+		List<ElementGrade> elementGrades = new ArrayList<ElementGrade>();
 
-		Iterator<Row> rows = reader.readInscriptionAdministrative(file);
+		Iterator<Row> rows = reader.readAdministrativeEnrollment(file);
 		rows.next();
 		int cmp = 1;
 		while (rows.hasNext()) {
@@ -223,279 +223,276 @@ public class DeliberationService implements DeliberationInterface {
 
 				Row row = rows.next();
 				String massar = row.getCell(0).getStringCellValue();
-				String nom = row.getCell(1).getStringCellValue();
-				String prenom = row.getCell(2).getStringCellValue();
-				Double noteExam = null;
-				boolean abscent = false;
+				String name = row.getCell(1).getStringCellValue();
+				String firstname = row.getCell(2).getStringCellValue();
+				Double gradeExam = null;
+				boolean absent = false;
 				try {
-					noteExam = row.getCell(3).getNumericCellValue();
+					gradeExam = row.getCell(3).getNumericCellValue();
 
 				} catch (Exception e) {
-					noteExam = 0d;
-					abscent = true;
+					gradeExam = 0d;
+					absent = true;
 				}
 
-				List<Etudiant> etudiant = etudiantRepository.listerEtudiantParMassarNomPrenom(massar, nom, prenom);
-				if (etudiant.size() != 1) {
-					credinals.addErreur("Erreur " + cmp,
-							"l'etudiant " + massar + " " + nom + " " + prenom + " est introuvable");
+				List<Student> student = studentRepository.listStudentByMassarNameFirstname(massar, name, firstname);
+				if (student.size() != 1) {
+					credentials.addError("Error " + cmp,
+							"Student " + massar + " " + name + " " + firstname + " was not found");
 
 				} else {
-					NoteElement noteElement = noteElementRepository
-							.getOne(new ComposedInscriptionPedagogique(etudiant.get(0), element, annee));
-					Note noteExamObj = new Note(noteExam, coefficientExam, TypeNote.EXAM_RATTRAPAGE, noteElement);
-					noteElement.addNote(noteExamObj);
-					noteElement.setAbscent(abscent);
-					notesElement.add(noteElement);
+					ElementGrade elementGrade = elementGradeRepository
+							.getOne(new ComposedPedagogicalEnrollment(student.get(0), element, year));
+					Grade gradeExamObj = new Grade(gradeExam, coefficientExam, GradeType.EXAM_RETAKE, elementGrade);
+					elementGrade.addGrade(gradeExamObj);
+					elementGrade.setAbsent(absent);
+					elementGrades.add(elementGrade);
 				}
 
 				cmp++;
 			} catch (Exception e) {
-				credinals.addErreur("Erreur " + cmp, " il se trouve une erreur dans la ligne " + cmp);
+				credentials.addError("Error " + cmp, "There is an error on line " + cmp);
 			}
 
 		}
-		if (credinals.allow()) {
-			noteElementRepository.saveAll(notesElement);
+		if (credentials.allow()) {
+			elementGradeRepository.saveAll(elementGrades);
 		} else {
-			throw credinals;
+			throw credentials;
 		}
 	}
 
-	public Deliberation delibererElementOrdinaire(Long idAnneeAcademique, Long id_element, MultipartFile file,
+	public Deliberation deliberateElementRegular(Long idAcademicYear, Long id_element, MultipartFile file,
 			Double coefficientControl, Double coefficientTp, Double coefficientExam)
-			throws EntityNotFoundException, InvalidCredinals, DataNotFoundExceptions, IOException, CSVReaderOException {
-		AnneeAcademique annee = anneeAcademiqueRepository.getOne(idAnneeAcademique);
+			throws EntityNotFoundException, InvalidCredentials, DataNotFoundExceptions, IOException, CSVReaderOException {
+		AcademicYear year = academicYearRepository.getOne(idAcademicYear);
 		Element element = elementRepository.getOne(id_element);
-		readExcelOrdinaire(annee, element, file, coefficientControl, coefficientTp, coefficientExam);
-		return algorithme.delibererElementOrdinaire(element, annee);
+		readExcelRegular(year, element, file, coefficientControl, coefficientTp, coefficientExam);
+		return algorithm.deliberateElementRegular(element, year);
 	}
 
-	public Deliberation delibererElementRattrapage(Long idDeliberation, MultipartFile file,
-			Double coefficientExamRattrapage, Integer consideration)
-			throws InvalidCredinals, CSVReaderOException, IOException {
+	public Deliberation deliberateElementRetake(Long idDeliberation, MultipartFile file,
+			Double coefficientExamRetake, Integer consideration)
+			throws InvalidCredentials, CSVReaderOException, IOException {
 		Deliberation deliberation = deliberationRepository.getOne(idDeliberation);
-		AnneeAcademique annee = deliberation.getAnneeAcademique();
+		AcademicYear year = deliberation.getAcademicYear();
 		Element element = deliberation.getElement();
 
-		readExcelRattrapage(deliberation.getAnneeAcademique(), element, file, coefficientExamRattrapage);
+		readExcelRetake(deliberation.getAcademicYear(), element, file, coefficientExamRetake);
 
-		return algorithme.delibererElementRattrapage(element, annee, consideration);
+		return algorithm.deliberateElementRetake(element, year, consideration);
 	}
 
-	public Deliberation delibererModule(Long idModule, Long idAnne)
+	public Deliberation deliberateModule(Long idModule, Long idYear)
 			throws DeliberationModuleNotAllowed, DeliberationElementNotAllowed {
-		Modulee module = moduleRepository.getOne(idModule);
-		AnneeAcademique annee = anneeAcademiqueRepository.getOne(idAnne);
-		return algorithme.delibererModule(module, annee);
+		CourseModule module = moduleRepository.getOne(idModule);
+		AcademicYear year = academicYearRepository.getOne(idYear);
+		return algorithm.deliberateModule(module, year);
 	}
 	
 	@Override
-	public Deliberation delibererSemestre(Long idSemestre, Long idAnne) throws DeliberationSemestreNotAllowed {
-		Semestre semestre = semestreRepository.getOne(idSemestre);
-		AnneeAcademique annee = anneeAcademiqueRepository.getOne(idAnne);
-		return algorithme.delibererSemestre(semestre, annee);
+	public Deliberation deliberateSemester(Long idSemester, Long idYear) throws DeliberationSemesterNotAllowed {
+		Semester semester = semesterRepository.getOne(idSemester);
+		AcademicYear year = academicYearRepository.getOne(idYear);
+		return algorithm.deliberateSemester(semester, year);
 	}
 	
 	@Override
-	public Deliberation delibererEtape(Long idEtape, Long idAnne) throws DeliberationEtapeNotAllowed {
-		Etape etape = etapeRepository.getOne(idEtape);
-		AnneeAcademique annee = anneeAcademiqueRepository.getOne(idAnne);
-		return algorithme.delibererEtape(etape, annee);
+	public Deliberation deliberateLevel(Long idLevel, Long idYear) throws DeliberationLevelNotAllowed {
+		Level level = levelRepository.getOne(idLevel);
+		AcademicYear year = academicYearRepository.getOne(idYear);
+		return algorithm.deliberateLevel(level, year);
 	}
 
 	@Override
-	public ArrayList<Object> getBesoinPageDeliberationParElement(HttpServletRequest req)
+	public ArrayList<Object> getRequirementPageDeliberationByElement(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException {
-		List<Filiere> filieres = filiereRepository.findAll();
-		AnneeAcademique anneesAcademiques = algorithmeRepository.grabAnneeAcademiqueActuel();
-		List<Semestre> semestres = semestreRepository.findAll();
+		List<Program> programs = programRepository.findAll();
+		AcademicYear academicYears = algorithmRepository.grabCurrentAcademicYear();
+		List<Semester> semesters = semesterRepository.findAll();
 
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
-		List<Modulee> modules = null;
+		List<CourseModule> modules = null;
 
 		if (user.isAdministrator()) {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../layout.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../layout.jsp");
 		} else {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../espace_professeur/layout-prof.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../professor_space/layout-prof.jsp");
 		}
 
-		if (user.isAdministrator() || user.isResponsableFiliere()) {
+		if (user.isAdministrator() || user.isProgramHead()) {
 			modules = moduleRepository.findAll();
 		} else {
-			if (user.isResponsableModule()) {
-				Professeur prof = professeurRepository.getProfesseurByUser(user);
+			if (user.isModuleHead()) {
+				Professor prof = professorRepository.getProfessorByUser(user);
 				modules = prof.getModules();
 			}
 		}
-		ArrayList<Object> besoins = new ArrayList<Object>();
-		besoins.add(filieres);
-		besoins.add(anneesAcademiques);
-		besoins.add(semestres);
-		besoins.add(converter.convertModulee(modules));
-		besoins.add(converter.convertSemestre(semestreRepository.findAll()));
-		besoins.add(converter.convertElements(elementRepository.findAll()));
-		return besoins;
+		ArrayList<Object> requirements = new ArrayList<Object>();
+		requirements.add(programs);
+		requirements.add(academicYears);
+		requirements.add(semesters);
+		requirements.add(converter.convertCourseModule(modules));
+		requirements.add(converter.convertSemester(semesterRepository.findAll()));
+		requirements.add(converter.convertElements(elementRepository.findAll()));
+		return requirements;
 	}
 
 	@Override
-	public ArrayList<Object> getBesoinPageDeliberationParModule(HttpServletRequest req)
+	public ArrayList<Object> getRequirementPageDeliberationByModule(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException {
-		List<Filiere> filieres = filiereRepository.findAll();
-		List<Semestre> semestres = semestreRepository.findAll();
+		List<Program> programs = programRepository.findAll();
+		List<Semester> semesters = semesterRepository.findAll();
 
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
-		List<Modulee> modules = null;
+		List<CourseModule> modules = null;
 		if (user.isAdministrator()) {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../layout.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../layout.jsp");
 		} else {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../espace_professeur/layout-prof.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../professor_space/layout-prof.jsp");
 		}
-		if (user.isAdministrator() || user.isResponsableFiliere()) {
+		if (user.isAdministrator() || user.isProgramHead()) {
 			modules = moduleRepository.findAll();
 		} else {
-			if (user.isResponsableModule()) {
-				Professeur prof = professeurRepository.getProfesseurByUser(user);
+			if (user.isModuleHead()) {
+				Professor prof = professorRepository.getProfessorByUser(user);
 				modules = prof.getModules();
 			}
 		}
-		ArrayList<Object> besoins = new ArrayList<Object>();
-		besoins.add(filieres);
-		besoins.add(algorithmeRepository.grabAnneeAcademiqueActuel());
-		besoins.add(semestres);
-		besoins.add(converter.convertModulee(modules));
-		besoins.add(converter.convertSemestre(semestreRepository.findAll()));
-		return besoins;
+		ArrayList<Object> requirements = new ArrayList<Object>();
+		requirements.add(programs);
+		requirements.add(algorithmRepository.grabCurrentAcademicYear());
+		requirements.add(semesters);
+		requirements.add(converter.convertCourseModule(modules));
+		requirements.add(converter.convertSemester(semesterRepository.findAll()));
+		return requirements;
 	}
 
 	@Override
-	public Deliberation piocherDeliberation(Long idDelib) throws EntityNotFoundException {
+	public Deliberation fetchDeliberation(Long idDelib) throws EntityNotFoundException {
 		return deliberationRepository.getOne(idDelib);
 	}
 
 	@Override
-	public void generateExcel(HttpServletResponse response, Long idDeliberation, Integer rattrapage)
+	public void generateExcel(HttpServletResponse response, Long idDeliberation, Integer retake)
 			throws EntityNotFoundException, DocumentException, IOException {
 		Deliberation deliberation = deliberationRepository.getOne(idDeliberation);
-		List<NoteModule> notes = deliberation.getNotesModule();
-		if (rattrapage != null) {
-			notes = notes.stream().filter(n -> n.getEtat().equals(DeliberationType.RATTRAPAGE.name()))
+		List<ModuleGrade> grades = deliberation.getModuleGrades();
+		if (retake != null) {
+			grades = grades.stream().filter(n -> n.getState().equals(DeliberationType.RETAKE.name()))
 					.collect(Collectors.toList());
 		}
-		PDFExport pdf = new PDFExport(response, "notesModule");
-		pdf.generatePvModule(notes, deliberation.getModule());
+		PDFExport pdf = new PDFExport(response, "moduleGrades");
+		pdf.generatePvModule(grades, deliberation.getModule());
 		pdf.closeDocument();
 
 	}
 
 	@Override
-	public void generateExcelEtape(HttpServletResponse response, Long idDeliberation)
+	public void generateExcelLevel(HttpServletResponse response, Long idDeliberation)
 			throws EntityNotFoundException, DocumentException, IOException {
 		Deliberation deliberation = deliberationRepository.getOne(idDeliberation);
-		List<NoteEtape> notes = deliberation.getNotesEtape();
-		PDFExport pdf = new PDFExport(response, "notesEtape");
-		pdf.generatePvEtape(notes, deliberation.getEtape());
+		List<LevelGrade> grades = deliberation.getLevelGrades();
+		PDFExport pdf = new PDFExport(response, "levelGrades");
+		pdf.generatePvLevel(grades, deliberation.getLevel());
 		pdf.closeDocument();
 
 	}
 
 	@Override
-	public List<Deliberation> listerDeliberation(HttpServletRequest req) throws DataNotFoundExceptions {
+	public List<Deliberation> listDeliberation(HttpServletRequest req) throws DataNotFoundExceptions {
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
 		if (user.isAdministrator()) {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../layout.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../layout.jsp");
 		} else {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../espace_professeur/layout-prof.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../professor_space/layout-prof.jsp");
 		}
 
-		List<Deliberation> listes = deliberationRepository.findAll();
-		if (listes.size() == 0)
-			throw new DataNotFoundExceptions();
-		return listes;
+		return deliberationRepository.findAll();
 	}
 
 	@Override
-	public ArrayList<Object> getBesoinPageDeliberationParSemestre(HttpServletRequest req)
+	public ArrayList<Object> getRequirementPageDeliberationBySemester(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException {
 
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
-		List<Filiere> filieres = new ArrayList<Filiere>();
-		List<Semestre> semestres = new ArrayList<Semestre>();
+		List<Program> programs = new ArrayList<Program>();
+		List<Semester> semesters = new ArrayList<Semester>();
 		if (user.isAdministrator()) {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../layout.jsp");
-			filieres = filiereRepository.findAll();
-			semestres = semestreRepository.findAll();
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../layout.jsp");
+			programs = programRepository.findAll();
+			semesters = semesterRepository.findAll();
 		} else {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../espace_professeur/layout-prof.jsp");
-			Professeur prof = professeurRepository.getProfesseurByUser(user);
-			filieres = prof.getFilieres();
-			for (Filiere filiere : filieres) {
-				for (Etape etape : filiere.getEtapes())
-					semestres.addAll(etape.getSemestres());
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../professor_space/layout-prof.jsp");
+			Professor prof = professorRepository.getProfessorByUser(user);
+			programs = prof.getPrograms();
+			for (Program program : programs) {
+				for (Level level : program.getLevels())
+					semesters.addAll(level.getSemesters());
 			}
 		}
 
-		ArrayList<Object> besoins = new ArrayList<Object>();
-		besoins.add(filieres);
-		besoins.add(algorithmeRepository.grabAnneeAcademiqueActuel());
-		besoins.add(semestres);
+		ArrayList<Object> requirements = new ArrayList<Object>();
+		requirements.add(programs);
+		requirements.add(algorithmRepository.grabCurrentAcademicYear());
+		requirements.add(semesters);
 		JSONConverter converter = new JSONConverter();
-		List<Semestre> semestresNew = new ArrayList<Semestre>();
+		List<Semester> semestersNew = new ArrayList<Semester>();
 		
-		List<Semestre> semestre = semestreRepository.findAll();
-		semestre.stream().forEach((Semestre s) -> semestresNew.add(new Semestre(s)));
-		besoins.add(converter.convertSemestre(semestresNew));
-		return besoins;
+		List<Semester> semester = semesterRepository.findAll();
+		semester.stream().forEach((Semester s) -> semestersNew.add(new Semester(s)));
+		requirements.add(converter.convertSemester(semestersNew));
+		return requirements;
 	}
 
 	@Override
-	public ArrayList<Object> getBesoinPageDeliberationParEtape(HttpServletRequest req)
+	public ArrayList<Object> getRequirementPageDeliberationByLevel(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException {
 		/**
-		 * Verifier la connexion
+		 * Check the signed-in user
 		 **/
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
-		List<Filiere> filieres = new ArrayList<Filiere>();
-		List<Etape> etapes = new ArrayList<Etape>();
+		List<Program> programs = new ArrayList<Program>();
+		List<Level> levels = new ArrayList<Level>();
 		if (user.isAdministrator()) {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../layout.jsp");
-			filieres = filiereRepository.findAll();
-			etapes = etapeRepository.findAll();
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../layout.jsp");
+			programs = programRepository.findAll();
+			levels = levelRepository.findAll();
 		} else {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../espace_professeur/layout-prof.jsp");
-			Professeur prof = professeurRepository.getProfesseurByUser(user);
-			filieres = prof.getFilieres();
-			for (Filiere filiere : filieres) {
-				etapes.addAll(filiere.getEtapes());
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../professor_space/layout-prof.jsp");
+			Professor prof = professorRepository.getProfessorByUser(user);
+			programs = prof.getPrograms();
+			for (Program program : programs) {
+				levels.addAll(program.getLevels());
 			}
 		}
 
-		AnneeAcademique anneeAcademique = algorithmeRepository.grabAnneeAcademiqueActuel();
-		ArrayList<Object> besoins = new ArrayList<Object>();
-		besoins.add(filieres);
-		besoins.add(anneeAcademique);
-		List<Etape> etapesNew = new ArrayList<Etape>();
-		etapes.stream().forEach((Etape e) -> etapesNew.add(new Etape(e)));
-		besoins.add(etapesNew);
-		besoins.add(converter.convertEtape(etapesNew));
-		return besoins;
+		AcademicYear academicYear = algorithmRepository.grabCurrentAcademicYear();
+		ArrayList<Object> requirements = new ArrayList<Object>();
+		requirements.add(programs);
+		requirements.add(academicYear);
+		List<Level> levelsNew = new ArrayList<Level>();
+		levels.stream().forEach((Level e) -> levelsNew.add(new Level(e)));
+		requirements.add(levelsNew);
+		requirements.add(converter.convertLevel(levelsNew));
+		return requirements;
 	}
 
 	@Override
@@ -503,7 +500,7 @@ public class DeliberationService implements DeliberationInterface {
 			throws EntityNotFoundException, DocumentException, IOException {
 		Deliberation deliberation = deliberationRepository.getOne(idDeliberation);
 		PDFExport pdf = new PDFExport(response, "PV");
-		pdf.generateUltimatePv(deliberation.getSemestre(), noteModuleRepository, deliberation);
+		pdf.generateUltimatePv(deliberation.getSemester(), moduleGradeRepository, deliberation);
 		pdf.closeDocument();
 	}
 
@@ -512,48 +509,48 @@ public class DeliberationService implements DeliberationInterface {
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		User user = userRepository.getUserByUsername(auth.getName());
 		if (user.isAdministrator()) {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../layout.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../layout.jsp");
 		} else {
-			req.setAttribute(ATTRIBUT_CLASSE_MERE, "../espace_professeur/layout-prof.jsp");
+			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../professor_space/layout-prof.jsp");
 		}
 	}
 
 	@Override
-	public String getEtudiants(Long idElement, Long idAnneeAcademique) {
+	public String getStudents(Long idElement, Long idAcademicYear) {
 		try {
-			if (idElement == null || idAnneeAcademique == null)
+			if (idElement == null || idAcademicYear == null)
 				return "[]";
 
-			AnneeAcademique annee = anneeAcademiqueRepository.getOne(idAnneeAcademique);
+			AcademicYear year = academicYearRepository.getOne(idAcademicYear);
 			Element element = elementRepository.getOne(idElement);
 
-			List<InscriptionPedagogique> etudiants = inscriptionPedagogiqueRepository
-					.getInscriptionPedagogiquesByElementAndAnneeAcademique(element, annee);
-			return converter.convertInscriptionsPedagogiques(etudiants);
+			List<PedagogicalEnrollment> students = pedagogicalEnrollmentRepository
+					.getEnrollmentPedagogicalByElementAndAcademicYear(element, year);
+			return converter.convertPedagogicalEnrollments(students);
 		} catch (EntityNotFoundException e) {
 			return "[]";
 		}
 	}
 
 	@Override
-	public void generateExcelRattrapage(Long idDeliberation, HttpServletResponse response)
+	public void generateExcelRetake(Long idDeliberation, HttpServletResponse response)
 			throws EntityNotFoundException, IOException {
 		Deliberation deliberation = deliberationRepository.getOne(idDeliberation);
 		Element element = deliberation.getElement();
-		AnneeAcademique annee = deliberation.getAnneeAcademique();
-		List<NoteElement> etudiants = noteElementRepository.getNoteElementAnnee(element, annee);
-		etudiants = etudiants.stream().filter(x -> !x.isValid() && !x.isAbscent()).collect(Collectors.toList());
-		generator_excel = new ExcelExport(convertToStudents(etudiants));
-		generator_excel.export(response, TypeNote.EXAM_RATTRAPAGE);
+		AcademicYear year = deliberation.getAcademicYear();
+		List<ElementGrade> students = elementGradeRepository.getElementGradeYear(element, year);
+		students = students.stream().filter(x -> !x.isValid() && !x.isAbsent()).collect(Collectors.toList());
+		generator_excel = new ExcelExport(convertToStudents(students));
+		generator_excel.export(response, GradeType.EXAM_RETAKE);
 
 	}
 
-	private List<Etudiant> convertToStudents(List<NoteElement> notes) {
-		ArrayList<Etudiant> etudiants = new ArrayList<Etudiant>();
-		for (NoteElement note : notes) {
-			etudiants.add(note.getEtudiant());
+	private List<Student> convertToStudents(List<ElementGrade> grades) {
+		ArrayList<Student> students = new ArrayList<Student>();
+		for (ElementGrade grade : grades) {
+			students.add(grade.getStudent());
 		}
-		return etudiants;
+		return students;
 	}
 
 	@Override
@@ -562,7 +559,7 @@ public class DeliberationService implements DeliberationInterface {
 			DocumentException {
 		Deliberation deliberation = deliberationRepository.getOne(idDeliberation);
 		PDFExport pdf = new PDFExport(response, "PvElement");
-		pdf.generatePvElement(deliberation.getNotesElement(), deliberation.getElement());
+		pdf.generatePvElement(deliberation.getElementGrades(), deliberation.getElement());
 		pdf.closeDocument();
 		return deliberation;
 	}

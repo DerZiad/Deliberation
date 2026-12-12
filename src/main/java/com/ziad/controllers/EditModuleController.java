@@ -15,56 +15,56 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.ziad.exceptions.DataNotFoundExceptions;
 import com.ziad.models.Element;
-import com.ziad.models.Modulee;
+import com.ziad.models.CourseModule;
 import com.ziad.services.interfaces.EditModuleInterface;
 
 @Controller
-@RequestMapping("/professeur/responsablemodule")
+@RequestMapping("/professor/moduleHead")
 public class EditModuleController {
 
-	private final static String PAGE_PROFILE_ELEMENT = "espace_professeur/responsablemodule/ElementProfile";
-	private final static String PAGE_LIST_MODULES = "espace_professeur/responsablemodule/mesmodules";
+	private final static String PAGE_PROFILE_ELEMENT = "professor_space/moduleHead/ElementProfile";
+	private final static String PAGE_LIST_MODULES = "professor_space/moduleHead/myModules";
 
-	private final static String ATTRIBUT_ELEMENT = "element";
-	private final static String ATTRIBUT_ELEMENTS = "elements";
-	private final static String ATTRIBUT_MODULES = "modules";
-	private final static String ATTRIBUT_ELEMENTS_JSON = "elementsjson";
+	private final static String ATTRIBUTE_ELEMENT = "element";
+	private final static String ATTRIBUTE_ELEMENTS = "elements";
+	private final static String ATTRIBUTE_MODULES = "modules";
+	private final static String ATTRIBUTE_ELEMENTS_JSON = "elementsjson";
 	
 	private final static String ACTIVE = "mm-active";
-	private final static String ATTRIBUT_NAVBAR_MES_MODULES = "mesmodules";
+	private final static String ATTRIBUTE_NAVBAR_MY_MODULES = "myModules";
 	
 	
 	@Autowired
-	private EditModuleInterface editMetier;
+	private EditModuleInterface editBusiness;
 
 	@SuppressWarnings("unchecked")
-	@GetMapping("/listermodules")
-	public ModelAndView listerModules() throws DataNotFoundExceptions{
+	@GetMapping("/listModules")
+	public ModelAndView listModules() throws DataNotFoundExceptions{
 		ModelAndView model = new ModelAndView(PAGE_LIST_MODULES);
-		List<Object> besoins = editMetier.getModulesElementsProfesseur();
-		model.addObject(ATTRIBUT_MODULES,(List<Modulee>)besoins.get(0));
-		model.addObject(ATTRIBUT_ELEMENTS,(List<Element>)besoins.get(1));
-		model.addObject(ATTRIBUT_ELEMENTS_JSON,(String)besoins.get(2));
-		model.addObject(ATTRIBUT_NAVBAR_MES_MODULES,ACTIVE);
+		List<Object> requirements = editBusiness.getModulesElementsProfessor();
+		model.addObject(ATTRIBUTE_MODULES,(List<CourseModule>)requirements.get(0));
+		model.addObject(ATTRIBUTE_ELEMENTS,(List<Element>)requirements.get(1));
+		model.addObject(ATTRIBUTE_ELEMENTS_JSON,(String)requirements.get(2));
+		model.addObject(ATTRIBUTE_NAVBAR_MY_MODULES,ACTIVE);
 		return model;
 	}
 
 	@GetMapping("/element/{idElement}")
 	public ModelAndView getElementProfile(@PathVariable("idElement") Long idElement) throws EntityNotFoundException {
 		ModelAndView model = new ModelAndView(PAGE_PROFILE_ELEMENT);
-		model.addObject(ATTRIBUT_ELEMENT, editMetier.getElement(idElement));
-		model.addObject(ATTRIBUT_NAVBAR_MES_MODULES,ACTIVE);
+		model.addObject(ATTRIBUTE_ELEMENT, editBusiness.getElement(idElement));
+		model.addObject(ATTRIBUTE_NAVBAR_MY_MODULES,ACTIVE);
 		return model;
 	}
 
 	@PostMapping("/element/{idElement}")
 	public ModelAndView editElement(@PathVariable("idElement") Long idElement,
-			@RequestParam("validation") Double validation, @RequestParam("coeficient") Double coeficient)
+			@RequestParam("validation") Double validation, @RequestParam("coefficient") Double coefficient)
 			throws EntityNotFoundException {
 		ModelAndView model = new ModelAndView(PAGE_PROFILE_ELEMENT);
-		editMetier.saveInformations(idElement, validation, coeficient);
-		model.addObject(ATTRIBUT_ELEMENT, editMetier.getElement(idElement));
-		model.addObject(ATTRIBUT_NAVBAR_MES_MODULES,ACTIVE);
+		editBusiness.saveInformations(idElement, validation, coefficient);
+		model.addObject(ATTRIBUTE_ELEMENT, editBusiness.getElement(idElement));
+		model.addObject(ATTRIBUTE_NAVBAR_MY_MODULES,ACTIVE);
 		return model;
 	}
 }

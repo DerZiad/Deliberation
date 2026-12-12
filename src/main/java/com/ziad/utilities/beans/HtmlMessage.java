@@ -4,7 +4,7 @@ public class HtmlMessage {
 
 	protected String html = "\r\n"
 			+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n"
-			+ "<title>Welcome to One Touch</title>\r\n"
+			+ "<title>Deliberation</title>\r\n"
 			+ "<style type=\"text/css\">\r\n"
 			+ "#emailWrapperTable table {\r\n"
 			+ "	font: 13px Arial, Verdana, Helvetica, sans-serif;\r\n"
@@ -166,10 +166,10 @@ public class HtmlMessage {
 			+ "						<tr>\r\n"
 			+ "							<td><span class=\"headline\"\r\n"
 			+ "								style=\"font-family: Helvetica Neue Light, Helvetica; font-weight: 300; font-size: 28px; color: #0079C1;\">\r\n"
-			+ "									<p style=\"font-size: 80%; color: #007FA4;\">{{titre}}</p>\r\n"
+			+ "									<p style=\"font-size: 80%; color: #007FA4;\">{{title}}</p>\r\n"
 			+ "							</span>\r\n"
-			+ "							<p>Cher {{nom}},</p>\r\n"
-			+ "								<p>{{paragraphe}}</p>\r\n"
+			+ "							<p>Cher {{name}},</p>\r\n"
+			+ "								<p>{{paragraph}}</p>\r\n"
 			+ "						</tr>\r\n"
 			+ "					</tbody>\r\n"
 			+ "				</table>\r\n"
@@ -210,7 +210,7 @@ public class HtmlMessage {
 
 		this.html = "\r\n"
 				+ "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n"
-				+ "<title>Welcome to One Touch</title>\r\n"
+				+ "<title>Deliberation</title>\r\n"
 				+ "<style type=\"text/css\">\r\n"
 				+ "#emailWrapperTable table {\r\n"
 				+ "	font: 13px Arial, Verdana, Helvetica, sans-serif;\r\n"
@@ -372,10 +372,10 @@ public class HtmlMessage {
 				+ "						<tr>\r\n"
 				+ "							<td><span class=\"headline\"\r\n"
 				+ "								style=\"font-family: Helvetica Neue Light, Helvetica; font-weight: 300; font-size: 28px; color: #0079C1;\">\r\n"
-				+ "									<p style=\"font-size: 80%; color: #007FA4;\">{{titre}}</p>\r\n"
+				+ "									<p style=\"font-size: 80%; color: #007FA4;\">{{title}}</p>\r\n"
 				+ "							</span>\r\n"
-				+ "							<p>Cher {{nom}},</p>\r\n"
-				+ "								<p>{{paragraphe}}</p>\r\n"
+				+ "							<p>Cher {{name}},</p>\r\n"
+				+ "								<p>{{paragraph}}</p>\r\n"
 				+ "						</tr>\r\n"
 				+ "					</tbody>\r\n"
 				+ "				</table>\r\n"
@@ -429,9 +429,9 @@ public class HtmlMessage {
 	}
 
 	public String generateMessage() {
-		html = html.replace("{{titre}}", topic);
-		html = html.replace("{{nom}}", name);
-		html = html.replace("{{paragraphe}}", body);
+		html = html.replace("{{title}}", topic);
+		html = html.replace("{{name}}", name);
+		html = html.replace("{{paragraph}}", body);
 		return html;
 	}
 

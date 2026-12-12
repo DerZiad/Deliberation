@@ -7,29 +7,29 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.ziad.models.AnneeAcademique;
+import com.ziad.models.AcademicYear;
 import com.ziad.models.Deliberation;
 import com.ziad.models.Element;
-import com.ziad.models.Etape;
-import com.ziad.models.Modulee;
-import com.ziad.models.Semestre;
+import com.ziad.models.Level;
+import com.ziad.models.CourseModule;
+import com.ziad.models.Semester;
 
 @Repository
 public interface DeliberationRepository extends JpaRepository<Deliberation, Long> {
-	@Query("select d from Deliberation d where d.module =:module and anneeAcademique =:annee")
-	List<Deliberation> getDeliberationByModuleAnnneAcademique(@Param("module") Modulee module,
-			@Param("annee") AnneeAcademique annee);
+	@Query("select d from Deliberation d where d.module =:module and academicYear =:year")
+	List<Deliberation> getDeliberationByModuleAcademicYear(@Param("module") CourseModule module,
+			@Param("year") AcademicYear year);
 
-	@Query("select d from Deliberation d where d.semestre =:semestre and anneeAcademique =:annee")
-	List<Deliberation> getDeliberationBySemestreAnnneAcademique(@Param("semestre") Semestre semestre,
-			@Param("annee") AnneeAcademique annee);
+	@Query("select d from Deliberation d where d.semester =:semester and academicYear =:year")
+	List<Deliberation> getDeliberationBySemesterAcademicYear(@Param("semester") Semester semester,
+			@Param("year") AcademicYear year);
 
-	@Query("select d from Deliberation d where d.etape =:etape and anneeAcademique =:annee")
-	List<Deliberation> getDeliberationByEtapeAnnneAcademique(@Param("etape") Etape Etape,
-			@Param("annee") AnneeAcademique annee);
+	@Query("select d from Deliberation d where d.level =:level and academicYear =:year")
+	List<Deliberation> getDeliberationByLevelAcademicYear(@Param("level") Level Level,
+			@Param("year") AcademicYear year);
 	
-	@Query("select d from Deliberation d where d.element =:element and anneeAcademique =:annee")
-	List<Deliberation> getDeliberationByElementAnnneAcademique(@Param("element") Element Element,
-			@Param("annee") AnneeAcademique annee);
+	@Query("select d from Deliberation d where d.element =:element and academicYear =:year")
+	List<Deliberation> getDeliberationByElementAcademicYear(@Param("element") Element Element,
+			@Param("year") AcademicYear year);
 
 }

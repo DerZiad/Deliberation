@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.ziad.enums.MonRole;
+import com.ziad.enums.AppRole;
 import com.ziad.exceptions.AnonymousException;
 
 @Controller
@@ -31,10 +31,9 @@ public class PrincipalControllers {
 			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 			AnonymousException.isAnonymous(authentication);
 			Collection<? extends GrantedAuthority> autorities = authentication.getAuthorities();
-			for (MonRole role : MonRole.values()) {
+			for (AppRole role : AppRole.values()) {
 				if (autorities.contains(new SimpleGrantedAuthority("ROLE_" + role.getRole()))) {
-					System.out.println("redirect:" + role.getEspace());
-					model = new ModelAndView("redirect:" + role.getEspace());
+					model = new ModelAndView("redirect:" + role.getSpace());
 				}
 			}
 		} catch (AnonymousException e) {
@@ -54,7 +53,7 @@ public class PrincipalControllers {
 			model = new ModelAndView("login");
 			String err = request.getParameter("error");
 			if (err != null && err.equals("true")) {
-				model.addObject("err", "Vos identifiants sont incorrects.");
+				model.addObject("err", "The username or password is incorrect.");
 			}
 		}
 		return model;
@@ -81,7 +80,9 @@ public class PrincipalControllers {
 			AnonymousException.isAnonymous(authentication);
 			model = new ModelAndView("redirect:/");
 		} catch (AnonymousException e) {
-			model = new ModelAndView("login");
+			model = new ModelAndView("forgotpwd");
+			model.addObject("info",
+					"Request received. Password resets are handled by the faculty office: contact your administrator to receive a new password.");
 		}
 		return model;
 	}

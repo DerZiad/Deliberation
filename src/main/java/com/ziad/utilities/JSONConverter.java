@@ -6,35 +6,35 @@ import org.springframework.stereotype.Service;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.ziad.models.AnneeAcademique;
+import com.ziad.models.AcademicYear;
 import com.ziad.models.Element;
-import com.ziad.models.Etablissement;
-import com.ziad.models.Etape;
-import com.ziad.models.Etudiant;
-import com.ziad.models.Filiere;
-import com.ziad.models.InscriptionEnLigne;
-import com.ziad.models.InscriptionPedagogique;
-import com.ziad.models.Modulee;
-import com.ziad.models.NoteElement;
-import com.ziad.models.NoteEtape;
-import com.ziad.models.NoteModule;
-import com.ziad.models.NoteNorm;
-import com.ziad.models.NoteSemestre;
-import com.ziad.models.Semestre;
-import com.ziad.utilities.adaptater.AnneeAcademiqueAdaptater;
-import com.ziad.utilities.adaptater.EtablissementAdaptater;
-import com.ziad.utilities.adaptater.EtapeAdaptater;
-import com.ziad.utilities.adaptater.EtudiantAdaptater;
-import com.ziad.utilities.adaptater.FiliereAdaptater;
-import com.ziad.utilities.adaptater.InscriptionEnLigneAdaptater;
-import com.ziad.utilities.adaptater.InscriptionPedagogiqueAdaptater;
-import com.ziad.utilities.adaptater.ModuleAdaptater;
-import com.ziad.utilities.adaptater.NormalAdapt;
-import com.ziad.utilities.adaptater.NoteElementAdaptater;
-import com.ziad.utilities.adaptater.NotesEtapeAdaptater;
-import com.ziad.utilities.adaptater.NotesModuleAdaptater;
-import com.ziad.utilities.adaptater.NotesSemestreAdaptater;
-import com.ziad.utilities.adaptater.SemestreAdaptater;
+import com.ziad.models.Institution;
+import com.ziad.models.Level;
+import com.ziad.models.Student;
+import com.ziad.models.Program;
+import com.ziad.models.OnlineRegistration;
+import com.ziad.models.PedagogicalEnrollment;
+import com.ziad.models.CourseModule;
+import com.ziad.models.ElementGrade;
+import com.ziad.models.LevelGrade;
+import com.ziad.models.ModuleGrade;
+import com.ziad.models.GradeNorm;
+import com.ziad.models.SemesterGrade;
+import com.ziad.models.Semester;
+import com.ziad.utilities.adapter.AcademicYearAdapter;
+import com.ziad.utilities.adapter.InstitutionAdapter;
+import com.ziad.utilities.adapter.LevelAdapter;
+import com.ziad.utilities.adapter.StudentAdapter;
+import com.ziad.utilities.adapter.ProgramAdapter;
+import com.ziad.utilities.adapter.OnlineRegistrationAdapter;
+import com.ziad.utilities.adapter.PedagogicalEnrollmentAdapter;
+import com.ziad.utilities.adapter.ModuleAdapter;
+import com.ziad.utilities.adapter.NormalAdapt;
+import com.ziad.utilities.adapter.ElementGradeAdapter;
+import com.ziad.utilities.adapter.LevelGradesAdapter;
+import com.ziad.utilities.adapter.ModuleGradesAdapter;
+import com.ziad.utilities.adapter.SemesterGradesAdapter;
+import com.ziad.utilities.adapter.SemesterAdapter;
 
 @Service
 public class JSONConverter{
@@ -44,116 +44,116 @@ public class JSONConverter{
 		gsonBuilder = new GsonBuilder();
 	}
 	
-	public String convertModulee(List<Modulee> modules) {
-	    Gson gson = gsonBuilder.registerTypeAdapter(Modulee.class, new ModuleAdaptater()).create();
+	public String convertCourseModule(List<CourseModule> modules) {
+	    Gson gson = gsonBuilder.registerTypeAdapter(CourseModule.class, new ModuleAdapter()).create();
 	    return gson.toJson(modules);
 	}
 	
-	public String convertSemestre(List<Semestre> semestres) {
-		Gson gson = gsonBuilder.registerTypeAdapter(Semestre.class, new SemestreAdaptater()).create();
-	    return gson.toJson(semestres);
+	public String convertSemester(List<Semester> semesters) {
+		Gson gson = gsonBuilder.registerTypeAdapter(Semester.class, new SemesterAdapter()).create();
+	    return gson.toJson(semesters);
 	}
 	
 	public String convertElements(List<Element> elements) {
-		Gson gson = gsonBuilder.registerTypeAdapter(Element.class, new ElementAdaptater()).create();
+		Gson gson = gsonBuilder.registerTypeAdapter(Element.class, new ElementAdapter()).create();
 		return gson.toJson(elements);
 	}
 	
-	public String convertAnneesAcademiques(List<AnneeAcademique> annees) {
-		Gson gson = gsonBuilder.registerTypeAdapter(AnneeAcademique.class, new AnneeAcademiqueAdaptater()).create();
-		return gson.toJson(annees);
+	public String convertAcademicYears(List<AcademicYear> years) {
+		Gson gson = gsonBuilder.registerTypeAdapter(AcademicYear.class, new AcademicYearAdapter()).create();
+		return gson.toJson(years);
 	}
 	
-	public String convertInscriptionsPedagogiques(List<InscriptionPedagogique> inscription_pedagogiques) {
-		Gson gson = gsonBuilder.registerTypeAdapter(InscriptionPedagogique.class,new InscriptionPedagogiqueAdaptater()).create();
-		return gson.toJson(inscription_pedagogiques);
+	public String convertPedagogicalEnrollments(List<PedagogicalEnrollment> enrollment_pedagogical) {
+		Gson gson = gsonBuilder.registerTypeAdapter(PedagogicalEnrollment.class,new PedagogicalEnrollmentAdapter()).create();
+		return gson.toJson(enrollment_pedagogical);
 	}
 	
-	public String convertFiliere(Filiere filiere) {
-		Gson gson = gsonBuilder.registerTypeAdapter(Filiere.class, new FiliereAdaptater()).create();
-		return gson.toJson(filiere);
+	public String convertProgram(Program program) {
+		Gson gson = gsonBuilder.registerTypeAdapter(Program.class, new ProgramAdapter()).create();
+		return gson.toJson(program);
 	}
 	
-	public String convertFilieres(List<Filiere> filieres) {
-		Gson gson = gsonBuilder.registerTypeAdapter(Filiere.class, new FiliereAdaptater()).create();
-		return gson.toJson(filieres);
+	public String convertPrograms(List<Program> programs) {
+		Gson gson = gsonBuilder.registerTypeAdapter(Program.class, new ProgramAdapter()).create();
+		return gson.toJson(programs);
 	}
 	
-	public String convertEtape(Etape etape) {
-		Gson gson = gsonBuilder.registerTypeAdapter(Etape.class, new EtapeAdaptater()).create();
-		return gson.toJson(etape);
+	public String convertLevel(Level level) {
+		Gson gson = gsonBuilder.registerTypeAdapter(Level.class, new LevelAdapter()).create();
+		return gson.toJson(level);
 	}
 	
-	public String convertEtape(List<Etape> etapes) {
-		 Gson gson = gsonBuilder.registerTypeAdapter(Etape.class, new EtapeAdaptater()).create();
-		 return gson.toJson(etapes);
+	public String convertLevel(List<Level> levels) {
+		 Gson gson = gsonBuilder.registerTypeAdapter(Level.class, new LevelAdapter()).create();
+		 return gson.toJson(levels);
 	}
 	
-	public String convertInscriptionsEnLignes(List<InscriptionEnLigne> inscriptions) {
-		Gson gson = gsonBuilder.registerTypeAdapter(InscriptionEnLigne.class,new InscriptionEnLigneAdaptater()).create();
-	    return gson.toJson(inscriptions);
+	public String convertOnlineRegistrations(List<OnlineRegistration> enrollments) {
+		Gson gson = gsonBuilder.registerTypeAdapter(OnlineRegistration.class,new OnlineRegistrationAdapter()).create();
+	    return gson.toJson(enrollments);
 	}
 	
-	public String convertInscriptionsEnLignes(InscriptionEnLigne inscription) {
-		Gson gson = gsonBuilder.registerTypeAdapter(InscriptionEnLigne.class,new InscriptionEnLigneAdaptater()).create();
-	    return gson.toJson(inscription);
+	public String convertOnlineRegistrations(OnlineRegistration enrollment) {
+		Gson gson = gsonBuilder.registerTypeAdapter(OnlineRegistration.class,new OnlineRegistrationAdapter()).create();
+	    return gson.toJson(enrollment);
 	}
 	
-	public String convertNotesModule(NoteModule note) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteModule.class,new NotesModuleAdaptater()).create();
-		return gson.toJson(note);
+	public String convertModuleGrades(ModuleGrade grade) {
+		Gson gson = gsonBuilder.registerTypeAdapter(ModuleGrade.class,new ModuleGradesAdapter()).create();
+		return gson.toJson(grade);
 	}
 	
-	public String convertNotesModule(List<NoteModule> notes) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteModule.class,new NotesModuleAdaptater()).create();
-		return gson.toJson(notes);
+	public String convertModuleGrades(List<ModuleGrade> grades) {
+		Gson gson = gsonBuilder.registerTypeAdapter(ModuleGrade.class,new ModuleGradesAdapter()).create();
+		return gson.toJson(grades);
 	}
 	
-	public String convertNotesEtape(NoteEtape note) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteEtape.class,new NotesEtapeAdaptater()).create();
-		return gson.toJson(note);
+	public String convertLevelGrades(LevelGrade grade) {
+		Gson gson = gsonBuilder.registerTypeAdapter(LevelGrade.class,new LevelGradesAdapter()).create();
+		return gson.toJson(grade);
 	}
 	
-	public String convertNotesEtape(List<NoteEtape> notes) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteEtape.class,new NotesEtapeAdaptater()).create();
-		return gson.toJson(notes);
+	public String convertLevelGrades(List<LevelGrade> grades) {
+		Gson gson = gsonBuilder.registerTypeAdapter(LevelGrade.class,new LevelGradesAdapter()).create();
+		return gson.toJson(grades);
 	}
 	
-	public String convertNotesSemestre(NoteSemestre note) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteSemestre.class,new NotesSemestreAdaptater()).create();
-		return gson.toJson(note);
+	public String convertSemesterGrades(SemesterGrade grade) {
+		Gson gson = gsonBuilder.registerTypeAdapter(SemesterGrade.class,new SemesterGradesAdapter()).create();
+		return gson.toJson(grade);
 	}
 	
-	public String convertNotesSemestre(List<NoteSemestre> notes) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteSemestre.class,new NotesSemestreAdaptater()).create();
-		return gson.toJson(notes);
+	public String convertSemesterGrades(List<SemesterGrade> grades) {
+		Gson gson = gsonBuilder.registerTypeAdapter(SemesterGrade.class,new SemesterGradesAdapter()).create();
+		return gson.toJson(grades);
 	}
 	
-	public String convertNotesElement(List<NoteElement> notes) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteElement.class,new NoteElementAdaptater()).create();
-		return gson.toJson(notes);
+	public String convertElementGrades(List<ElementGrade> grades) {
+		Gson gson = gsonBuilder.registerTypeAdapter(ElementGrade.class,new ElementGradeAdapter()).create();
+		return gson.toJson(grades);
 	}
 	
-	public String convertNotesNormal(NoteNorm note) {
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteNorm.class,new NormalAdapt()).create();
-		return gson.toJson(note);
+	public String convertGradesNormal(GradeNorm grade) {
+		Gson gson = gsonBuilder.registerTypeAdapter(GradeNorm.class,new NormalAdapt()).create();
+		return gson.toJson(grade);
 	}
 	
-	public String convertNotesNormal(List<NoteNorm> notes) {
+	public String convertGradesNormal(List<GradeNorm> grades) {
 		GsonBuilder gsonBuilder = new GsonBuilder();
-		Gson gson = gsonBuilder.registerTypeAdapter(NoteNorm.class,new NormalAdapt()).create();
-		return gson.toJson(notes);
+		Gson gson = gsonBuilder.registerTypeAdapter(GradeNorm.class,new NormalAdapt()).create();
+		return gson.toJson(grades);
 	}
 	
-	public String convertEtudiants(List<Etudiant> etudiants) {
+	public String convertStudents(List<Student> students) {
 		GsonBuilder gsonBuilder = new GsonBuilder();
-		Gson gson = gsonBuilder.registerTypeAdapter(Etudiant.class,new EtudiantAdaptater()).create();
-		return gson.toJson(etudiants);
+		Gson gson = gsonBuilder.registerTypeAdapter(Student.class,new StudentAdapter()).create();
+		return gson.toJson(students);
 	}
 	
-	public String convertEtablissement(List<Etablissement> etablissements) {
+	public String convertInstitution(List<Institution> institutions) {
 		GsonBuilder gsonBuilder = new GsonBuilder();
-		Gson gson = gsonBuilder.registerTypeAdapter(Etablissement.class, new EtablissementAdaptater()).create();
-		return gson.toJson(etablissements);
+		Gson gson = gsonBuilder.registerTypeAdapter(Institution.class, new InstitutionAdapter()).create();
+		return gson.toJson(institutions);
 	}
 }

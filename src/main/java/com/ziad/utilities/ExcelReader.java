@@ -16,7 +16,7 @@ import com.ziad.exceptions.CSVReaderOException;
 public class ExcelReader {
 
 	
-	public Iterator<Row> readInscriptionAdministrative(MultipartFile file) throws CSVReaderOException,IOException{
+	public Iterator<Row> readAdministrativeEnrollment(MultipartFile file) throws CSVReaderOException,IOException{
 		Workbook workbook = null;
 		workbook = new XSSFWorkbook(file.getInputStream());
 		Sheet sheet = workbook.getSheetAt(0);

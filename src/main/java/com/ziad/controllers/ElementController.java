@@ -22,13 +22,13 @@ public class ElementController {
 	public static final String PATH_ELEMENTPROFILE = "Element/ElementProfile";
 
 	@Autowired
-	private ElementInterface metier;
+	private ElementInterface business;
 
 	@GetMapping("/module/profile/{id}/element/create")
 	public ModelAndView createModule(@PathVariable("id") Long id) throws EntityNotFoundException {
 		ModelAndView model = new ModelAndView(PATH_ELEMENTCREATE);
 		model.addObject("id_module");
-		metier.createElementsModule(id, model);
+		business.createElementsModule(id, model);
 		return model;
 	}
 
@@ -36,31 +36,31 @@ public class ElementController {
 	public ModelAndView modifyElement(@PathVariable("idmodule") Long idmodule,
 			@PathVariable("idelement") Long idelement) {
 		ModelAndView model = new ModelAndView(PATH_ELEMENTPROFILE);
-		metier.createPageModification(idelement, idmodule, model);
+		business.createPageModification(idelement, idmodule, model);
 		return model;
 	}
 
 	@GetMapping("/module/profile/{id}/element/{idelement}/delete")
 	public ModelAndView deleteElement(@PathVariable("id") Long id,@PathVariable("idelement") Long idelement) throws EntityNotFoundException {
-		metier.deleteElementsModule(idelement);
+		business.deleteElementsModule(idelement);
 		return new ModelAndView("redirect:/admin/module/profile/" + id + "/element/create");
 	}
 
 	@PostMapping("/module/profile/{id}/element/modify")
 	public ModelAndView modifyElement(@PathVariable("id") Long id,@RequestParam("idelement") Long idelement,
-			@RequestParam(name = "professeur_id",required = false) Long idprofesseur, @RequestParam("coefficient") Double coefficient,
-			@RequestParam("validation") Double validation, @RequestParam("name") String nom) throws EntityNotFoundException {
+			@RequestParam(name = "professor_id",required = false) Long idProfessor, @RequestParam("coefficient") Double coefficient,
+			@RequestParam("validation") Double validation, @RequestParam("name") String name) throws EntityNotFoundException {
 		ModelAndView model = new ModelAndView("redirect:/admin/module/profile/"+id+"/element/create");
-		metier.modifyElementsModule(idelement, idprofesseur,id, nom,coefficient, validation);
+		business.modifyElementsModule(idelement, idProfessor,id, name,coefficient, validation);
 		return model;
 	}
 
 	@PostMapping("/module/profile/{idmodule}/element/create")
 	public ModelAndView createElement(@PathVariable("idmodule") Long idmodule,
-			@RequestParam(name = "professeur_id",required = false) Long idprofesseur, @RequestParam("coefficient") Long coefficient,
-			@RequestParam("validation") Double validation, @RequestParam("name") String nom) {
+			@RequestParam(name = "professor_id",required = false) Long idProfessor, @RequestParam("coefficient") Long coefficient,
+			@RequestParam("validation") Double validation, @RequestParam("name") String name) {
 		ModelAndView model = new ModelAndView("redirect:/admin/module/profile/" + idmodule + "/element/create");
-		metier.createElement(idmodule, idprofesseur, nom, validation, validation);
+		business.createElement(idmodule, idProfessor, name, validation, validation);
 		return model;
 	}
 

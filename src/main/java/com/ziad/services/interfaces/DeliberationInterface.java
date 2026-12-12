@@ -15,69 +15,69 @@ import com.lowagie.text.DocumentException;
 import com.ziad.exceptions.CSVReaderOException;
 import com.ziad.exceptions.DataNotFoundExceptions;
 import com.ziad.exceptions.DeliberationElementNotAllowed;
-import com.ziad.exceptions.DeliberationEtapeNotAllowed;
+import com.ziad.exceptions.DeliberationLevelNotAllowed;
 import com.ziad.exceptions.DeliberationModuleNotAllowed;
-import com.ziad.exceptions.DeliberationSemestreNotAllowed;
-import com.ziad.exceptions.InvalidCredinals;
+import com.ziad.exceptions.DeliberationSemesterNotAllowed;
+import com.ziad.exceptions.InvalidCredentials;
 import com.ziad.models.Deliberation;
 
 public interface DeliberationInterface {
 	
 	/**
 	 * 
-	 * Déliberations Méthodes
+	 * Deliberation methods
 	 * 
 	 * **/
-	public Deliberation delibererModule(Long idModule,Long idAnne) throws DeliberationModuleNotAllowed, DeliberationElementNotAllowed;
+	public Deliberation deliberateModule(Long idModule,Long idYear) throws DeliberationModuleNotAllowed, DeliberationElementNotAllowed;
 	
-	public Deliberation delibererElementRattrapage(Long idDeliberation,MultipartFile file,Double coefficientExamRattrapage, Integer consideration)
-			throws InvalidCredinals, CSVReaderOException, IOException;
-	public Deliberation delibererEtape(Long idEtape, Long idAnne) throws DeliberationEtapeNotAllowed;
-	
-	
+	public Deliberation deliberateElementRetake(Long idDeliberation,MultipartFile file,Double coefficientExamRetake, Integer consideration)
+			throws InvalidCredentials, CSVReaderOException, IOException;
+	public Deliberation deliberateLevel(Long idLevel, Long idYear) throws DeliberationLevelNotAllowed;
 	
 	
-	public ArrayList<Object> getBesoinPageDeliberationParModule(HttpServletRequest req)
+	
+	
+	public ArrayList<Object> getRequirementPageDeliberationByModule(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException;
 
-	public ArrayList<Object> getBesoinPageDeliberationParSemestre(HttpServletRequest req)
+	public ArrayList<Object> getRequirementPageDeliberationBySemester(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException;
 
-	public ArrayList<Object> getBesoinPageDeliberationParEtape(HttpServletRequest req)
+	public ArrayList<Object> getRequirementPageDeliberationByLevel(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException;
 
-	public Deliberation piocherDeliberation(Long idDelib) throws EntityNotFoundException;
+	public Deliberation fetchDeliberation(Long idDelib) throws EntityNotFoundException;
 
-	public void generateExcel(HttpServletResponse response, Long idDeliberation, Integer rattrapage)
+	public void generateExcel(HttpServletResponse response, Long idDeliberation, Integer retake)
 			throws EntityNotFoundException, DocumentException, IOException;
 
-	public List<Deliberation> listerDeliberation(HttpServletRequest req) throws DataNotFoundExceptions;
+	public List<Deliberation> listDeliberation(HttpServletRequest req) throws DataNotFoundExceptions;
 
 	public void generateUltimatePv(Long idDeliberation, HttpServletResponse response)
 			throws EntityNotFoundException, DocumentException, IOException;
 
-	public void generateExcelEtape(HttpServletResponse response, Long idDeliberation)
+	public void generateExcelLevel(HttpServletResponse response, Long idDeliberation)
 			throws EntityNotFoundException, DocumentException, IOException;
 
 	public void saveExtendsLayout(HttpServletRequest req);
 
-	public void generateExcel(Long id_element, Long id_annee, HttpServletResponse response)
+	public void generateExcel(Long id_element, Long id_year, HttpServletResponse response)
 			throws EntityNotFoundException, IOException;
 	
-	public void generateExcelRattrapage(Long idDeliberation, HttpServletResponse response)
+	public void generateExcelRetake(Long idDeliberation, HttpServletResponse response)
 			throws EntityNotFoundException, IOException;
 
-	public ArrayList<Object> getBesoinPageDeliberationParElement(HttpServletRequest req)
+	public ArrayList<Object> getRequirementPageDeliberationByElement(HttpServletRequest req)
 			throws DataNotFoundExceptions, EntityNotFoundException;
 
 	
 	
-	public String getEtudiants(Long idElement,Long idAnneeAcademique);
+	public String getStudents(Long idElement,Long idAcademicYear);
 	
-	public Deliberation delibererSemestre(Long idSemestre,Long idAnneeAcademique) throws DeliberationSemestreNotAllowed;
+	public Deliberation deliberateSemester(Long idSemester,Long idAcademicYear) throws DeliberationSemesterNotAllowed;
 	
-	public Deliberation delibererElementOrdinaire(Long idAnneeAcademique, Long id_element,MultipartFile file,Double coefficientControl,Double coefficientTp,Double coefficientExam)
-			throws EntityNotFoundException, InvalidCredinals, DataNotFoundExceptions, IOException, CSVReaderOException;
+	public Deliberation deliberateElementRegular(Long idAcademicYear, Long id_element,MultipartFile file,Double coefficientControl,Double coefficientTp,Double coefficientExam)
+			throws EntityNotFoundException, InvalidCredentials, DataNotFoundExceptions, IOException, CSVReaderOException;
 	
 	public Deliberation generatePvDeliberationElement(Long idDeliberation,HttpServletResponse response)
 			throws EntityNotFoundException, DataNotFoundExceptions, MalformedURLException, IOException, DocumentException;

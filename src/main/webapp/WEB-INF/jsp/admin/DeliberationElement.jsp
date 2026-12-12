@@ -4,35 +4,41 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
 <%@ taglib uri="http://kwonnam.pe.kr/jsp/template-inheritance"
 	prefix="layout"%>
-<layout:extends name="${mero }">
+<layout:extends name="${baseLayout }">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Deliberation by element</h1>
+				<p>Compute the grade of each student for one element and session.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Déliberation d'element</h5>
 				<form class="" action="/delib/deliberationelement" method="POST"
 					enctype="multipart/form-data">
-					<input type="hidden" name="type" value="parmodule" />
+					<input type="hidden" name="type" value="byModule" />
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<input type="hidden" name="typedeliberation" value="ORDINAIRE" />
-								<label for="name" class="">Année académique</label> <select
-									name="annee" id="exampleSelect" class="form-control" required>
-									<option value="${annee.id_annee_academique }">${annee}</option>
+								<input type="hidden" name="typedeliberation" value="REGULAR" />
+								<label for="name" class="">Academic year</label> <select
+									name="year" id="exampleSelect" class="form-control" required>
+									<option value="${year.id_academic_year }">${year}</option>
 								</select>
 							</div>
 						</div>
 						<c:if
-							test="${utilisateur.isResponsableFiliere() or utilisateur.isAdministrator()}">
+							test="${user.isProgramHead() or user.isAdministrator()}">
 							<div class="col-md-6">
 								<div class="position-relative form-group">
 
-									<label for="filiere" class="">Filiere</label> <select
-										name="filiere" id="exampleSelect" class="form-control"
+									<label for="program" class="">Program</label> <select
+										name="program" id="exampleSelect" class="form-control"
 										required>
-										<c:forEach var="filiere" items="${filieres}">
-											<option value="${filiere.id_filiere }">${filiere.nom_filiere}</option>
+										<c:forEach var="program" items="${programs}">
+											<option value="${program.id_program }">${program.program_name}</option>
 										</c:forEach>
 									</select>
 								</div>
@@ -40,11 +46,11 @@
 
 							<div class="col-md-6">
 								<div class="position-relative form-group">
-									<label for="element-class" class="element-class">Semestre</label>
-									<select name=semestre id="exampleSelect" class="form-control"
+									<label for="element-class" class="element-class">Semester</label>
+									<select name=semester id="exampleSelect" class="form-control"
 										required>
-										<c:forEach items="${semestres }" var="semestre">
-											<option value="${semestre.id_semestre }">${semestre.libelle_semestre }</option>
+										<c:forEach items="${semesters }" var="semester">
+											<option value="${semester.id_semester }">${semester.semester_label }</option>
 										</c:forEach>
 									</select>
 								</div>
@@ -70,7 +76,7 @@
 						<div class="col-md-6">
 							<div class="position-relative form-group">
 								<label for="element-class" class="element-class">Upload
-									notes</label> <input type="file" name="file" id="exampleSelect"
+									grades</label> <input type="file" name="file" id="exampleSelect"
 									class="form-control">
 							</div>
 						</div>
@@ -91,13 +97,13 @@
 						<div class="col-md-6">
 							<div class="position-relative form-group">
 								<label for="element-class" class="element-class">Coefficient
-									Exam </label> <input type="number" name="coefficentExam"
+									Exam </label> <input type="number" name="coefficientExam"
 									id="exampleSelect" class="form-control">
 							</div>
 						</div>
-						<button formmethod="GET" formaction="/delib/downloadordinaire"
+						<button formmethod="GET" formaction="/delib/downloadRegular"
 							class="mt-2 btn btn-primary col-md-12" type="submit">Download</button>
-						<button class="mt-2 btn btn-primary col-md-12" type="submit">Valider</button>
+						<button class="mt-2 btn btn-primary col-md-12" type="submit">Run deliberation</button>
 					</div>
 				</form>
 				<c:if test="${error ne null }">
@@ -106,7 +112,7 @@
 					<div class="card alert alert-danger" role="alert">
 						<div class="card-body">
 							<h5 class="card-title">${error.getMessage() }</h5>
-							<c:forEach var="iter" items="${error.erreurs}">
+							<c:forEach var="iter" items="${error.errors}">
 								<p class="card-text">${iter.key} ${iter.value }</p>
 							</c:forEach>
 
@@ -117,65 +123,65 @@
 		</div>
 		<div class="main-card mb-3">
 			<div class="card-body">
-				<h5 class="card-title">Liste des étudiants</h5>
-				<table class="mb-0 table table-striped">
+				<h5 class="card-title">Students</h5>
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Massar</th>
-							<th>Nom</th>
-							<th>Prenom</th>
+							<th>Name</th>
+							<th>First name</th>
 						</tr>
 					</thead>
 					<tbody id="ds">
 
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>
 var modules = JSON.parse('${modulesjson}');
 var elements = JSON.parse('${elementsjson}');
-var semestres = JSON.parse('${semestresjson}');
+var semesters = JSON.parse('${semestersJson}');
 
 jQuery(document).ready(function(){
-	$('select[name=filiere]').change(function(){
-		filterSemestre();
-		changeEtudiants();
+	$('select[name=program]').change(function(){
+		filterSemester();
+		changeStudents();
 	});
 
-	$('select[name=semestre]').change(function(){
+	$('select[name=semester]').change(function(){
 		filterModule();
-		changeEtudiants();
+		changeStudents();
 	});
 	
 	$('select[name=module]').change(function(){
 		filterElement();
-		changeEtudiants();
+		changeStudents();
 	});
 	
-	filterSemestre();
-	changeEtudiants();
+	filterSemester();
+	changeStudents();
 });
 
 function filterModule(){
 	
-	var semestre = $('select[name=semestre]').val();
+	var semester = $('select[name=semester]').val();
 	
 	
-	<c:if test="${utilisateur.isResponsableModule()}">
+	<c:if test="${user.isModuleHead()}">
 		var chmodule = "";
 		for(let i = 0;i<modules.length;i++){
-				chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].libelle_module + '</option>';
+				chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].module_label + '</option>';
 		}
 		
 	</c:if>
 	
-	<c:if test="${not utilisateur.isResponsableModule()}">
+	<c:if test="${not user.isModuleHead()}">
 			var chmodule = "";
 			
 			for(let i = 0;i<modules.length;i++){
-				if(modules[i].id_semestre == semestre){
-					chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].libelle_module + '</option>';
+				if(modules[i].id_semester == semester){
+					chmodule = chmodule + '<option value="' + modules[i].id_module + '">' + modules[i].module_label + '</option>';
 				}
 			}
 	</c:if>
@@ -189,36 +195,36 @@ function filterElement(){
 	var selectedModule = $('select[name=module]').val();
 	for(let i = 0;i<elements.length;i++){
 		if(elements[i].id_module == selectedModule){
-					chelement = chelement + '<option value="' + elements[i].id_element + '">' + elements[i].libelle_element + '</option>';
+					chelement = chelement + '<option value="' + elements[i].id_element + '">' + elements[i].element_label + '</option>';
 		}
 	}
 	$('select[name=element]').html(chelement);
 	
 }
 
-function filterSemestre(){
-	var filiere = $('select[name=filiere]').val();
+function filterSemester(){
+	var program = $('select[name=program]').val();
 
-	var chsemestre = "";
-	for(let i = 0;i<semestres.length;i++){
-			if(semestres[i].id_filiere == filiere){
-			chsemestre = chsemestre + '<option value="' + semestres[i].id_semestre +'">' + semestres[i].libelle_semestre + '</option>';
+	var chSemester = "";
+	for(let i = 0;i<semesters.length;i++){
+			if(semesters[i].id_program == program){
+			chSemester = chSemester + '<option value="' + semesters[i].id_semester +'">' + semesters[i].semester_label + '</option>';
 		}
 	}
-	$('select[name=semestre]').html(chsemestre);
+	$('select[name=semester]').html(chSemester);
 	filterModule();
 }
 
-function changeEtudiants(){
+function changeStudents(){
 		let idelement = $('select[name=element]').val();
-		let idannee = $('select[name=annee]').val();
+		let idYear = $('select[name=year]').val();
 
 		var ch ="";
 		$.ajax({
-			url: '/delib/listeretudiants',
+			url: '/delib/listStudents',
 			type: 'get',
 			data: {
-				annee: idannee,
+				year: idYear,
 				element: idelement
 				},
 				success: function(response) {
@@ -226,8 +232,8 @@ function changeEtudiants(){
 					for(let i = 0;i<data.length;i++){
 						ch = ch + "<tr>";
 						ch = ch + "<td>" + data[i].massar + "</td>";
-						ch = ch + "<td>" + data[i].nom_etudiant + "</td>";
-						ch = ch + "<td>" + data[i].prenom_etudiant + "</td>";
+						ch = ch + "<td>" + data[i].student_name + "</td>";
+						ch = ch + "<td>" + data[i].student_firstname + "</td>";
 						ch = ch + "</tr>";
 					}
 					$('tbody[id=ds]').html(ch);

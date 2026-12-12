@@ -10,14 +10,14 @@ public interface ModuleInterface {
 
 	public void makeFirstPage(ModelAndView model);
 
-	public void creerModule(Long semestre_id, Long professeur_id, String name,Integer compose_seul_element)
+	public void createModule(Long semester_id, Long professor_id, String name,Integer composed_single_element)
 			throws EntityNotFoundException;
 
-	public void listerModules(ModelAndView model) throws DataNotFoundExceptions;
+	public void listModules(ModelAndView model) throws DataNotFoundExceptions;
 
-	public void getProfilModuleById(ModelAndView model, Long id) throws EntityNotFoundException;
+	public void getProfileModuleById(ModelAndView model, Long id) throws EntityNotFoundException;
 
-	public void modifyModule(Long id, String name, Long semestre_id, Long professeur_id) throws EntityNotFoundException;
+	public void modifyModule(Long id, String name, Long semester_id, Long professor_id) throws EntityNotFoundException;
 
 	public void deleteModule(Long id) throws EntityNotFoundException;
 

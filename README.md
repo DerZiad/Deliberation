@@ -1,86 +1,224 @@
-# Moulay Ismail University
+<p align="center">
+  <img src="src/main/resources/static/images/umi-logo.png" alt="Moulay Ismail University" width="200">
+</p>
 
-**Authored by: Ziad Bougrine** 		                                              
+<h1 align="center">Deliberation</h1>
 
-## General Introduction
+<p align="center">
+  Grade management and deliberation for the Bachelor programs of Moulay Ismail University, Meknes.<br>
+  From online registration to the final transcript, in one web application.
+</p>
 
-As part of my second year in the Computer Engineering cycle at Moulay Ismail University, I was presented with a 4-month project that allowed me to apply my theoretical knowledge through a project specification defining the design and development of an application intended for the deliberation of Bachelor students. This project had been initiated during the 2019-2020 academic year by my colleagues, and I was tasked with making modifications and potential enhancements.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#demo-accounts">Demo accounts</a> ·
+  <a href="#what-each-role-can-do">Features</a> ·
+  <a href="#how-a-deliberation-works">Deliberation</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#development">Development</a>
+</p>
 
-Initially, I wasn't quite clear about administrative management, so I turned to online resources to understand that it involves managing students, their grades, teachers, and attendance.
+![Administrator dashboard](docs/screenshots/03-admin-dashboard.png)
 
-The project began in early March 2020. My colleagues provided me with the necessary code to deploy the project on my computer, along with the report that contained the project specification upon which the initial development was based. My initial task was to verify and test the application developed by my colleague to ensure that its functionalities executed correctly and to identify any necessary modifications. After testing the program and understanding its construction and operation, I sought to understand the tasks assigned to me. I asked my supervisors for clarification, and they provided me with an oral description of my project's objectives, as well as the updated electronic version of the project specification. I identified issues with the project's implementation due to incomplete functionalities, and to address this, I decided to embark on a new project with a fresh design. I conceptualized an initial use case diagram to better understand the project specification and to ensure comprehensive feature completion.
+## Why it exists
 
-After creating my first class diagram, I executed a small test project to become familiar with the required libraries. I began coding on April 7th. I considered the software engineering concept of extensibility to incorporate additional features into the application. I also adhered to a data dictionary to make my code readable and understandable to other programmers. The application could be deployed on the local server of the Bachelor's department for testing using real data.
+At the end of every semester a faculty has to turn thousands of exam grades into decisions: which modules a student validated, which ones were compensated, who goes to the retake session, who moves on to the next year. Done in spreadsheets, that takes weeks and errors slip in.
 
-This report provides a comprehensive overview of the development of this project, detailing how I extended the initial project's design and analysis. It outlines the selection of elements to add, modify, maintain, or discard, all based on the updated project specification. I also attempted to establish a timeline for the application's realization to ensure alignment with set objectives.
+Deliberation does it in a few clicks. Professors enter grades, the application applies the coefficients and validation rules of each module, semester and level, and the administration downloads the official results as PDF or Excel. Students follow their grades and download their transcript and enrollment certificate themselves.
 
-## General Project Context
-### Overview
+## Quick start
 
-The Bachelor's program in Meknes is gaining increasing popularity among new high school graduates nationwide. The growing demand for this program places a heavier workload on the administration. The computerization of administrative management is a good solution to streamline tasks such as calculating the grades of students enrolled in various programs and semesters, as well as tracking teacher compensation.
+All you need is Docker with Compose v2. Java, Maven, MySQL and a mail catcher all run in containers.
 
-A robust system, subject to control, and a platform enabling each student to access their profile, view their grades, and print academic transcripts for administrative and pedagogic enrollment.
+```bash
+git clone https://github.com/DerZiad/Deliberation.git
+cd Deliberation
+docker compose up -d --build
+```
 
-### Objectives
+The first build downloads the Maven dependencies and takes a few minutes. The app is ready when `docker compose logs -f app` prints `Started DeliberationNewVersionApplication`.
 
-This developed application aims not only to provide the individuals responsible for the administration of the Bachelor's program with adequate tools to effectively carry out daily tasks, but also to provide students and teachers with other tools for faster and more effective communication with the administration. The application also facilitates grade management through an evaluation system that handles grade retrieval, deliberation, and automatic enrollment based on conditions defined by the administrator. The application also offers students a portal for easy access to grade information and their academic journey.
+| Service | Address |
+| --- | --- |
+| Application | http://localhost:8080 |
+| Mailpit, the inbox that catches every email the app sends | http://localhost:8025 |
+| MySQL | `localhost:3306`, database and user `deliberation`, password `deliberation` |
 
-## Preliminary Study
+`docker compose down` stops everything. `docker compose down -v` also deletes the database, so the next start begins with fresh sample data.
 
-### Existing System Analysis
+> **Port 8080 already taken?** Copy `.env.example` to `.env`, set `APP_PORT=8088` and `APP_URL=http://localhost:8088`, and run `docker compose up -d` again.
 
-1. **Administrator Interface**: Allows management of the institution and all aspects of the academic structure.
-2. **Administrator Interface**: Manages student records and administrative and pedagogic enrollment.
-3. **Administrator Interface**: Modifies grades and deliberates student grades using an intelligent pedagogic registration system that automatically records the next step if the student passes. Also includes the ability to print a summary report for each deliberation.
-4. **Administrator Interface**: Manages the administrator's profile.
-5. **Administrator Interface**: View the history of each action performed by the administrator.
-6. **Administrator Interface**: Ability to view and modify grades.
-7. **Teacher Interface**: Inputs grades for their subjects and downloads the list of students they teach for each academic year based on their subject.
-8. **Teacher Interface**: Manages user account.
-9. **Module Responsible Interface**: Specialized teacher interface responsible for modifying coefficients of the elements of each module they oversee.
-10. **Module Responsible Interface**: Offers deliberation capabilities for the modules they oversee and the ability to print a PDF report summarizing all student grades.
-11. **Program Responsible Interface**: Specialized teacher interface responsible for modifying module coefficients and corresponding validation and elimination grades.
-12. **Program Responsible Interface**: Provides a deliberation system for the program they oversee, with the ability to print PV reports summarizing the deliberation.
-13. **Student Interface**: Allows students to view their grades after each deliberation.
-14. **Student Interface**: Ability to download a transcript for each semester.
-15. **Student Interface**: Ability to download a certificate of enrollment.
-16. Each actor can view account management and change their password.
+## Demo accounts
 
+On first start the application creates the administrator account. With `DEMO_DATA=true`, the Docker default, it also fills an empty database with a small but complete data set: two institutions, three programs (Computer Science, Applied Mathematics, Software Engineering) with their levels and semesters, modules and elements, four professors and eight student registrations. Six students are enrolled in Computer Science, and their Semester 1 grades are already entered and deliberated, so every results page has something to show.
 
-## Acknowledgments
+| Role | Username | Password | Space |
+| --- | --- | --- | --- |
+| Administrator | `admin` | `admin123` | `/admin` |
+| Professor, head of the Computer Science program | `alice.martin@deliberation.local` | `martin` | `/professor` |
+| Professor | `michael.lee@deliberation.local` | `lee` | `/professor` |
+| Student | `emma.wilson@student.local` | `wilson` | `/student/view` |
 
-I would like to express my gratitude to my professors and mentors who provided guidance and assistance throughout the development of this project. Their insights and feedback were invaluable in shaping the direction of the application.
+Demo passwords are the person's last name in lowercase. For a real deployment set `DEMO_DATA=false` and choose a strong `ADMIN_PASSWORD`.
 
-I would also like to thank my fellow students for their collaboration and support. We worked together to overcome challenges and exchange ideas, contributing to the success of the project.
+## What each role can do
 
-## Conclusion
+<table>
+<tr>
+<td width="50%" valign="top">
 
-In conclusion, the development of this application allowed me to put into practice the theoretical concepts I've learned during my studies in Computer Engineering. It has been an enriching experience that deepened my understanding of software development, database management, and web technologies.
+### Administration
 
-While the project has reached a stage of completion, there are always possibilities for improvement and expansion. As technology continues to evolve, the application can be further enhanced with new features and optimizations.
+- Set up the academic structure: institutions, programs, levels, semesters, modules and their elements.
+- Manage professors and name the head of each module and program.
+- Review online registrations, enroll students one by one or import a whole intake from Excel, and handle pedagogical enrollment.
+- Correct any grade, run deliberations at every level and export the results.
+- Follow every change in the activity log.
 
-## Future Perspectives
+</td>
+<td width="50%" valign="top">
 
-Looking ahead, I envision the following future perspectives for this application:
+![Programs](docs/screenshots/04-programs.png)
 
-- **User Experience Enhancement:** Continuously improving the user interface and experience to make the application more intuitive and user-friendly.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-- **Advanced Analytics:** Introducing advanced data analysis and visualization features to provide insights into student performance and trends.
+![Professor dashboard](docs/screenshots/07-professor-dashboard.png)
 
-- **Integration with Mobile Platforms:** Developing mobile applications for students and administrators to access the system on the go.
+</td>
+<td width="50%" valign="top">
 
-- **Integration of AI:** Exploring the integration of Artificial Intelligence to automate certain processes and provide personalized recommendations.
+### Professors
 
-- **Scalability:** Ensuring that the application's architecture is designed to accommodate a growing user base without compromising performance.
+- See the elements they teach and the students enrolled in each one.
+- Download the grade sheet and enter grades for the regular and retake sessions.
+- **Module heads** set the coefficients of their module's elements and deliberate the module.
+- **Program heads** set module coefficients and validation grades, and deliberate the semesters and levels of their program.
 
-- **Security Enhancements:** Implementing robust security measures to protect sensitive student data and prevent unauthorized access.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-## Final Thoughts
+### Students
 
-In conclusion, this project has been an incredible learning journey that allowed me to apply theoretical knowledge in a real-world context. The process of designing, developing, and testing the application has provided me with valuable insights into software engineering practices, teamwork, and problem-solving. I am proud of what has been achieved and excited about the potential for further improvement and innovation in the field of educational technology.
+- Register online from the public page and confirm by email.
+- See their module grades for each semester once they have been deliberated.
+- Download their grade transcript and their enrollment certificate as PDF.
 
-Thank you for taking the time to read this report. If you have any questions or would like to know more about specific aspects of the project, please feel free to reach out.
+</td>
+<td width="50%" valign="top">
 
----
+![Student grades](docs/screenshots/08-student-grades.png)
 
-Please note that this is a general continuation of your text based on the provided content. If you have any specific modifications or additions you'd like to make, or if you have any questions, please let me know.
+</td>
+</tr>
+</table>
+
+Everyone can change their username and password from **Account settings**.
+
+## How a deliberation works
+
+```
+ element grades ──► module ──► semester ──► level ──► next year
+ (regular, retake)   (weighted by element coefficients, then module coefficients)
+```
+
+1. **Grades.** Professors enter the element grades of the regular session, and later of the retake session.
+2. **Module.** The module grade is the weighted average of its elements. The module is *validated* when it reaches its validation grade, otherwise the student goes to the retake session.
+3. **Semester.** Semester deliberation combines the module grades. A module below the bar can still be *compensated* when the semester average is high enough.
+4. **Level.** Level deliberation combines the two semesters of a year.
+5. **Next step.** Students who pass are enrolled automatically in the next semester or level of their program. Every result can be downloaded as a PDF report or an Excel sheet.
+
+![Deliberation by element](docs/screenshots/06-deliberation.png)
+
+## Importing a class from Excel
+
+**Enrollment › Import from Excel** takes an `.xlsx` file with one row per student and these columns:
+
+| Academic year | Massar code | First name | Last name | Program | Scholarship |
+| --- | --- | --- | --- | --- | --- |
+| `2026/2027` | `M130070000` | Sophia | White | Computer Science | `1` |
+
+Each row must match an existing online registration. A ready-made sample that enrolls the two pending demo registrations is served at `/samples/administrative-enrollment-sample.xlsx`.
+
+## Configuration
+
+Every setting comes from an environment variable with a sensible default. With Docker, set them in `.env` (see `.env.example`).
+
+| Variable | Default (Docker) | Purpose |
+| --- | --- | --- |
+| `APP_PORT` | `8080` | Host port of the web app |
+| `APP_URL` | `http://localhost:8080` | Public URL, used in links inside emails |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | `deliberation` | MySQL database and credentials |
+| `DB_ROOT_PASSWORD` | `root` | MySQL root password |
+| `DB_PORT` | `3306` | Host port of MySQL |
+| `MAIL_UI_PORT` | `8025` | Host port of the Mailpit inbox |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | `admin` / `admin123` | First administrator account |
+| `DEMO_DATA` | `true` | Seed sample data into an empty database |
+
+Running outside Docker, the application also reads `DB_URL` (default `jdbc:mysql://localhost:3306/deliberation`), `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_SMTP_AUTH` and `MAIL_SMTP_STARTTLS`. To send real emails, point them at your SMTP server instead of Mailpit.
+
+## Development
+
+You need JDK 11, Maven 3.8 or later, and Docker for the database.
+
+```bash
+# database and mail catcher in Docker, application from source
+docker compose up -d db mail
+DEMO_DATA=true mvn spring-boot:run
+```
+
+`mvn package` builds `target/*.war`, which starts on its own with `java -jar`. It is a WAR because Spring Boot only serves JSP pages from WAR packaging.
+
+### Project layout
+
+```
+src/main/java/com/ziad
+├── controllers/        one controller per area: admin, professor, student, deliberation, grades
+├── services/           business rules, including the deliberation algorithm
+├── models/             JPA entities: Student, Program, Level, Semester, Module, Element, grades
+├── repositories/       Spring Data repositories
+├── security/           Spring Security setup and the redirect to each role's space
+├── advices/            turns expected errors into friendly error pages
+├── utilities/          PDF and Excel exports, email templates
+└── DemoDataSeeder      sample data for DEMO_DATA=true
+
+src/main/webapp/WEB-INF/jsp
+├── common/             the app shell: head, sidebar, top bar, scripts
+├── layout.jsp          layout shared by every signed-in page
+├── admin/, Program/, Module/, Professor/ ...   administration pages
+├── professor_space/    professor pages
+└── studentSpace/       student pages
+
+src/main/resources/static
+├── css/app.css         design system: UMI colors, type, components
+├── js/app.js           active navigation, mobile menu, small helpers
+└── images/             UMI logo and favicon
+```
+
+### Built with
+
+Spring Boot 2.3 (Web, Data JPA, Security, Mail) on Java 11, server-rendered JSP with JSTL, MySQL 8, OpenPDF for the PDF reports, Apache POI for Excel, and Docker Compose with Mailpit.
+
+The interface uses the colors of Moulay Ismail University: its blue `#00799a`, orange `#f59331` and gold `#f6ce1a`, with the Geist typeface.
+
+### Roles and access
+
+Spring Security roles are `ADMIN`, `PROF`, `MODULE_HEAD`, `PROGRAM_HEAD` and `STUDENT`. After signing in, each role lands in its own space (`/admin`, `/professor`, `/student`). Opening a page of another space shows an access denied page, and signed-out visitors are sent to the sign-in page.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `port is already allocated` on start | Change `APP_PORT`, `DB_PORT` or `MAIL_UI_PORT` in `.env`. |
+| Links in emails point to the wrong address | Set `APP_URL` to the address you open in the browser. |
+| Tables or columns don't match after an upgrade | Code, tables and URLs were renamed from French to English. Start from an empty database with `docker compose down -v`, or migrate the data by hand. |
+
+## Background
+
+This application started as a 4-month project during my second year of the Computer Engineering cycle. It replaced an earlier, incomplete deliberation tool started by fellow students during the 2019-2020 academic year: after testing it against the project specification, I rebuilt it with a new design, starting from use case and class diagrams, and began coding on April 7, 2020. The goals were to give the Bachelor program's administration proper tools for daily work, to automate grade calculation and deliberation, and to give students and professors a direct way to reach their grades and documents.
+
+Thanks to my professors and mentors for their guidance, and to my fellow students for their collaboration throughout the project.

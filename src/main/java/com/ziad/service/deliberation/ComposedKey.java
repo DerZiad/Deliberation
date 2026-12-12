@@ -2,25 +2,25 @@ package com.ziad.service.deliberation;
 
 import javax.persistence.Embeddable;
 
-import com.ziad.models.AnneeAcademique;
+import com.ziad.models.AcademicYear;
 
 @Embeddable
 public class ComposedKey {
-	private AnneeAcademique annee;
+	private AcademicYear year;
 	private Long idElement;
 
-	public ComposedKey(AnneeAcademique annee, Long idElement) {
+	public ComposedKey(AcademicYear year, Long idElement) {
 		super();
-		this.annee = annee;
+		this.year = year;
 		this.idElement = idElement;
 	}
 
-	public AnneeAcademique getAnnee() {
-		return annee;
+	public AcademicYear getYear() {
+		return year;
 	}
 
-	public void setAnnee(AnneeAcademique annee) {
-		this.annee = annee;
+	public void setYear(AcademicYear year) {
+		this.year = year;
 	}
 
 	public Long getIdElement() {

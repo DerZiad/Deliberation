@@ -10,20 +10,20 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.ziad.enums.MonRole;
+import com.ziad.enums.AppRole;
 import com.ziad.exceptions.DataNotFoundExceptions;
 import com.ziad.models.Element;
-import com.ziad.models.Historique;
-import com.ziad.models.Modulee;
-import com.ziad.models.Professeur;
-import com.ziad.models.Semestre;
-import com.ziad.repositories.EtablissementRepository;
-import com.ziad.repositories.EtapeRepository;
-import com.ziad.repositories.FiliereRepository;
-import com.ziad.repositories.HistoriqueRepository;
+import com.ziad.models.History;
+import com.ziad.models.CourseModule;
+import com.ziad.models.Professor;
+import com.ziad.models.Semester;
+import com.ziad.repositories.InstitutionRepository;
+import com.ziad.repositories.LevelRepository;
+import com.ziad.repositories.ProgramRepository;
+import com.ziad.repositories.HistoryRepository;
 import com.ziad.repositories.ModuleRepository;
-import com.ziad.repositories.ProfesseurRepository;
-import com.ziad.repositories.SemestreRepository;
+import com.ziad.repositories.ProfessorRepository;
+import com.ziad.repositories.SemesterRepository;
 import com.ziad.services.interfaces.ModuleInterface;
 import com.ziad.utilities.JSONConverter;
 
@@ -34,125 +34,125 @@ public class ModuleService implements ModuleInterface {
 	@Autowired
 	private ModuleRepository moduleRepository;
 	@Autowired
-	private ProfesseurRepository professeurRepository;
+	private ProfessorRepository professorRepository;
 	@Autowired
-	private SemestreRepository semestreRepository;
+	private SemesterRepository semesterRepository;
 	@Autowired
-	private HistoriqueRepository historiqueRepository;
+	private HistoryRepository historyRepository;
 	@Autowired
 	private JSONConverter converter;
 	@Autowired
-	private EtapeRepository etapeRepository;
+	private LevelRepository levelRepository;
 	@Autowired
-	private FiliereRepository filiereRepository;
+	private ProgramRepository programRepository;
 	@Autowired
-	private EtablissementRepository etablissement;
+	private InstitutionRepository institution;
 	
 	@Override
 	public void makeFirstPage(ModelAndView model) {
-		List<Semestre> semestres = semestreRepository.findAll();
-		model.addObject("semestresjson", converter.convertSemestre(semestres));
-		model.addObject("etapesjson",converter.convertEtape(etapeRepository.findAll()));
-		model.addObject("filieresjson",converter.convertFilieres(filiereRepository.findAll()));
-		model.addObject("etablissementjson",converter.convertEtablissement(etablissement.findAll()));
-		List<Professeur> professeurs = professeurRepository.findAll();
-		model.addObject("professeurs", professeurs);
+		List<Semester> semesters = semesterRepository.findAll();
+		model.addObject("semestersJson", converter.convertSemester(semesters));
+		model.addObject("levelsJson",converter.convertLevel(levelRepository.findAll()));
+		model.addObject("programsJson",converter.convertPrograms(programRepository.findAll()));
+		model.addObject("institutionJson",converter.convertInstitution(institution.findAll()));
+		List<Professor> professors = professorRepository.findAll();
+		model.addObject("professors", professors);
 		model.addObject("ModuleCreate", "mm-active");
 	}
 
 	@Override
-	public void creerModule(Long semestre_id, Long professeur_id, String name,Integer compose_seul_element)
+	public void createModule(Long semester_id, Long professor_id, String name,Integer composed_single_element)
 			throws EntityNotFoundException {
-		Modulee module = new Modulee();
-		module.setLibelle_module(name);
-		if(semestre_id != null) {
-			Semestre semestre = semestreRepository.getOne(semestre_id);
-			module.setSemestre(semestre);
+		CourseModule module = new CourseModule();
+		module.setModule_label(name);
+		if(semester_id != null) {
+			Semester semester = semesterRepository.getOne(semester_id);
+			module.setSemester(semester);
 		}
-		if(professeur_id != null) {
-			Professeur	professeur = professeurRepository.getOne(professeur_id);
-			professeur.getUser().addRole(MonRole.ROLERESPONSABLEMODULE);
-			professeurRepository.save(professeur);
-			module.setResponsable_module(professeur);
+		if(professor_id != null) {
+			Professor	professor = professorRepository.getOne(professor_id);
+			professor.getUser().addRole(AppRole.ROLE_MODULE_HEAD);
+			professorRepository.save(professor);
+			module.setModule_head(professor);
 			try {
-				module.setComposee(compose_seul_element != 1,professeur);
+				module.setComposite(composed_single_element != 1,professor);
 			}catch (Exception e) {
 				/**
 				 * 
-				 * Exception en cas ou le module ne se compose pas d'un seul element
+				 * Throws when the module is not made of a single element
 				 * 
 				 **/
 			}
 		}
 		moduleRepository.save(module);
-		historiqueRepository.save(new Historique("Module " + name + " créé", new java.util.Date()));
+		historyRepository.save(new History("Module " + name + " created", new java.util.Date()));
 	}
 
 	@Override
-	public void listerModules(ModelAndView model) throws DataNotFoundExceptions {
-		List<Modulee> modules = moduleRepository.findAll();
+	public void listModules(ModelAndView model) throws DataNotFoundExceptions {
+		List<CourseModule> modules = moduleRepository.findAll();
 		if (modules.size() == 0)
-			throw new DataNotFoundExceptions("La liste des modules est vide");
+			throw new DataNotFoundExceptions("No modules found.");
 		model.addObject("modules", modules);
 		model.addObject("listModules", "mm-active");
 	}
 
 	@Override
-	public void getProfilModuleById(ModelAndView model, Long id) throws EntityNotFoundException {
-		Modulee module = moduleRepository.getOne(id);
+	public void getProfileModuleById(ModelAndView model, Long id) throws EntityNotFoundException {
+		CourseModule module = moduleRepository.getOne(id);
 		model.addObject("module", module);
-		List<Semestre> semestres = semestreRepository.findAll();
-		model.addObject("semestres", semestres);
-		List<Professeur> professeurs = professeurRepository.findAll();
-		model.addObject("professeurs", professeurs);
+		List<Semester> semesters = semesterRepository.findAll();
+		model.addObject("semesters", semesters);
+		List<Professor> professors = professorRepository.findAll();
+		model.addObject("professors", professors);
 
 	}
 
 	@Override
-	public void modifyModule(Long id, String name, Long semestre_id, Long professeur_id)
+	public void modifyModule(Long id, String name, Long semester_id, Long professor_id)
 			throws EntityNotFoundException {
 		
-		Modulee module = moduleRepository.findById(id).get();
-		Professeur professeur = null;
-		if(professeur_id != null) {
-			professeur = professeurRepository.findById(professeur_id).get();
-			module.setResponsable_module(professeur);
+		CourseModule module = moduleRepository.findById(id).get();
+		Professor professor = null;
+		if(professor_id != null) {
+			professor = professorRepository.findById(professor_id).get();
+			module.setModule_head(professor);
 		}
-		Semestre semestre = semestreRepository.getOne(semestre_id);
-		if (semestre != null)
-			module.setSemestre(semestre);
+		Semester semester = semesterRepository.getOne(semester_id);
+		if (semester != null)
+			module.setSemester(semester);
 		List<Element> elements = module.getElements();
-		module.setLibelle_module(name);
+		module.setModule_label(name);
 
 		if (!module.isComposed()) {
 			Element element = null;
 			switch (elements.size()) {
 			case 0:
 				element = new Element();
-				element.setLibelle_element(name);
+				element.setElement_label(name);
 				element.setModule(module);
-				if (professeur != null)
-					element.addProfesseur(professeur);
+				if (professor != null)
+					element.addProfessor(professor);
 				break;
 			case 1:
 				element = module.getElements().get(0);
-				element.setLibelle_element(name);
+				element.setElement_label(name);
 				element.setModule(module);
-				element.addProfesseur(professeur);
+				element.addProfessor(professor);
 				break;
 			}
 		}
 		module = moduleRepository.save(module);
-		historiqueRepository
-				.save(new Historique("Module " + module.getLibelle_module() + " modifié en " + name, new Date()));
+		historyRepository
+				.save(new History("Module " + module.getModule_label() + " renamed to " + name, new Date()));
 	}
 
 	@Override
 	public void deleteModule(Long id) throws EntityNotFoundException {
-		Modulee module = moduleRepository.getOne(id);
+		CourseModule module = moduleRepository.getOne(id);
 		moduleRepository.delete(module);
-		historiqueRepository
-				.save(new Historique("Module " + module.getLibelle_module() + " supprimé", new java.util.Date()));
+		historyRepository
+				.save(new History("Module " + module.getModule_label() + " deleted", new java.util.Date()));
 	}
 
 }

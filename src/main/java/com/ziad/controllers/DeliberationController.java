@@ -22,20 +22,20 @@ import org.springframework.web.servlet.ModelAndView;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.lowagie.text.DocumentException;
 import com.ziad.enums.DeliberationType;
-import com.ziad.enums.TypeNote;
+import com.ziad.enums.GradeType;
 import com.ziad.exceptions.CSVReaderOException;
 import com.ziad.exceptions.DataNotFoundExceptions;
 import com.ziad.exceptions.DeliberationElementNotAllowed;
-import com.ziad.exceptions.DeliberationEtapeNotAllowed;
+import com.ziad.exceptions.DeliberationLevelNotAllowed;
 import com.ziad.exceptions.DeliberationModuleNotAllowed;
-import com.ziad.exceptions.DeliberationSemestreNotAllowed;
+import com.ziad.exceptions.DeliberationSemesterNotAllowed;
 import com.ziad.exceptions.ErrorException;
-import com.ziad.exceptions.InvalidCredinals;
-import com.ziad.models.AnneeAcademique;
+import com.ziad.exceptions.InvalidCredentials;
+import com.ziad.models.AcademicYear;
 import com.ziad.models.Deliberation;
-import com.ziad.models.Etape;
-import com.ziad.models.Filiere;
-import com.ziad.models.Semestre;
+import com.ziad.models.Level;
+import com.ziad.models.Program;
+import com.ziad.models.Semester;
 import com.ziad.services.interfaces.DeliberationInterface;
 import com.ziad.utilities.JSONConverter;
 
@@ -44,40 +44,40 @@ import com.ziad.utilities.JSONConverter;
 @RestController
 public class DeliberationController {
 
-	private final static String PAGE_DELIBERATION_PAR_MODULE = "admin/Ele";
-	private final static String PAGE_DELIBERATION_PAR_SEMESTRE = "admin/DeliberationSemestre";
-	private final static String PAGE_DELIBERATION_PAR_ETAPE = "admin/DeliberationEtape";
-	private final static String PAGE_DELIBERATION_PAR_ELEMENT = "admin/DeliberationElement";
-	private final static String PAGE_RESULTAT_ELEMENT = "admin/ResultatElement";
+	private final static String PAGE_DELIBERATION_BY_MODULE = "admin/Ele";
+	private final static String PAGE_DELIBERATION_BY_SEMESTER = "admin/DeliberationSemester";
+	private final static String PAGE_DELIBERATION_BY_LEVEL = "admin/DeliberationLevel";
+	private final static String PAGE_DELIBERATION_BY_ELEMENT = "admin/DeliberationElement";
+	private final static String PAGE_RESULT_ELEMENT = "admin/ResultElement";
 
-	private final static String ATTRIBUT_FILIERES = "filieres";
-	private final static String ATTRIBUT_ANNEE_ACADEMIQUE = "annee";
-	private final static String ATTRIBUT_SEMESTRES = "semestres";
-	private final static String ATTRIBUT_ETAPES = "etapes";
+	private final static String ATTRIBUTE_PROGRAMS = "programs";
+	private final static String ATTRIBUTE_ACADEMIC_YEAR = "year";
+	private final static String ATTRIBUTE_SEMESTERS = "semesters";
+	private final static String ATTRIBUTE_LEVELS = "levels";
 
-	private final static String ATTRIBUT_MODULES_JSON = "modulesjson";
-	private final static String ATTRIBUT_ETAPES_JSON = "etapesjson";
-	private final static String ATTRIBUT_SEMESTRES_JSON = "semestresjson";
-	private final static String ATTRIBUT_ELEMENTS_JSON = "elementsjson";
-	private final static String ATTRIBUT_NOTES_JSON = "notesjson";
+	private final static String ATTRIBUTE_MODULES_JSON = "modulesjson";
+	private final static String ATTRIBUTE_LEVELS_JSON = "levelsJson";
+	private final static String ATTRIBUTE_SEMESTERS_JSON = "semestersJson";
+	private final static String ATTRIBUTE_ELEMENTS_JSON = "elementsjson";
+	private final static String ATTRIBUTE_GRADES_JSON = "gradesJson";
 
-	private final static String ATTRIBUT_SEMESTRE = "semestre";
-	private final static String ATTRIBUT_ERROR = "error";
+	private final static String ATTRIBUTE_SEMESTER = "semester";
+	private final static String ATTRIBUTE_ERROR = "error";
 
-	private final static String ATTRIBUT_DELIBERATIONS = "deliberations";
-	private final static String ATTRIBUT_DELIBERATION = "deliberation";
-	private final static String ATTRIBUT_NOTES_MODULE = "notejson";
+	private final static String ATTRIBUTE_DELIBERATIONS = "deliberations";
+	private final static String ATTRIBUTE_DELIBERATION = "deliberation";
+	private final static String ATTRIBUTE_MODULE_GRADES = "gradeJson";
 
-	private final static String PATH_DELIBERATION_LIST = "admin/ResultatDeliberation";
-	private final static String PATH_DELIBERATIONS_LIST = "admin/listesDeliberation";
+	private final static String PATH_DELIBERATION_LIST = "admin/ResultDeliberation";
+	private final static String PATH_DELIBERATIONS_LIST = "admin/listsDeliberation";
 
-	private final static String REDIRECT_DELIBERATION_LIST = "redirect:/delib/listerDelib?id=%d";
-	private final static String REDIRECT_DELIBERATION_PAR_SEMEESTRE = "redirect:/delib/deliberationsemestre";
-	private final static String REDIRECT_DELIBERATION_PAR_MODULE = "redirect:/delib/deliberationmodule";
-	private final static String REDIRECT_DELIBERATION_PAR_ELEMENT_AFFICHAGE = "redirect:/delib/deliberationelementprofile/%d";
+	private final static String REDIRECT_DELIBERATION_LIST = "redirect:/delib/listDelib?id=%d";
+	private final static String REDIRECT_DELIBERATION_BY_SEMESTER = "redirect:/delib/deliberationSemester";
+	private final static String REDIRECT_DELIBERATION_BY_MODULE = "redirect:/delib/deliberationmodule";
+	private final static String REDIRECT_DELIBERATION_BY_ELEMENT_DISPLAY = "redirect:/delib/deliberationelementprofile/%d";
 
 	@Autowired
-	private DeliberationInterface deliberationMetier;
+	private DeliberationInterface deliberationBusiness;
 
 	@Autowired
 	private JSONConverter converter;
@@ -91,39 +91,39 @@ public class DeliberationController {
 	@GetMapping("/deliberationelement")
 	public ModelAndView getPageDeliberationByElement(HttpServletRequest req)
 			throws EntityNotFoundException, DataNotFoundExceptions {
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_ELEMENT);
-		List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParElement(req);
-		model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-		model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-		model.addObject(ATTRIBUT_SEMESTRES, (List<Semestre>) besoins.get(2));
-		model.addObject(ATTRIBUT_MODULES_JSON, (String) besoins.get(3));
-		model.addObject(ATTRIBUT_SEMESTRES_JSON, (String) besoins.get(4));
-		model.addObject(ATTRIBUT_ELEMENTS_JSON, (String) besoins.get(5));
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_ELEMENT);
+		List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByElement(req);
+		model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+		model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+		model.addObject(ATTRIBUTE_SEMESTERS, (List<Semester>) requirements.get(2));
+		model.addObject(ATTRIBUTE_MODULES_JSON, (String) requirements.get(3));
+		model.addObject(ATTRIBUTE_SEMESTERS_JSON, (String) requirements.get(4));
+		model.addObject(ATTRIBUTE_ELEMENTS_JSON, (String) requirements.get(5));
 		return model;
 	}
 
 	@PostMapping("/deliberationelement")
-	public ModelAndView delibererElement(@RequestParam("annee") Long idAnneeAcademique,
+	public ModelAndView deliberateElement(@RequestParam("year") Long idAcademicYear,
 			@RequestParam("type") String type, @RequestParam("element") Long id_element,
-			@RequestParam("file") MultipartFile file, @RequestParam("coefficientControl") Double coefficentControl,
-			HttpServletRequest req,@RequestParam("coefficientTp") Double coefficentTp, @RequestParam("coefficentExam") Double coefficentExam)
+			@RequestParam("file") MultipartFile file, @RequestParam("coefficientControl") Double coefficientControl,
+			HttpServletRequest req,@RequestParam("coefficientTp") Double coefficientTp, @RequestParam("coefficientExam") Double coefficientExam)
 			throws EntityNotFoundException, DataNotFoundExceptions, IOException, CSVReaderOException {
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_ELEMENT);
-		List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParElement(req);
-		model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-		model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-		model.addObject(ATTRIBUT_SEMESTRES, (List<Semestre>) besoins.get(2));
-		model.addObject(ATTRIBUT_MODULES_JSON, (String) besoins.get(3));
-		model.addObject(ATTRIBUT_SEMESTRES_JSON, (String) besoins.get(4));
-		model.addObject(ATTRIBUT_ELEMENTS_JSON, (String) besoins.get(5));
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_ELEMENT);
+		List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByElement(req);
+		model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+		model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+		model.addObject(ATTRIBUTE_SEMESTERS, (List<Semester>) requirements.get(2));
+		model.addObject(ATTRIBUTE_MODULES_JSON, (String) requirements.get(3));
+		model.addObject(ATTRIBUTE_SEMESTERS_JSON, (String) requirements.get(4));
+		model.addObject(ATTRIBUTE_ELEMENTS_JSON, (String) requirements.get(5));
 		Deliberation deliberation = null;
 		try {
-			deliberation = deliberationMetier.delibererElementOrdinaire(idAnneeAcademique, id_element, file,
-					coefficentControl, coefficentTp, coefficentExam);
+			deliberation = deliberationBusiness.deliberateElementRegular(idAcademicYear, id_element, file,
+					coefficientControl, coefficientTp, coefficientExam);
 			model = new ModelAndView(
-					String.format(REDIRECT_DELIBERATION_PAR_ELEMENT_AFFICHAGE, deliberation.getIdDeliberation()));
-		} catch (InvalidCredinals e) {
-			model.addObject(ATTRIBUT_ERROR, e);
+					String.format(REDIRECT_DELIBERATION_BY_ELEMENT_DISPLAY, deliberation.getIdDeliberation()));
+		} catch (InvalidCredentials e) {
+			model.addObject(ATTRIBUTE_ERROR, e);
 		}
 
 		return model;
@@ -132,73 +132,73 @@ public class DeliberationController {
 	@GetMapping("/deliberationelementprofile/{idDeliberation}")
 	public ModelAndView getPageDeliberationByElementProfile(@PathVariable("idDeliberation") Long idDeliberation,
 			HttpServletRequest req) throws EntityNotFoundException, DataNotFoundExceptions {
-		ModelAndView model = new ModelAndView(PAGE_RESULTAT_ELEMENT);
-		Deliberation deliberation = deliberationMetier.piocherDeliberation(idDeliberation);
-		model.addObject(ATTRIBUT_DELIBERATION, deliberation);
-		model.addObject(ATTRIBUT_NOTES_JSON, converter.convertNotesElement(deliberation.getNotesElement()));
+		ModelAndView model = new ModelAndView(PAGE_RESULT_ELEMENT);
+		Deliberation deliberation = deliberationBusiness.fetchDeliberation(idDeliberation);
+		model.addObject(ATTRIBUTE_DELIBERATION, deliberation);
+		model.addObject(ATTRIBUTE_GRADES_JSON, converter.convertElementGrades(deliberation.getElementGrades()));
 		return model;
 	}
 
 	@PostMapping("/deliberationelementprofile/{idDeliberation}")
-	public ModelAndView delibererElementRattrapage(@PathVariable("idDeliberation") Long idDeliberation,
-			@RequestParam("file") MultipartFile file, @RequestParam("coefficentExam") Double coefficentExam,
+	public ModelAndView deliberateElementRetake(@PathVariable("idDeliberation") Long idDeliberation,
+			@RequestParam("file") MultipartFile file, @RequestParam("coefficientExam") Double coefficientExam,
 
 			@RequestParam(name = "consideration", required = false) Integer consideration)
 			throws EntityNotFoundException, DataNotFoundExceptions, IOException, CSVReaderOException {
-		ModelAndView model = new ModelAndView(PAGE_RESULTAT_ELEMENT);
-		Deliberation deliberation1 = deliberationMetier.piocherDeliberation(idDeliberation);
-		model.addObject(ATTRIBUT_DELIBERATION, deliberation1);
-		model.addObject(ATTRIBUT_NOTES_JSON, converter.convertNotesElement(deliberation1.getNotesElement()));
+		ModelAndView model = new ModelAndView(PAGE_RESULT_ELEMENT);
+		Deliberation deliberation1 = deliberationBusiness.fetchDeliberation(idDeliberation);
+		model.addObject(ATTRIBUTE_DELIBERATION, deliberation1);
+		model.addObject(ATTRIBUTE_GRADES_JSON, converter.convertElementGrades(deliberation1.getElementGrades()));
 		Deliberation deliberation = null;
 		try {
-			deliberation = deliberationMetier.delibererElementRattrapage(idDeliberation, file, coefficentExam,
+			deliberation = deliberationBusiness.deliberateElementRetake(idDeliberation, file, coefficientExam,
 					consideration);
 			model = new ModelAndView(
-					String.format(REDIRECT_DELIBERATION_PAR_ELEMENT_AFFICHAGE, deliberation.getIdDeliberation()));
-		} catch (InvalidCredinals e) {
-			model = new ModelAndView(PAGE_RESULTAT_ELEMENT);
-			model.addObject(ATTRIBUT_ERROR, e);
+					String.format(REDIRECT_DELIBERATION_BY_ELEMENT_DISPLAY, deliberation.getIdDeliberation()));
+		} catch (InvalidCredentials e) {
+			model = new ModelAndView(PAGE_RESULT_ELEMENT);
+			model.addObject(ATTRIBUTE_ERROR, e);
 		}
 
 		return model;
 	}
 
-	@GetMapping("/downloadordinaire")
-	public void downloadListEtudiant(HttpServletResponse response, @RequestParam("element") Long id_element,
-			@RequestParam("annee") Long id_annee) throws EntityNotFoundException, IOException {
+	@GetMapping("/downloadRegular")
+	public void downloadListStudent(HttpServletResponse response, @RequestParam("element") Long id_element,
+			@RequestParam("year") Long id_year) throws EntityNotFoundException, IOException {
 		response.setContentType("application/octet-stream");
 		String header_key = "Content-Disposition";
-		String header_value = "attachement; filename=Etudiants.xlsx";
+		String header_value = "attachment; filename=Students.xlsx";
 		response.setHeader(header_key, header_value);
-		deliberationMetier.generateExcel(id_element, id_annee, response);
+		deliberationBusiness.generateExcel(id_element, id_year, response);
 	}
 
-	@GetMapping("/downloadrattrapage/{idDeliberation}")
-	public void downloadListEtudiantRattrapage(HttpServletResponse response,
+	@GetMapping("/downloadRetake/{idDeliberation}")
+	public void downloadListStudentRetake(HttpServletResponse response,
 			@PathVariable("idDeliberation") Long idDeliberation) throws EntityNotFoundException, IOException {
 		response.setContentType("application/octet-stream");
 		String header_key = "Content-Disposition";
-		String header_value = "attachement; filename=Etudiants.xlsx";
+		String header_value = "attachment; filename=Students.xlsx";
 		response.setHeader(header_key, header_value);
-		deliberationMetier.generateExcelRattrapage(idDeliberation, response);
+		deliberationBusiness.generateExcelRetake(idDeliberation, response);
 	}
 
 	/**
-	 * Méthode REST API pour Ajax Request Deliberation Element
+	 * REST endpoint used by the element deliberation page
 	 * 
 	 **/
-	@GetMapping("/listeretudiants")
+	@GetMapping("/listStudents")
 	@JsonAnyGetter
-	public String listerEtudiants(@RequestParam("element") Long id_element, @RequestParam("annee") Long id_annee) {
-		String etudiants = deliberationMetier.getEtudiants(id_element, id_annee);
-		return etudiants;
+	public String listStudents(@RequestParam("element") Long id_element, @RequestParam("year") Long id_year) {
+		String students = deliberationBusiness.getStudents(id_element, id_year);
+		return students;
 	}
 
 	@GetMapping("/generatePvElement/{idDeliberation}")
 	public ModelAndView generatePvElement(@PathVariable("idDeliberation") Long idDeliberation,
 			HttpServletResponse response) throws EntityNotFoundException, DataNotFoundExceptions, DocumentException,
 			IOException, DataNotFoundExceptions {
-		deliberationMetier.generatePvDeliberationElement(idDeliberation, response);
+		deliberationBusiness.generatePvDeliberationElement(idDeliberation, response);
 		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
 		return model;
 	}
@@ -213,61 +213,61 @@ public class DeliberationController {
 	 */
 
 	@GetMapping("/download/{id_module}")
-	public void makeListtoDownload(@PathVariable("id_module") Long id_module, @RequestParam("annee") Long id_annee,
+	public void makeListtoDownload(@PathVariable("id_module") Long id_module, @RequestParam("year") Long id_year,
 			HttpServletResponse response) throws EntityNotFoundException, IOException {
 		response.setContentType("application/octet-stream");
 		String header_key = "Content-Disposition";
-		String header_value = "attachement; filename=Etudiants.xlsx";
+		String header_value = "attachment; filename=Students.xlsx";
 		response.setHeader(header_key, header_value);
-		deliberationMetier.generateExcel(id_module, id_annee, response);
+		deliberationBusiness.generateExcel(id_module, id_year, response);
 
 	}
 
 	/**
-	 * Deliberation de Module
+	 * Module deliberation
 	 **/
 
 	@SuppressWarnings("unchecked")
 	@GetMapping("/deliberationmodule")
-	public ModelAndView getPageParModule(HttpServletRequest req)
+	public ModelAndView getPageByModule(HttpServletRequest req)
 			throws EntityNotFoundException, DataNotFoundExceptions {
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_MODULE);
-		List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParModule(req);
-		model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-		model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-		model.addObject(ATTRIBUT_SEMESTRES, (List<Semestre>) besoins.get(2));
-		model.addObject(ATTRIBUT_MODULES_JSON, (String) besoins.get(3));
-		model.addObject(ATTRIBUT_SEMESTRES_JSON, (String) besoins.get(4));
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_MODULE);
+		List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByModule(req);
+		model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+		model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+		model.addObject(ATTRIBUTE_SEMESTERS, (List<Semester>) requirements.get(2));
+		model.addObject(ATTRIBUTE_MODULES_JSON, (String) requirements.get(3));
+		model.addObject(ATTRIBUTE_SEMESTERS_JSON, (String) requirements.get(4));
 		return model;
 	}
 
 	@PostMapping("/deliberationmodule")
-	public ModelAndView delibererModule(@RequestParam("element") Long idModule,
-			@RequestParam("annee") Long idAnneeAcademique, HttpServletRequest req)
+	public ModelAndView deliberateModule(@RequestParam("element") Long idModule,
+			@RequestParam("year") Long idAcademicYear, HttpServletRequest req)
 			throws EntityNotFoundException, DataNotFoundExceptions {
 		ErrorException error = null;
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_MODULE);
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_MODULE);
 		try {
-			Deliberation delib = deliberationMetier.delibererModule(idModule, idAnneeAcademique);
+			Deliberation delib = deliberationBusiness.deliberateModule(idModule, idAcademicYear);
 			model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, delib.getIdDeliberation()));
 		} catch (DeliberationModuleNotAllowed e) {
-			error = new ErrorException("Erreur dans " + e.getModule().getLibelle_module(), e.getMessage());
-			model.addObject(ATTRIBUT_ERROR, error);
-			List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParModule(req);
-			model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-			model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-			model.addObject(ATTRIBUT_SEMESTRES, (List<Semestre>) besoins.get(2));
-			model.addObject(ATTRIBUT_MODULES_JSON, (String) besoins.get(3));
-			model.addObject(ATTRIBUT_SEMESTRES_JSON, (String) besoins.get(4));
-			System.out.println("ErreurMod");
+			error = new ErrorException("Error in " + e.getModule().getModule_label(), e.getMessage());
+			model.addObject(ATTRIBUTE_ERROR, error);
+			List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByModule(req);
+			model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+			model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+			model.addObject(ATTRIBUTE_SEMESTERS, (List<Semester>) requirements.get(2));
+			model.addObject(ATTRIBUTE_MODULES_JSON, (String) requirements.get(3));
+			model.addObject(ATTRIBUTE_SEMESTERS_JSON, (String) requirements.get(4));
+			System.out.println("ErrorMod");
 		} catch (DeliberationElementNotAllowed e1) {
-			List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParModule(req);
-			model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-			model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-			model.addObject(ATTRIBUT_SEMESTRES, (List<Semestre>) besoins.get(2));
-			model.addObject(ATTRIBUT_MODULES_JSON, (String) besoins.get(3));
-			model.addObject(ATTRIBUT_SEMESTRES_JSON, (String) besoins.get(4));
-			model.addObject(ATTRIBUT_ERROR, error);
+			List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByModule(req);
+			model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+			model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+			model.addObject(ATTRIBUTE_SEMESTERS, (List<Semester>) requirements.get(2));
+			model.addObject(ATTRIBUTE_MODULES_JSON, (String) requirements.get(3));
+			model.addObject(ATTRIBUTE_SEMESTERS_JSON, (String) requirements.get(4));
+			model.addObject(ATTRIBUTE_ERROR, error);
 			return model;
 		}
 		return model;
@@ -275,140 +275,140 @@ public class DeliberationController {
 
 	/**
 	 * 
-	 * Déliberation Semestre
+	 * Semester deliberation
 	 * 
 	 **/
 
 	@SuppressWarnings("unchecked")
-	@GetMapping("/deliberationsemestre")
-	public ModelAndView getPageParSemestre(@RequestParam(name = "message", required = false) String msg,
+	@GetMapping("/deliberationSemester")
+	public ModelAndView getPageBySemester(@RequestParam(name = "message", required = false) String msg,
 			HttpServletRequest req) throws EntityNotFoundException, DataNotFoundExceptions {
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_SEMESTRE);
-		List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParSemestre(req);
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_SEMESTER);
+		List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationBySemester(req);
 		if (msg != null) {
-			model.addObject(ATTRIBUT_ERROR, msg);
+			model.addObject(ATTRIBUTE_ERROR, msg);
 		}
-		model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-		model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-		model.addObject(ATTRIBUT_SEMESTRES, (List<Semestre>) besoins.get(2));
-		model.addObject(ATTRIBUT_SEMESTRES_JSON, (String) besoins.get(3));
+		model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+		model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+		model.addObject(ATTRIBUTE_SEMESTERS, (List<Semester>) requirements.get(2));
+		model.addObject(ATTRIBUTE_SEMESTERS_JSON, (String) requirements.get(3));
 		return model;
 	}
 	
-	@PostMapping("/deliberationsemestre")
-	public ModelAndView delibererSemestre(@RequestParam("element") Long idSemestre,
-			@RequestParam("annee") Long idAnneeAcademique, HttpServletRequest req)
+	@PostMapping("/deliberationSemester")
+	public ModelAndView deliberateSemester(@RequestParam("element") Long idSemester,
+			@RequestParam("year") Long idAcademicYear, HttpServletRequest req)
 			throws EntityNotFoundException, DataNotFoundExceptions {
 		ErrorException error = null;
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_SEMESTRE);
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_SEMESTER);
 		try {
-			Deliberation delib = deliberationMetier.delibererSemestre(idSemestre, idAnneeAcademique);
+			Deliberation delib = deliberationBusiness.deliberateSemester(idSemester, idAcademicYear);
 			model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, delib.getIdDeliberation()));
-		} catch (DeliberationSemestreNotAllowed e) {
-			error = new ErrorException("Erreur dans " + e.getModule().getLibelle_module(), e.getMessage());
-			model.addObject(ATTRIBUT_ERROR, error);
-			List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParSemestre(req);
-			model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-			model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-			model.addObject(ATTRIBUT_SEMESTRES, (List<Semestre>) besoins.get(2));
-			model.addObject(ATTRIBUT_SEMESTRES_JSON, (String) besoins.get(3));
+		} catch (DeliberationSemesterNotAllowed e) {
+			error = new ErrorException("Error in " + e.getModule().getModule_label(), e.getMessage());
+			model.addObject(ATTRIBUTE_ERROR, error);
+			List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationBySemester(req);
+			model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+			model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+			model.addObject(ATTRIBUTE_SEMESTERS, (List<Semester>) requirements.get(2));
+			model.addObject(ATTRIBUTE_SEMESTERS_JSON, (String) requirements.get(3));
 		}
 		return model;
 	}
 
 	/**
 	 * 
-	 * Déliberation Etape
+	 * Level deliberation
 	 * 
 	 **/
 
 	@SuppressWarnings("unchecked")
-	@GetMapping("/deliberationetape")
-	public ModelAndView getPageParEtape(HttpServletRequest req) throws EntityNotFoundException, DataNotFoundExceptions {
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_ETAPE);
-		List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParEtape(req);
-		model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-		model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-		model.addObject(ATTRIBUT_ETAPES, (List<Etape>) besoins.get(2));
-		model.addObject(ATTRIBUT_ETAPES_JSON, (String) besoins.get(3));
+	@GetMapping("/deliberationLevel")
+	public ModelAndView getPageByLevel(HttpServletRequest req) throws EntityNotFoundException, DataNotFoundExceptions {
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_LEVEL);
+		List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByLevel(req);
+		model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+		model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+		model.addObject(ATTRIBUTE_LEVELS, (List<Level>) requirements.get(2));
+		model.addObject(ATTRIBUTE_LEVELS_JSON, (String) requirements.get(3));
 		return model;
 	}
 	
-	@PostMapping("/deliberationetape")
-	public ModelAndView delibererEtape(@RequestParam("element") Long idEtape,
-			@RequestParam("annee") Long idAnneeAcademique, HttpServletRequest req)
+	@PostMapping("/deliberationLevel")
+	public ModelAndView deliberateLevel(@RequestParam("element") Long idLevel,
+			@RequestParam("year") Long idAcademicYear, HttpServletRequest req)
 			throws EntityNotFoundException, DataNotFoundExceptions {
 		ErrorException error = null;
-		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_PAR_ETAPE);
+		ModelAndView model = new ModelAndView(PAGE_DELIBERATION_BY_LEVEL);
 		try {
-			Deliberation delib = deliberationMetier.delibererEtape(idEtape, idAnneeAcademique);
+			Deliberation delib = deliberationBusiness.deliberateLevel(idLevel, idAcademicYear);
 			model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, delib.getIdDeliberation()));
-		} catch (DeliberationEtapeNotAllowed e) {
-			error = new ErrorException("Erreur dans " + e.getSemestre().getLibelle_semestre(), e.getMessage());
-			model.addObject(ATTRIBUT_ERROR, error);
-			List<Object> besoins = deliberationMetier.getBesoinPageDeliberationParEtape(req);
-			model.addObject(ATTRIBUT_FILIERES, (List<Filiere>) besoins.get(0));
-			model.addObject(ATTRIBUT_ANNEE_ACADEMIQUE, (AnneeAcademique) besoins.get(1));
-			model.addObject(ATTRIBUT_ETAPES, (List<Etape>) besoins.get(2));
-			model.addObject(ATTRIBUT_ETAPES_JSON, (String) besoins.get(3));
+		} catch (DeliberationLevelNotAllowed e) {
+			error = new ErrorException("Error in " + e.getSemester().getSemester_label(), e.getMessage());
+			model.addObject(ATTRIBUTE_ERROR, error);
+			List<Object> requirements = deliberationBusiness.getRequirementPageDeliberationByLevel(req);
+			model.addObject(ATTRIBUTE_PROGRAMS, (List<Program>) requirements.get(0));
+			model.addObject(ATTRIBUTE_ACADEMIC_YEAR, (AcademicYear) requirements.get(1));
+			model.addObject(ATTRIBUTE_LEVELS, (List<Level>) requirements.get(2));
+			model.addObject(ATTRIBUTE_LEVELS_JSON, (String) requirements.get(3));
 		}
 		return model;
 	}
 
 	/**
-	 * Resultat deliberation par module
+	 * Result deliberation by module
 	 **/
-	@GetMapping("/listerDelib")
-	public ModelAndView listerDeliberationParModule(@RequestParam(name = "id", required = false) Long idDelib,
+	@GetMapping("/listDelib")
+	public ModelAndView listDeliberationByModule(@RequestParam(name = "id", required = false) Long idDelib,
 			HttpServletRequest req) throws DataNotFoundExceptions {
 		ModelAndView model = null;
 		if (idDelib == null) {
 			model = new ModelAndView(PATH_DELIBERATIONS_LIST);
-			model.addObject(ATTRIBUT_DELIBERATIONS, deliberationMetier.listerDeliberation(req));
+			model.addObject(ATTRIBUTE_DELIBERATIONS, deliberationBusiness.listDeliberation(req));
 		} else {
 
 			model = new ModelAndView(PATH_DELIBERATION_LIST);
-			Deliberation delib = deliberationMetier.piocherDeliberation(idDelib);
-			model.addObject(ATTRIBUT_DELIBERATION, delib);
+			Deliberation delib = deliberationBusiness.fetchDeliberation(idDelib);
+			model.addObject(ATTRIBUTE_DELIBERATION, delib);
 			if (delib.getModule() != null) {
-				model.addObject(ATTRIBUT_NOTES_MODULE, converter.convertNotesModule(delib.getNotesModule()));
+				model.addObject(ATTRIBUTE_MODULE_GRADES, converter.convertModuleGrades(delib.getModuleGrades()));
 			}
 
-			if (delib.getSemestre() != null) {
-				model.addObject(ATTRIBUT_NOTES_MODULE, converter.convertNotesSemestre(delib.getNotesSemestre()));
+			if (delib.getSemester() != null) {
+				model.addObject(ATTRIBUTE_MODULE_GRADES, converter.convertSemesterGrades(delib.getSemesterGrades()));
 			}
 
-			if (delib.getEtape() != null) {
-				model.addObject(ATTRIBUT_NOTES_MODULE, converter.convertNotesEtape(delib.getNotesEtape()));
+			if (delib.getLevel() != null) {
+				model.addObject(ATTRIBUTE_MODULE_GRADES, converter.convertLevelGrades(delib.getLevelGrades()));
 			}
 
-			deliberationMetier.saveExtendsLayout(req);
+			deliberationBusiness.saveExtendsLayout(req);
 		}
 		return model;
 	}
 
 	@GetMapping("/generatePvModule")
 	public ModelAndView generatePvModule(@RequestParam("idDeliberation") Long idDeliberation,
-			@RequestParam(name = "ratt", required = false) Integer rattrapage, HttpServletResponse response)
+			@RequestParam(name = "retake", required = false) Integer retake, HttpServletResponse response)
 			throws EntityNotFoundException, DocumentException, IOException {
-		deliberationMetier.generateExcel(response, idDeliberation, rattrapage);
+		deliberationBusiness.generateExcel(response, idDeliberation, retake);
 		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
 		return model;
 	}
 
-	@GetMapping("/generatePvEtape")
-	public ModelAndView generatePvEtape(@RequestParam("idDeliberation") Long idDeliberation,
+	@GetMapping("/generatePvLevel")
+	public ModelAndView generatePvLevel(@RequestParam("idDeliberation") Long idDeliberation,
 			HttpServletResponse response) throws EntityNotFoundException, DocumentException, IOException {
-		deliberationMetier.generateExcelEtape(response, idDeliberation);
+		deliberationBusiness.generateExcelLevel(response, idDeliberation);
 		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
 		return model;
 	}
 
 	@GetMapping("/generateUltimatePv")
 	public ModelAndView generateUltimatePv(@RequestParam("idDeliberation") Long idDeliberation,
-			@RequestParam(name = "ratt", required = false) Integer rattrapage, HttpServletResponse response)
+			@RequestParam(name = "retake", required = false) Integer retake, HttpServletResponse response)
 			throws EntityNotFoundException, DocumentException, IOException {
-		deliberationMetier.generateUltimatePv(idDeliberation, response);
+		deliberationBusiness.generateUltimatePv(idDeliberation, response);
 		ModelAndView model = new ModelAndView(String.format(REDIRECT_DELIBERATION_LIST, idDeliberation));
 		return model;
 	}

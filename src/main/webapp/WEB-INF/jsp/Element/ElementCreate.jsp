@@ -7,17 +7,23 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Modules</div>
+				<h1>Elements of ${module.module_label}</h1>
+				<p>Add an element to this module and set its coefficient, or edit the existing ones.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
 				<form class="from-group" action="/admin/module/profile/${module.id_module}/element/create" method="POST">
-					<h5 class="card-title">Création d'un element</h5>
 
 					<div class="form-row">
 						<div class="col-md-6">
 							<div class="position-relative form-group">
-								<label for="name" class="">Nom d'element</label><input
-									name="name" id="name" placeholder="Nom d'element" type="text"
+								<label for="name" class="">Element name</label><input
+									name="name" id="name" placeholder="Element name" type="text"
 									class="form-control">
 							</div>
 						</div>
@@ -25,11 +31,11 @@
 					<div class="form-row">
 						<div class="col-md-12">
 							<div class="position-relative form-group">
-								<label for="professeur_id" class="">Professeur</label> <select
-									name="professeur_id" id="exampleSelect" class="form-control">
-									<c:forEach var="professeur" items="${professeurs}">
-										<option value="${professeur.id_professeur}">
-											${professeur.nom_professeur } ${professeur.prenom_professeur}</option>
+								<label for="professor_id" class="">Professor</label> <select
+									name="professor_id" id="exampleSelect" class="form-control">
+									<c:forEach var="professor" items="${professors}">
+										<option value="${professor.id_professor}">
+											${professor.professor_name } ${professor.professor_firstname}</option>
 									</c:forEach>
 								</select>
 							</div>
@@ -51,16 +57,16 @@
 							</div>
 						</div>
 					</div>
-					<button class="mt-2 btn btn-primary col-md-6" type="submit">Enregistrer</button>
+					<button class="mt-2 btn btn-primary col-md-6" type="submit">Save</button>
 				</form>
 			</div>
 			<div class="main-card mb-3">
 				<div class="card-body">
-					<h5 class="card-title">Liste des modules</h5>
-					<table class="mb-0 table table-striped">
+					<h5 class="card-title">Modules</h5>
+					<div class="table-wrap"><table class="mb-0 table table-striped">
 						<thead>
 							<tr>
-								<th>Nom</th>
+								<th>Name</th>
 								<th>Coefficient</th>
 								<th>Validation</th>
 							</tr>
@@ -68,15 +74,15 @@
 						<tbody>
 							<c:forEach var="element" items="${elements}">
 								<tr>
-									<td><a style="color: black"
+									<td><a
 										href="/admin/module/profile/${element.module.id_module}/element/modify/${element.id_element}">
-											${element.libelle_element}</a></td>
-									<td style="color: black">${element.coeficient}</td>
-									<td style="color: black">${element.validation}</td>
+											${element.element_label}</a></td>
+									<td>${element.coefficient}</td>
+									<td>${element.validation}</td>
 								</tr>
 							</c:forEach>
 						</tbody>
-					</table>
+					</table></div>
 				</div>
 			</div>
 		</div>

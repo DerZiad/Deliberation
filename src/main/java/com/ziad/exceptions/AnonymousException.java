@@ -7,7 +7,7 @@ import org.springframework.security.core.Authentication;
 public class AnonymousException extends Exception {
 
 	/**
-	 *  Class si l'utilisateur n'est pas connecté
+	 *  Thrown when the user is not signed in
 	 */
 	private static final long serialVersionUID = 1L;
 

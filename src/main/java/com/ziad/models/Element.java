@@ -28,11 +28,11 @@ public class Element implements Serializable,ElementNorm{
 	@Column(name = "id_element")
 	private Long id_element;
 
-	@Column(name = "libelle_element")
-	private String libelle_element;
+	@Column(name = "element_label")
+	private String element_label;
 
-	@Column(name = "coeficient")
-	private Double coeficient = 1d;
+	@Column(name = "coefficient")
+	private Double coefficient = 1d;
 
 	@Column(name = "validation")
 	private Double validation = 10d;
@@ -40,29 +40,29 @@ public class Element implements Serializable,ElementNorm{
 	/**
 	 * Relations
 	 * */
-	@ManyToOne(fetch = FetchType.EAGER,targetEntity = Modulee.class, cascade = {CascadeType.PERSIST,CascadeType.DETACH})
-	private Modulee module;
+	@ManyToOne(fetch = FetchType.EAGER,targetEntity = CourseModule.class, cascade = {CascadeType.PERSIST,CascadeType.DETACH})
+	private CourseModule module;
 
-	@ManyToMany(fetch = FetchType.EAGER,targetEntity = Professeur.class, cascade = {CascadeType.PERSIST,CascadeType.DETACH})
-	private List<Professeur> professeurs = new ArrayList<Professeur>();
+	@ManyToMany(fetch = FetchType.EAGER,targetEntity = Professor.class, cascade = {CascadeType.PERSIST,CascadeType.DETACH})
+	private List<Professor> professors = new ArrayList<Professor>();
 
 	public Element() {
 
 	}
 
-	public Element(String libelle_element, Double coeficient, Double validation, Modulee module) {
+	public Element(String element_label, Double coefficient, Double validation, CourseModule module) {
 		super();
-		this.libelle_element = libelle_element;
-		this.coeficient = coeficient;
+		this.element_label = element_label;
+		this.coefficient = coefficient;
 		this.validation = validation;
 		this.module = module;
 	}
 
-	public Element(Long id_element, String libelle_element, Double coeficient, Double validation, Modulee module) {
+	public Element(Long id_element, String element_label, Double coefficient, Double validation, CourseModule module) {
 		super();
 		this.id_element = id_element;
-		this.libelle_element = libelle_element;
-		this.coeficient = coeficient;
+		this.element_label = element_label;
+		this.coefficient = coefficient;
 		this.validation = validation;
 		this.module = module;
 	}
@@ -75,20 +75,20 @@ public class Element implements Serializable,ElementNorm{
 		this.id_element = id_element;
 	}
 
-	public String getLibelle_element() {
-		return libelle_element;
+	public String getElement_label() {
+		return element_label;
 	}
 
-	public void setLibelle_element(String libelle_element) {
-		this.libelle_element = libelle_element;
+	public void setElement_label(String element_label) {
+		this.element_label = element_label;
 	}
 
-	public Double getCoeficient() {
-		return coeficient;
+	public Double getCoefficient() {
+		return coefficient;
 	}
 
-	public void setCoeficient(Double coeficient) {
-		this.coeficient = coeficient;
+	public void setCoefficient(Double coefficient) {
+		this.coefficient = coefficient;
 	}
 
 	public Double getValidation() {
@@ -99,30 +99,30 @@ public class Element implements Serializable,ElementNorm{
 		this.validation = validation;
 	}
 
-	public Modulee getModule() {
+	public CourseModule getModule() {
 		return module;
 	}
 
-	public void setModule(Modulee module) {
+	public void setModule(CourseModule module) {
 		this.module = module;
 	}
 
-	public List<Professeur> getProfesseurs() {
-		return professeurs;
+	public List<Professor> getProfessors() {
+		return professors;
 	}
 
-	public void setProfesseurs(List<Professeur> professeurs) {
-		this.professeurs = professeurs;
+	public void setProfessors(List<Professor> professors) {
+		this.professors = professors;
 	}
 	
-	public void addProfesseur(Professeur professeur) {
-		professeurs.add(professeur);
+	public void addProfessor(Professor professor) {
+		professors.add(professor);
 	}
 
 	@Override
 	public String toString() {
-		return "Element [id_element=" + id_element + ", libelle_element=" + libelle_element + ", coeficient="
-				+ coeficient + ", validation=" + validation + ", module=" + module + ", professeurs=" + professeurs
+		return "Element [id_element=" + id_element + ", element_label=" + element_label + ", coefficient="
+				+ coefficient + ", validation=" + validation + ", module=" + module + ", professors=" + professors
 				+ "]";
 	}
 
@@ -138,7 +138,7 @@ public class Element implements Serializable,ElementNorm{
 
 	@Override
 	public String getName() {
-		return libelle_element;
+		return element_label;
 	}
 
 	@Override
