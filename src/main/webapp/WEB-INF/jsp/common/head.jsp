@@ -10,6 +10,5 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/main.css">
 <link rel="stylesheet" href="/font-awesome-4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="/css/all.css">
 <link rel="stylesheet" href="/css/app.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>

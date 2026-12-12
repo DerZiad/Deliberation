@@ -6,10 +6,16 @@
 	prefix="layout"%>
 <layout:extends name="${baseLayout }">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Deliberation by module</h1>
+				<p>Combine the element grades of a module, regular session first, then retake.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Module deliberation</h5>
 				<form class="" action="/delib/deliberationmodule" method="POST">
 					<input type="hidden" name="type" value="byModule" />
 					<div class="form-row">

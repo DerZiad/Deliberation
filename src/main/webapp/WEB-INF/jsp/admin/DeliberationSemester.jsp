@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Deliberation by semester</h1>
+				<p>Combine the module grades of a semester for one academic year.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Deliberation by semester</h5>
 				<form class="" action="/delib/deliberationSemester" method="POST">
 					<input type="hidden" name="type" value="bySemester" />
 					<c:if test=""></c:if>

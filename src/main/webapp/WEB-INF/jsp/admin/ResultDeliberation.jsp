@@ -6,6 +6,13 @@
 
 <layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Deliberation results</h1>
+				<p>Final grades and results of this deliberation. Download the report as PDF or Excel.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
@@ -35,7 +42,7 @@
 
 			</div>
 			<div class="card-body">
-				<table class="mb-0 table table-striped" id="myTable">
+				<div class="table-wrap"><table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">Massar</th>
@@ -49,38 +56,38 @@
 						<c:if test="${deliberation.moduleGrades ne null}">
 							<c:forEach var="grade" items="${deliberation.moduleGrades}">
 								<tr>
-									<td style="color: black">${grade.idComposed.student.massar_edu}</td>
-									<td style="color: black">${grade.idComposed.student.last_name_fr}</td>
-									<td style="color: black">${grade.idComposed.student.first_name_fr}</td>
-									<td style="color: black">${grade.grade}</td>
-									<td style="color: black">${grade.state}</td>
+									<td>${grade.idComposed.student.massar_edu}</td>
+									<td>${grade.idComposed.student.last_name_fr}</td>
+									<td>${grade.idComposed.student.first_name_fr}</td>
+									<td>${grade.grade}</td>
+									<td>${grade.state}</td>
 								</tr>
 							</c:forEach>
 						</c:if>
 						<c:if test="${deliberation.semesterGrades ne null}">
 							<c:forEach var="grade" items="${deliberation.semesterGrades}">
 								<tr>
-									<td style="color: black">${grade.idComposed.student.massar_edu}</td>
-									<td style="color: black">${grade.idComposed.student.last_name_fr}</td>
-									<td style="color: black">${grade.idComposed.student.first_name_fr}</td>
-									<td style="color: black">${grade.grade}</td>
-									<td style="color: black">${grade.state}</td>
+									<td>${grade.idComposed.student.massar_edu}</td>
+									<td>${grade.idComposed.student.last_name_fr}</td>
+									<td>${grade.idComposed.student.first_name_fr}</td>
+									<td>${grade.grade}</td>
+									<td>${grade.state}</td>
 								</tr>
 							</c:forEach>
 						</c:if>
 						<c:if test="${deliberation.levelGrades ne null}">
 							<c:forEach var="grade" items="${deliberation.levelGrades}">
 								<tr>
-									<td style="color: black">${grade.idComposed.student.massar_edu}</td>
-									<td style="color: black">${grade.idComposed.student.last_name_fr}</td>
-									<td style="color: black">${grade.idComposed.student.first_name_fr}</td>
-									<td style="color: black">${grade.grade}</td>
-									<td style="color: black">${grade.state}</td>
+									<td>${grade.idComposed.student.massar_edu}</td>
+									<td>${grade.idComposed.student.last_name_fr}</td>
+									<td>${grade.idComposed.student.first_name_fr}</td>
+									<td>${grade.grade}</td>
+									<td>${grade.state}</td>
 								</tr>
 							</c:forEach>
 						</c:if>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>
@@ -101,22 +108,22 @@ function enable_cb(checkboxobject,select) {
 				if(grades[i].state == "RETAKE"){
 										console.log("Ok");
 										ch = ch + "<tr>\n";
-										ch = ch + '<td style="color: black">' + grades[i].massar_edu + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].last_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].first_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].grade + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].state + '</td>\n';
+										ch = ch + '<td>' + grades[i].massar_edu + '</td>\n';
+										ch = ch + '<td>' + grades[i].last_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].first_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].grade + '</td>\n';
+										ch = ch + '<td>' + grades[i].state + '</td>\n';
 										ch = ch + '</tr>\n'		
 				}
 			}
 		} else {
 			for(let i = 0;i<grades.length;i++){
 										ch = ch + "<tr>\n";
-										ch = ch + '<td style="color: black">' + grades[i].massar_edu + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].last_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].first_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].grade + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].state + '</td>\n';
+										ch = ch + '<td>' + grades[i].massar_edu + '</td>\n';
+										ch = ch + '<td>' + grades[i].last_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].first_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].grade + '</td>\n';
+										ch = ch + '<td>' + grades[i].state + '</td>\n';
 										ch = ch + '</tr>\n'		
 			}
 		}
@@ -126,11 +133,11 @@ function fill(){
 	var ch = "";
 	for(let i = 0;i<grades.length;i++){
 										ch = ch + "<tr>\n";
-										ch = ch + '<td style="color: black">' + grades[i].massar_edu + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].last_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].first_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].grade + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].state + '</td>\n';
+										ch = ch + '<td>' + grades[i].massar_edu + '</td>\n';
+										ch = ch + '<td>' + grades[i].last_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].first_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].grade + '</td>\n';
+										ch = ch + '<td>' + grades[i].state + '</td>\n';
 										ch = ch + '</tr>\n'		
 	}
 	$("tbody[id=grades]").html(ch);

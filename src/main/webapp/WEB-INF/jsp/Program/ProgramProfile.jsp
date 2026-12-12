@@ -6,18 +6,25 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Programs</div>
+				<h1>${program.program_name}</h1>
+				<p>Edit the program, its head and its number of semesters.</p>
+			</div>
+		</header>
 
 
 		<div class="row">
-			<div class="col-md-3">
+			<div class="col-lg-4">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<a href="/admin/program/profile/${program.id_program }/levels"><button
-								class="mb-2 mr-2 btn btn-warning btn-block">Program levels</button></a>
+						<h5 class="card-title">Related pages</h5>
+						<a href="/admin/program/profile/${program.id_program }/levels" class="quick-link"><i class="fa fa-angle-right" aria-hidden="true"></i><span>Program levels</span></a>
 					</div>
 				</div>
 			</div>
-			<div class="col-md-9">
+			<div class="col-lg-8">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
 						<h5 class="card-title">Edit details</h5>

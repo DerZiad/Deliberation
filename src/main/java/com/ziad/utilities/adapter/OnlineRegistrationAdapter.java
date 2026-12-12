@@ -26,7 +26,7 @@ public class OnlineRegistrationAdapter implements JsonSerializer<OnlineRegistrat
 		json.addProperty("nationality", src.getNationality().getValueCountry());
 		json.addProperty("gender", src.getGender().name());
 		Date date = src.getBirth_date();
-		json.addProperty("birth_date", date.getYear() + "-" + date.getMonth() + "-" + date.getDate());
+		json.addProperty("birth_date", new java.text.SimpleDateFormat("yyyy-MM-dd").format(date));
 		json.addProperty("institution", src.getInstitution().getInstitution_name());
 		json.addProperty("birth_place", src.getBirth_place());
 		json.addProperty("city", src.getCity());

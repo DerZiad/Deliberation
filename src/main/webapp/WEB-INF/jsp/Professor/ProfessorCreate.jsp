@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">People</div>
+				<h1>New professor</h1>
+				<p>The professor receives an account and signs in with their email address.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">New professor</h5>
 				<form class="" action="/admin/professor/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">

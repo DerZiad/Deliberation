@@ -6,10 +6,16 @@
 	prefix="layout"%>
 <layout:extends name="${baseLayout }">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Deliberation by element</h1>
+				<p>Compute the grade of each student for one element and session.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Element deliberation</h5>
 				<form class="" action="/delib/deliberationelement" method="POST"
 					enctype="multipart/form-data">
 					<input type="hidden" name="type" value="byModule" />
@@ -118,7 +124,7 @@
 		<div class="main-card mb-3">
 			<div class="card-body">
 				<h5 class="card-title">Students</h5>
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Massar</th>
@@ -129,7 +135,7 @@
 					<tbody id="ds">
 
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>

@@ -7,9 +7,15 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Enrollment</div>
+				<h1>Pedagogical enrollments</h1>
+				<p>Filter enrollments by academic year, program, semester and type.</p>
+			</div>
+		</header>
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Pedagogical enrollments</h5>
 				<form action="/admin/enrollment/ListAdministrativeEnrollment"
 					method="POST">
 					<div class="col-md-6">
@@ -100,7 +106,7 @@
 					</div>
 				</form>
 
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Element</th>
@@ -129,7 +135,7 @@
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>

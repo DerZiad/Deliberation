@@ -55,10 +55,10 @@ public class EditProgramService implements EditProgramInterface {
 		getModuleByPrograms(professor, modules);
 
 		if (professor.getPrograms().size() == 0)
-			throw new DataNotFoundExceptions("No programs found");
+			throw new DataNotFoundExceptions("No programs found.");
 
 		if (modules.size() == 0)
-			throw new DataNotFoundExceptions("No modules found");
+			throw new DataNotFoundExceptions("No modules found.");
 
 		requirements.add(professor.getPrograms());
 		requirements.add(Converter.convertCourseModule(modules));

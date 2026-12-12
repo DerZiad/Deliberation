@@ -6,11 +6,17 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Institutions</div>
+				<h1>Professors of ${institution.institution_name}</h1>
+				<p>Professors who teach an element in one of this institution's programs.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Professors of ${institution.institution_name}</h5>
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Name</th>
@@ -27,7 +33,7 @@
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 

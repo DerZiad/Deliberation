@@ -69,7 +69,7 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 	public List<Professor> listProfessors() throws DataNotFoundExceptions {
 		List<Professor> professors = professorRepository.findAll();
 		if (professors == null || professors.size() == 0)
-			throw new DataNotFoundExceptions("No professors found");
+			throw new DataNotFoundExceptions("No professors found.");
 		return professors;
 	}
 
@@ -99,7 +99,7 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 		List<Element> elements = professor.getElements();
 		if (elements.size() == 0)
 			throw new DataNotFoundExceptions("Professor " + professor.getProfessor_name()
-					+ " " + professor.getProfessor_firstname() + " has no elements");
+					+ " " + professor.getProfessor_firstname() + " has no elements yet.");
 		return elements;
 	}
 
@@ -133,9 +133,9 @@ public class ProfessorManagementService implements ProfessorManagementInterface 
 		List<Program> programs = programRepository.findAll();
 		List<Element> elements = elementRepository.findAll();
 		if (programs.size() == 0)
-			throw new DataNotFoundExceptions("No programs found");
+			throw new DataNotFoundExceptions("No programs found.");
 		if (elements.size() == 0)
-			throw new DataNotFoundExceptions("No elements found");
+			throw new DataNotFoundExceptions("No elements found.");
 		HashMap<String, Object> components = new HashMap<String, Object>();
 		components.put(ATTRIBUTE_PROGRAMS, programs);
 		components.put(ATTRIBUTE_ELEMENTS, elements);

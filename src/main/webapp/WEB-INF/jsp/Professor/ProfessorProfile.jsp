@@ -6,18 +6,25 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">People</div>
+				<h1>${professor.professor_firstname} ${professor.professor_name}</h1>
+				<p>Contact details, account and the elements this professor teaches.</p>
+			</div>
+		</header>
 
 
 		<div class="row">
-			<div class="col-md-3">
+			<div class="col-lg-4">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Professor: ${professor.professor_firstname } ${professor.professor_name}</h5>
-						<a href="/admin/professor/profile/${professor.id_professor }/elements"><button class="mb-2 mr-2 btn btn-warning btn-block">Professor's elements</button></a>
+						<h5 class="card-title">Related pages</h5>
+						<a href="/admin/professor/profile/${professor.id_professor }/elements" class="quick-link"><i class="fa fa-angle-right" aria-hidden="true"></i><span>Professor's elements</span></a>
 					</div>
 				</div>
 			</div>
-			<div class="col-md-9">
+			<div class="col-lg-8">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
 						<h5 class="card-title">Edit details</h5>

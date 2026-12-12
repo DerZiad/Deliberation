@@ -1,99 +1,152 @@
-# Deliberation
+<p align="center">
+  <img src="src/main/resources/static/images/umi-logo.png" alt="Moulay Ismail University" width="200">
+</p>
 
-A web application for running a university's Bachelor programs end to end: institutions, programs, modules and professors; online registration and enrollment of students; grade entry; and the **deliberation** that turns raw grades into validated modules, semesters and levels, with PDF and Excel reports at every step.
+<h1 align="center">Deliberation</h1>
 
-Built with Spring Boot and server-rendered JSP pages. One `docker compose` command starts the whole stack with sample data.
+<p align="center">
+  Grade management and deliberation for the Bachelor programs of Moulay Ismail University, Meknes.<br>
+  From online registration to the final transcript, in one web application.
+</p>
 
-**Author:** Ziad Bougrine
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#demo-accounts">Demo accounts</a> ·
+  <a href="#what-each-role-can-do">Features</a> ·
+  <a href="#how-a-deliberation-works">Deliberation</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#development">Development</a>
+</p>
 
----
+![Administrator dashboard](docs/screenshots/03-admin-dashboard.png)
 
-## Quick start (Docker)
+## Why it exists
 
-You need Docker with Compose v2. Nothing else: Java, Maven and MySQL all run in containers.
+At the end of every semester a faculty has to turn thousands of exam grades into decisions: which modules a student validated, which ones were compensated, who goes to the retake session, who moves on to the next year. Done in spreadsheets, that takes weeks and errors slip in.
+
+Deliberation does it in a few clicks. Professors enter grades, the application applies the coefficients and validation rules of each module, semester and level, and the administration downloads the official results as PDF or Excel. Students follow their grades and download their transcript and enrollment certificate themselves.
+
+## Quick start
+
+All you need is Docker with Compose v2. Java, Maven, MySQL and a mail catcher all run in containers.
 
 ```bash
 git clone https://github.com/DerZiad/Deliberation.git
-cd deliberation
+cd Deliberation
 docker compose up -d --build
 ```
 
-The first build downloads Maven dependencies and takes a few minutes. Then open:
+The first build downloads the Maven dependencies and takes a few minutes. The app is ready when `docker compose logs -f app` prints `Started DeliberationNewVersionApplication`.
 
-| What | URL |
+| Service | Address |
 | --- | --- |
 | Application | http://localhost:8080 |
-| Mailpit (catches every email the app sends) | http://localhost:8025 |
-| MySQL | `localhost:3306`, database `deliberation`, user `deliberation` / `deliberation` |
+| Mailpit, the inbox that catches every email the app sends | http://localhost:8025 |
+| MySQL | `localhost:3306`, database and user `deliberation`, password `deliberation` |
 
-Follow the startup with `docker compose logs -f app`. The app is ready when it prints `Started DeliberationNewVersionApplication`.
+`docker compose down` stops everything. `docker compose down -v` also deletes the database, so the next start begins with fresh sample data.
 
-Stop everything with `docker compose down`. Add `-v` to also delete the database volume and start fresh next time.
+> **Port 8080 already taken?** Copy `.env.example` to `.env`, set `APP_PORT=8088` and `APP_URL=http://localhost:8088`, and run `docker compose up -d` again.
 
-### Port already in use?
+## Demo accounts
 
-Copy `.env.example` to `.env` and change the ports, for example:
+On first start the application creates the administrator account. With `DEMO_DATA=true`, the Docker default, it also fills an empty database with a small but complete data set: two institutions, three programs (Computer Science, Applied Mathematics, Software Engineering) with their levels and semesters, modules and elements, four professors and eight student registrations, six of them already enrolled.
 
-```bash
-cp .env.example .env
-# then edit .env:
-APP_PORT=8088
-APP_URL=http://localhost:8088
-```
-
-and run `docker compose up -d` again.
-
----
-
-## Sign in
-
-The administrator account is created on first start from `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
-
-With `DEMO_DATA=true` (the default in Docker) the app also fills an empty database with a small, realistic data set: two institutions, three programs (Computer Science, Applied Mathematics, Software Engineering) with their levels and semesters, a few modules and elements, four professors and eight student registrations, six of them already enrolled.
-
-| Role | Username | Password | Lands on |
+| Role | Username | Password | Space |
 | --- | --- | --- | --- |
 | Administrator | `admin` | `admin123` | `/admin` |
-| Professor, head of Computer Science | `alice.martin@deliberation.local` | `martin` | `/professor` |
+| Professor, head of the Computer Science program | `alice.martin@deliberation.local` | `martin` | `/professor` |
 | Professor | `michael.lee@deliberation.local` | `lee` | `/professor` |
 | Student | `emma.wilson@student.local` | `wilson` | `/student/view` |
 
-Demo passwords are the person's last name in lowercase. Change them before using the app with real people, and set `DEMO_DATA=false` for a real deployment.
+Demo passwords are the person's last name in lowercase. For a real deployment set `DEMO_DATA=false` and choose a strong `ADMIN_PASSWORD`.
 
----
+## What each role can do
 
-## What it does
+<table>
+<tr>
+<td width="50%" valign="top">
 
-**Administrators**
-- Manage institutions, programs, levels, semesters, modules (simple or made of several elements) and professors.
-- Review online registrations, enroll students administratively (one by one or from an Excel file) and pedagogically.
-- Edit any grade, run deliberations by element, module, semester or level, and download the result as PDF or Excel.
+### Administration
+
+- Set up the academic structure: institutions, programs, levels, semesters, modules and their elements.
+- Manage professors and name the head of each module and program.
+- Review online registrations, enroll students one by one or import a whole intake from Excel, and handle pedagogical enrollment.
+- Correct any grade, run deliberations at every level and export the results.
 - Follow every change in the activity log.
 
-**Professors**
-- See the elements they teach, the enrolled students, and enter regular and retake exam grades.
-- Module heads adjust element coefficients and deliberate their modules.
-- Program heads adjust module coefficients and validation grades, and deliberate semesters and levels of their program.
+</td>
+<td width="50%" valign="top">
 
-**Students**
-- Register online from the landing page and confirm by email.
-- See their grades per semester after deliberation and download a transcript.
-- Download an enrollment certificate.
+![Programs](docs/screenshots/04-programs.png)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+![Professor dashboard](docs/screenshots/07-professor-dashboard.png)
+
+</td>
+<td width="50%" valign="top">
+
+### Professors
+
+- See the elements they teach and the students enrolled in each one.
+- Download the grade sheet and enter grades for the regular and retake sessions.
+- **Module heads** set the coefficients of their module's elements and deliberate the module.
+- **Program heads** set module coefficients and validation grades, and deliberate the semesters and levels of their program.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Students
+
+- Register online from the public page and confirm by email.
+- See their module grades for each semester once they have been deliberated.
+- Download their grade transcript and their enrollment certificate as PDF.
+
+</td>
+<td width="50%" valign="top">
+
+![Student grades](docs/screenshots/08-student-grades.png)
+
+</td>
+</tr>
+</table>
 
 Everyone can change their username and password from **Account settings**.
 
-### How a deliberation works
+## How a deliberation works
 
-1. Professors enter element grades (regular session, then retake).
-2. An element or module deliberation computes the weighted module grade and marks it validated, compensated or failed.
-3. A semester deliberation combines the module grades; a level deliberation combines the semesters.
-4. Students who pass are automatically enrolled in the next step of their program.
+```
+ element grades ──► module ──► semester ──► level ──► next year
+ (regular, retake)   (weighted by element coefficients, then module coefficients)
+```
 
----
+1. **Grades.** Professors enter the element grades of the regular session, and later of the retake session.
+2. **Module.** The module grade is the weighted average of its elements. The module is *validated* when it reaches its validation grade, otherwise the student goes to the retake session.
+3. **Semester.** Semester deliberation combines the module grades. A module below the bar can still be *compensated* when the semester average is high enough.
+4. **Level.** Level deliberation combines the two semesters of a year.
+5. **Next step.** Students who pass are enrolled automatically in the next semester or level of their program. Every result can be downloaded as a PDF report or an Excel sheet.
+
+![Deliberation by element](docs/screenshots/06-deliberation.png)
+
+## Importing a class from Excel
+
+**Enrollment › Import from Excel** takes an `.xlsx` file with one row per student and these columns:
+
+| Academic year | Massar code | First name | Last name | Program | Scholarship |
+| --- | --- | --- | --- | --- | --- |
+| `2026/2027` | `M130070000` | Sophia | White | Computer Science | `1` |
+
+Each row must match an existing online registration. A ready-made sample that enrolls the two pending demo registrations is served at `/samples/administrative-enrollment-sample.xlsx`.
 
 ## Configuration
 
-Every setting comes from an environment variable with a sensible default. In Docker they are set in `docker-compose.yml` and can be overridden in `.env`.
+Every setting comes from an environment variable with a sensible default. With Docker, set them in `.env` (see `.env.example`).
 
 | Variable | Default (Docker) | Purpose |
 | --- | --- | --- |
@@ -106,72 +159,63 @@ Every setting comes from an environment variable with a sensible default. In Doc
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | `admin` / `admin123` | First administrator account |
 | `DEMO_DATA` | `true` | Seed sample data into an empty database |
 
-Outside Docker the application reads `DB_URL` (default `jdbc:mysql://localhost:3306/deliberation`), `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_SMTP_AUTH` and `MAIL_SMTP_STARTTLS`. See `src/main/resources/application.properties`.
+Running outside Docker, the application also reads `DB_URL` (default `jdbc:mysql://localhost:3306/deliberation`), `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_SMTP_AUTH` and `MAIL_SMTP_STARTTLS`. To send real emails, point them at your SMTP server instead of Mailpit.
 
-To send real emails, point `MAIL_HOST` and friends at your SMTP server instead of Mailpit.
+## Development
 
----
-
-## Local development without Docker
-
-Requirements: JDK 11, Maven 3.8+, a MySQL 8 server, and optionally Mailpit or another SMTP server on port 1025.
+You need JDK 11, Maven 3.8 or later, and Docker for the database.
 
 ```bash
-# start only the database and the mail catcher in Docker
+# database and mail catcher in Docker, application from source
 docker compose up -d db mail
-
-# run the app from source
 DEMO_DATA=true mvn spring-boot:run
 ```
 
-Build the executable archive with `mvn package`; run it with `java -jar target/*.war`. The archive is a WAR because JSP pages are only supported in WAR packaging, but it starts on its own like a JAR.
+`mvn package` builds `target/*.war`, which starts on its own with `java -jar`. It is a WAR because Spring Boot only serves JSP pages from WAR packaging.
 
-### Importing enrollments from Excel
-
-**Enrollment > Import from Excel** accepts an `.xlsx` file with one row per student and these columns: academic year (`2026/2027`), Massar code, first name, last name, program name, scholarship (`1` or `0`). Each row must match an existing online registration. A sample file is served at `/samples/administrative-enrollment-sample.xlsx`; it enrolls the two pending demo registrations.
-
----
-
-## Project structure
+### Project layout
 
 ```
 src/main/java/com/ziad
-├── controllers/      HTTP endpoints, one per area (admin, professor, student, deliberation, grades)
-├── services/         business logic, including Algorithm (deliberation rules)
-├── models/           JPA entities: Student, Program, Level, Semester, CourseModule, Element, grades...
-├── repositories/     Spring Data repositories
-├── security/         Spring Security configuration and role-based redirects
-├── utilities/        PDF and Excel export, email templates
-├── DemoDataSeeder    sample data for DEMO_DATA=true
-└── CountryInitializer  country list loaded at startup
+├── controllers/        one controller per area: admin, professor, student, deliberation, grades
+├── services/           business rules, including the deliberation algorithm
+├── models/             JPA entities: Student, Program, Level, Semester, Module, Element, grades
+├── repositories/       Spring Data repositories
+├── security/           Spring Security setup and the redirect to each role's space
+├── advices/            turns expected errors into friendly error pages
+├── utilities/          PDF and Excel exports, email templates
+└── DemoDataSeeder      sample data for DEMO_DATA=true
 
 src/main/webapp/WEB-INF/jsp
-├── common/           shared head, sidebar, top bar and scripts of the app shell
-├── layout.jsp        the shell used by every signed-in page
-├── admin/ Program/ Module/ Professor/ ...   pages per area
-├── professor_space/  professor pages
-└── studentSpace/     student pages
+├── common/             the app shell: head, sidebar, top bar, scripts
+├── layout.jsp          layout shared by every signed-in page
+├── admin/, Program/, Module/, Professor/ ...   administration pages
+├── professor_space/    professor pages
+└── studentSpace/       student pages
 
 src/main/resources/static
-├── css/app.css       the design system (fonts, colors, components)
-└── js/app.js         navigation, mobile menu and small UI helpers
+├── css/app.css         design system: UMI colors, type, components
+├── js/app.js           active navigation, mobile menu, small helpers
+└── images/             UMI logo and favicon
 ```
 
-### Tech stack
+### Built with
 
-Spring Boot 2.3 (Web, Data JPA, Security, Mail), Java 11, JSP with JSTL and template inheritance, MySQL 8, OpenPDF, Apache POI, Docker Compose with Mailpit.
+Spring Boot 2.3 (Web, Data JPA, Security, Mail) on Java 11, server-rendered JSP with JSTL, MySQL 8, OpenPDF for the PDF reports, Apache POI for Excel, and Docker Compose with Mailpit.
 
-### Roles
+The interface uses the colors of Moulay Ismail University: its blue `#00799a`, orange `#f59331` and gold `#f6ce1a`, with the Geist typeface.
 
-Spring Security roles are `ADMIN`, `PROF`, `MODULE_HEAD`, `PROGRAM_HEAD` and `STUDENT`. After sign-in each role is sent to its own space (`/admin`, `/professor`, `/student`), and URLs of other spaces return a 403 page.
+### Roles and access
 
----
+Spring Security roles are `ADMIN`, `PROF`, `MODULE_HEAD`, `PROGRAM_HEAD` and `STUDENT`. After signing in, each role lands in its own space (`/admin`, `/professor`, `/student`). Opening a page of another space shows an access denied page, and signed-out visitors are sent to the sign-in page.
 
-## Upgrading from an older version
+## Troubleshooting
 
-Code, database tables and URLs were renamed from French to English (for example `etudiant` became `student` and `filiere` became `program`). An existing database from an older version does not match the new schema. Start from an empty database (`docker compose down -v`) or migrate the data by hand.
-
----
+| Problem | Fix |
+| --- | --- |
+| `port is already allocated` on start | Change `APP_PORT`, `DB_PORT` or `MAIL_UI_PORT` in `.env`. |
+| Links in emails point to the wrong address | Set `APP_URL` to the address you open in the browser. |
+| Tables or columns don't match after an upgrade | Code, tables and URLs were renamed from French to English. Start from an empty database with `docker compose down -v`, or migrate the data by hand. |
 
 ## Background
 

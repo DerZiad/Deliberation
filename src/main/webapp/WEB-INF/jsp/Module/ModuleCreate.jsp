@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Modules</div>
+				<h1>New module</h1>
+				<p>A module belongs to a semester. It is either a single element or made of several elements.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">New module</h5>
 				<form class="" action="/admin/module/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">

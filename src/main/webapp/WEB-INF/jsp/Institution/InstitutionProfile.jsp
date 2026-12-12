@@ -6,21 +6,28 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Institutions</div>
+				<h1>${institution.institution_name}</h1>
+				<p>Programs, professors and students attached to this institution.</p>
+			</div>
+		</header>
 
 
 		<div class="row">
-			<div class="col-md-3">
+			<div class="col-lg-4">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Institution: ${institution.institution_name }</h5>
-						<a href="/admin/institution/profile/${institution.id_institution }/program/list"><button class="mb-2 mr-2 btn btn-primary btn-block">Programs of this institution</button></a>
-						<a href="/admin/institution/profile/${institution.id_institution }/professor/list"><button class="mb-2 mr-2 btn btn-success btn-block">Professors of this institution</button></a>
-						<a href="/admin/student/list"><button class="mb-2 mr-2 btn btn-warning btn-block">Students</button></a>
+						<h5 class="card-title">Related pages</h5>
+						<a href="/admin/institution/profile/${institution.id_institution }/program/list" class="quick-link"><i class="fa fa-angle-right" aria-hidden="true"></i><span>Programs of this institution</span></a>
+						<a href="/admin/institution/profile/${institution.id_institution }/professor/list" class="quick-link"><i class="fa fa-angle-right" aria-hidden="true"></i><span>Professors of this institution</span></a>
+						<a href="/admin/student/list" class="quick-link"><i class="fa fa-angle-right" aria-hidden="true"></i><span>Students</span></a>
 
 					</div>
 				</div>
 			</div>
-			<div class="col-md-9">
+			<div class="col-lg-8">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
 						<h5 class="card-title">Edit details</h5>

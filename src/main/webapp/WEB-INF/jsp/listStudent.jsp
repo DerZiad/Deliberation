@@ -7,12 +7,18 @@
 
 <layout:extends name="layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">People</div>
+				<h1>Students</h1>
+				<p>Every student with an administrative enrollment.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Students</h5>
 				<input type="text" onkeyup="myFunction()" id="myInput">
-				<table class="mb-0 table table-striped" id="myTable">
+				<div class="table-wrap"><table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">CNE</th>
@@ -29,28 +35,26 @@
 					<tbody>
 						<c:forEach var="enrollment" items="${enrollments}">
 							<tr>
-								<td><a style="color: black" href="#">${enrollment.student.cne}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.last_name_fr}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.first_name_fr}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.gender}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.nationality.getValueCountry()}</a></td>
+								<td><a href="#">${enrollment.student.cne}</a></td>
+								<td><a href="#">${enrollment.student.last_name_fr}</a></td>
+								<td><a href="#">${enrollment.student.first_name_fr}</a></td>
+								<td><a href="#">${enrollment.student.gender}</a></td>
+								<td><a href="#">${enrollment.student.nationality.getValueCountry()}</a></td>
 								<c:set var="date" value="${enrollment.student.birth_date}"></c:set>
 								<c:set var="birth_date" value="${fn:substring(date,0,10)}"></c:set>
-								<td><a style="color: black" href="#">${birth_date}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.bac_type}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.mention}</a></td>
+								<td><a href="#">${birth_date}</a></td>
+								<td><a href="#">${enrollment.student.bac_type}</a></td>
+								<td><a href="#">${enrollment.student.mention}</a></td>
 								<td><a
-									href="/admin/pedagogicalEnrollment/create/${ enrollment.program.id_program}/${enrollment.student.id_student}"
-									style="font-size: 20px;"><i class="far fa-plus-square"
+									href="/admin/pedagogicalEnrollment/create/${ enrollment.program.id_program}/${enrollment.student.id_student}"><i class="fa fa-plus-square-o"
 										aria-hidden="true" title="edit"></i></a></td>
 								<td><a
-									href="/admin/pedagogicalEnrollment/listEnrollments/${enrollment.student.id_student}"
-									style="color: red; font-size: 20px;"><i class="fas fa-list"
+									href="/admin/pedagogicalEnrollment/listEnrollments/${enrollment.student.id_student}"><i class="fa fa-list"
 										aria-hidden="true" title="list"></i></a></td>
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>

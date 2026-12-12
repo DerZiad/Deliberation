@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Institutions</div>
+				<h1>New institution</h1>
+				<p>Institutions group programs and professors.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">New institution</h5>
 				<form class="" action="/admin/institution/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">

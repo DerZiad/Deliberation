@@ -6,6 +6,13 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Element results</h1>
+				<p>Grades of the selected element. Run the retake session once the regular one is done.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
@@ -40,7 +47,7 @@
 				</form>
 			</div>
 			<div class="card-body">
-				<table class="mb-0 table table-striped" id="myTable">
+				<div class="table-wrap"><table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">Massar</th>
@@ -53,20 +60,20 @@
 					<tbody id="grades">
 						<c:forEach var="grade" items="${deliberation.getElementGrades()}">
 							<tr>
-								<td style="color: black">${grade.idComposed.student.massar_edu}</td>
-								<td style="color: black">${grade.idComposed.student.last_name_fr}</td>
-								<td style="color: black">${grade.idComposed.student.first_name_fr}</td>
+								<td>${grade.idComposed.student.massar_edu}</td>
+								<td>${grade.idComposed.student.last_name_fr}</td>
+								<td>${grade.idComposed.student.first_name_fr}</td>
 								<c:if test="${grade.isAbsent() }">
-									<td style="color: black">Absent</td>
+									<td>Absent</td>
 								</c:if>
 								<c:if test="${ not grade.isAbsent() }">
-									<td style="color: black">${grade.element_grade}</td>
+									<td>${grade.element_grade}</td>
 								</c:if>
-								<td style="color: black">${grade.state}</td>
+								<td>${grade.state}</td>
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<c:if test="${not deliberation.isDelibered() }">
@@ -129,30 +136,30 @@ function enable_cb(checkboxobject,select) {
 			for(let i = 0;i<grades.length;i++){
 				if(grades[i].state == "RETAKE"){
 										ch = ch + "<tr>\n";
-										ch = ch + '<td style="color: black">' + grades[i].massar_edu + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].last_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].first_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].massar_edu + '</td>\n';
+										ch = ch + '<td>' + grades[i].last_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].first_name_fr + '</td>\n';
 										if(grades[i].isAbsent == true){
-											ch = ch + '<td style="color: black">' + "Absent" + '</td>\n';
+											ch = ch + '<td>' + "Absent" + '</td>\n';
 										}else{
-											ch = ch + '<td style="color: black">' + grades[i].grade + '</td>\n';
+											ch = ch + '<td>' + grades[i].grade + '</td>\n';
 										}
-										ch = ch + '<td style="color: black">' + grades[i].state + '</td>\n';
+										ch = ch + '<td>' + grades[i].state + '</td>\n';
 										ch = ch + '</tr>\n'		
 				}
 			}
 		} else {
 			for(let i = 0;i<grades.length;i++){
 										ch = ch + "<tr>\n";
-										ch = ch + '<td style="color: black">' + grades[i].massar_edu + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].last_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].first_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].massar_edu + '</td>\n';
+										ch = ch + '<td>' + grades[i].last_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].first_name_fr + '</td>\n';
 										if(grades[i].isAbsent == true){
-											ch = ch + '<td style="color: black">' + "Absent" + '</td>\n';
+											ch = ch + '<td>' + "Absent" + '</td>\n';
 										}else{
-											ch = ch + '<td style="color: black">' + grades[i].grade + '</td>\n';
+											ch = ch + '<td>' + grades[i].grade + '</td>\n';
 										}
-										ch = ch + '<td style="color: black">' + grades[i].state + '</td>\n';
+										ch = ch + '<td>' + grades[i].state + '</td>\n';
 										ch = ch + '</tr>\n'		
 			}
 		}
@@ -162,15 +169,15 @@ function fill(){
 	var ch = "";
 	for(let i = 0;i<grades.length;i++){
 										ch = ch + "<tr>\n";
-										ch = ch + '<td style="color: black">' + grades[i].massar_edu + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].last_name_fr + '</td>\n';
-										ch = ch + '<td style="color: black">' + grades[i].first_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].massar_edu + '</td>\n';
+										ch = ch + '<td>' + grades[i].last_name_fr + '</td>\n';
+										ch = ch + '<td>' + grades[i].first_name_fr + '</td>\n';
 										if(grades[i].isAbsent == true){
-											ch = ch + '<td style="color: black">' + "Absent" + '</td>\n';
+											ch = ch + '<td>' + "Absent" + '</td>\n';
 										}else{
-											ch = ch + '<td style="color: black">' + grades[i].grade + '</td>\n';
+											ch = ch + '<td>' + grades[i].grade + '</td>\n';
 										}
-										ch = ch + '<td style="color: black">' + grades[i].state + '</td>\n';
+										ch = ch + '<td>' + grades[i].state + '</td>\n';
 										ch = ch + '</tr>\n'		
 	}
 	$("tbody[id=grades]").html(ch);

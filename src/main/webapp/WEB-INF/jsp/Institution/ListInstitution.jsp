@@ -6,11 +6,17 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Institutions</div>
+				<h1>Institutions</h1>
+				<p>Faculties and schools that offer programs.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Institutions</h5>
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Name</th>
@@ -19,11 +25,11 @@
 					<tbody>
 						<c:forEach var="institution" items="${institutions}">
 							<tr>
-								<td><a style="color: black" href="/admin/institution/profile/${institution.id_institution}">${institution.institution_name}</a></td>
+								<td><a href="/admin/institution/profile/${institution.id_institution}">${institution.institution_name}</a></td>
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 

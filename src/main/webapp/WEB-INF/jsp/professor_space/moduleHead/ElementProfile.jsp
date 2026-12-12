@@ -6,11 +6,17 @@
 
 <layout:extends name="../layout-prof.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Modules I lead</div>
+				<h1>${element.element_label}</h1>
+				<p>Element of ${element.module.module_label}. Adjust its coefficient.</p>
+			</div>
+		</header>
 		<div class="row">
 			<div class="col-md-3">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">module: ${element.module.module_label }</h5>
 					</div>
 				</div>
 			</div>

@@ -6,11 +6,17 @@
 
 <layout:extends name="layout-prof.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Teaching</div>
+				<h1>My elements</h1>
+				<p>Elements you teach. Open one to see its students and enter grades.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">My elements</h5>
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Name</th>
@@ -24,16 +30,16 @@
 					<tbody>
 						<c:forEach var="element" items="${elements}">
 							<tr>
-								<td style="color: black">${element.element_label}</td>
-								<td style="color: black">${element.element_label}</td>
-								<td style="color: black">${element.module.semester.level.program.program_name}</td>
-								<td style="color: black">${element.module.semester.semester_label}</td>
-								<td style="color: black"> ${element.module.semester.level.program.institution.institution_name}</td>
-								<td><a style="color: black" href="/professor/listElements/${element.id_element}">Students</a></td>
+								<td>${element.element_label}</td>
+								<td>${element.element_label}</td>
+								<td>${element.module.semester.level.program.program_name}</td>
+								<td>${element.module.semester.semester_label}</td>
+								<td> ${element.module.semester.level.program.institution.institution_name}</td>
+								<td><a href="/professor/listElements/${element.id_element}">Students</a></td>
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 

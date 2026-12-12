@@ -109,7 +109,7 @@ public class EnrollmentService implements EnrollmentInterface {
 	public List<Institution> listInstitutions() throws DataNotFoundExceptions {
 		List<Institution> institutions = institution_repository.findAll();
 		if (institutions.size() == 0)
-			throw new DataNotFoundExceptions("No institutions found");
+			throw new DataNotFoundExceptions("No institutions found.");
 		return institutions;
 	}
 }

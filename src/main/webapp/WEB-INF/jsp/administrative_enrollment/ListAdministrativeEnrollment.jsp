@@ -7,9 +7,15 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Enrollment</div>
+				<h1>Administrative enrollments</h1>
+				<p>Filter enrolled students by academic year, program, semester and module.</p>
+			</div>
+		</header>
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Administrative enrollments</h5>
 				<form action="/admin/enrollment/ListAdministrativeEnrollment"
 					method="POST">
 					<div class="col-md-6">
@@ -66,7 +72,7 @@
 					</div>
 				</form>
 
-				<table class="mb-0 table table-hover" id="myTable">
+				<div class="table-wrap"><table class="mb-0 table table-hover" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">Massar</th>
@@ -83,48 +89,39 @@
 					<tbody>
 						<c:forEach var="enrollment" items="${EnrollmentAssociative}">
 							<tr>
-								<td><a style="color: black">
+								<td><a>
 										${enrollment.composite_association_id.student.massar_edu}</a></td>
-								<td><a style="color: black">
+								<td><a>
 										${enrollment.composite_association_id.student.first_name_fr}
 										${enrollment.composite_association_id.student.last_name_fr}</a>
 								</td>
 
-								<td><a style="color: black">
+								<td><a>
 										${enrollment.date_pre_enrollment.toString().substring(0,10)}</a>
 								</td>
-								<td><a style="color: black">
+								<td><a>
 										${enrollment.date_valid_enrollment.toString().substring(0,10)}</a>
 								</td>
-								<td><a style="color: black">
+								<td><a>
 
 										${enrollment.academic_year}</a></td>
-								<td><a style="color: black">
+								<td><a>
 
 										${enrollment.composite_association_id.program.program_name}</a></td>
-								<td><a style="color: black">
+								<td><a>
 
 										${enrollment.composite_association_id.program.institution.institution_name}</a></td>
-								<td><i class="fa fa-fw" aria-hidden="true"
-									title="Copy to use pencil-square-o"><a
-										href="PageModifyAdministrativeEnrollment/${enrollment.composite_association_id.program.id_program}/${enrollment.composite_association_id.student.id_student }"
-										style="font-size: 20px;"></a></i> <i class="fa fa-fw"
-									aria-hidden="true" title="Copy to use trash"> <!--  <a
-										href="DeleteAdministrativeEnrollment/${enrollment.composite_association_id.program.id_program}/${enrollment.composite_association_id.student.id_student }"
-										style="color: red; font-size: 20px;"></a>-->
-								</i></td>
+								<td><a href="/admin/enrollment/PageModifyAdministrativeEnrollment/${enrollment.composite_association_id.program.id_program}/${enrollment.composite_association_id.student.id_student }" title="Edit enrollment"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a></td>
 
 								<td><a
-									href="/admin/pedagogicalEnrollment/create/${ enrollment.program.id_program}/${enrollment.student.id_student}"
-									style="font-size: 20px;"><i class="fas fa-plus-square"
-										aria-hidden="true" title="edit"></i></a> <a
-									href="/admin/pedagogicalEnrollment/listEnrollments/${enrollment.student.id_student}"
-									style="color: red; font-size: 20px;"><i class="fas fa-list"
-										aria-hidden="true" title="list"></i></a></td>
+									href="/admin/pedagogicalEnrollment/create/${ enrollment.program.id_program}/${enrollment.student.id_student}"><i class="fa fa-plus-square"
+										aria-hidden="true" title="Add a pedagogical enrollment"></i></a> <a
+									href="/admin/pedagogicalEnrollment/listEnrollments/${enrollment.student.id_student}"><i class="fa fa-list"
+										aria-hidden="true" title="Pedagogical enrollments"></i></a></td>
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>

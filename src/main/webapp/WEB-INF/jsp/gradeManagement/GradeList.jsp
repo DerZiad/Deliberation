@@ -7,9 +7,15 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Grades</div>
+				<h1>Grades</h1>
+				<p>Element grades of the selected students.</p>
+			</div>
+		</header>
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Grades</h5>
 				<div class="col-md-6">
 
 
@@ -38,7 +44,7 @@
 						</div>
 					</form>
 				</div>
-				<table class="mb-0 table table-hover" id="myTable">
+				<div class="table-wrap"><table class="mb-0 table table-hover" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">Student</th>
@@ -52,15 +58,15 @@
 					<tbody>
 						<c:forEach var="grade" items="${grades}">
 							<tr id="grades">
-								<td><a style="color: black">
+								<td><a>
 										${grade.getStudent().first_name_fr}
 										${grade.getStudent().last_name_fr}</a></td>
-								<td><a style="color: black">
+								<td><a>
 										${grade.getElement().getName()}</a></td>
-								<td><a style="color: black">
+								<td><a>
 										${grade.getElement().getType()}</a></td>
-								<td><a style="color: black"> ${grade.getGrade()}</a></td>
-								<td><a style="color: black"> ${grade.getState()}</a></td>
+								<td><a> ${grade.getGrade()}</a></td>
+								<td><a> ${grade.getState()}</a></td>
 
 								<c:url var="url"
 									value="/gradeManagement/edit/${grade.getStudent().id_student }/${grade.getElement().getId()}">
@@ -70,7 +76,7 @@
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 

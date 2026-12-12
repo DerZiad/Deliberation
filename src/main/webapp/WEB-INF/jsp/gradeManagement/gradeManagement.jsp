@@ -7,9 +7,15 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Grades</div>
+				<h1>Edit grades</h1>
+				<p>Find students by academic year, program, semester and element, then correct their grades.</p>
+			</div>
+		</header>
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Grade management</h5>
 				<form action="/gradeManagement" method="POST">
 					<div class="col-md-6">
 						<div class="position-relative form-group">
@@ -24,8 +30,7 @@
 						</div>
 					</div>
 					<div class="col-md-6">
-						<label>Program</label><input type="checkbox" name="chProgram"
-							class="" checked/>
+						<label class="check-label"><input type="checkbox" name="chProgram" checked/> Filter by program</label>
 						<div class="position-relative form-group">
 
 							<label for="Program" class="">Program</label> <select
@@ -39,7 +44,7 @@
 					</div>
 
 					<div class="col-md-6">
-						<label>Level</label><input type="checkbox" name="chLevel" checked/>
+						<label class="check-label"><input type="checkbox" name="chLevel" checked/> Filter by level</label>
 						<div class="position-relative form-group">
 							<label for="semester" class="">Level</label> <select
 								id="listLevel" name="id_level" id="myInput"
@@ -51,7 +56,7 @@
 					</div>
 
 					<div class="col-md-6">
-						<label>Semester</label><input type="checkbox" name="chSemester" checked/>
+						<label class="check-label"><input type="checkbox" name="chSemester" checked/> Filter by semester</label>
 						<div class="position-relative form-group">
 							<label for="semester" class="">Semester</label> <select
 								id="listSemester" name="id_semester" id="myInput"
@@ -62,7 +67,7 @@
 
 					</div>
 					<div class="col-md-6">
-						<label>Module</label><input type="checkbox" name="chmodule" checked />
+						<label class="check-label"><input type="checkbox" name="chmodule" checked/> Filter by module</label>
 						<div class="position-relative form-group">
 							<label for="module" class="">Module</label> <select
 								id="listmodule" name="id_module" id="myInput"
@@ -73,7 +78,7 @@
 
 					</div>
 					<div class="col-md-6">
-						<label>Element</label><input type="checkbox" name="chelement" checked/>
+						<label class="check-label"><input type="checkbox" name="chelement" checked/> Filter by element</label>
 						<div class="position-relative form-group">
 							<label for="semester" class="">Element</label> <select
 								id="listelement" name="id_element" id="myInput"

@@ -7,15 +7,21 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Overview</div>
+				<h1>Activity log</h1>
+				<p>Every change made by administrators, newest first.</p>
+			</div>
+		</header>
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Activity log</h5>
 					<div class="col-md-6">
 						<div class="position-relative form-group">
 							<a class="btn btn-success" href="/admin/history/clear">Clear</a>
 						</div>
 					</div>
-				<table class="mb-0 table table-hover" id="myTable">
+				<div class="table-wrap"><table class="mb-0 table table-hover" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">History</th>
@@ -27,15 +33,14 @@
 					<tbody>
 						<c:forEach var="hist" items="${histories}">
 							<tr>
-								<td><a style="color: black"> ${hist.history}</a></td>
-								<td><a style="color: black"> ${hist.date} </a></td>
-								<td><a class="btn btn-success"
-									href="/admin/history/delete/${hist.id_history }"
-									style="color: black"> delete</a></td>
+								<td><a> ${hist.history}</a></td>
+								<td><a> ${hist.date} </a></td>
+								<td><a class="btn btn-sm btn-outline-danger"
+									href="/admin/history/delete/${hist.id_history }">Delete</a></td>
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 	</layout:put>

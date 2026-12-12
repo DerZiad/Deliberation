@@ -6,11 +6,17 @@
 
 <layout:extends name="../layout-prof.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Program I lead</div>
+				<h1>Modules of my program</h1>
+				<p>Pick a module to adjust its coefficient and validation grade.</p>
+			</div>
+		</header>
 
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">My modules</h5>
 				<div class="col-md-6">
 					<div class="position-relative form-group">
 						<label for="name" class="">Programs</label> <select name="program"
@@ -22,7 +28,7 @@
 					</div>
 				</div>
 				<p>Modules</p>
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Name</th>
@@ -32,7 +38,7 @@
 					<tbody id="modules">
 
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>
@@ -51,8 +57,8 @@ function filter(){
 	for(let i = 0;i<modules.length;i++){
 		if(modules[i].id_program == program){
 			string = string + "<tr>\n";
-			string = string + '<td><a style="color: black" href="/professor/programHead/listModules/'+ modules[i].id_module + '">' + modules[i].module_label + '</a></td>';
-			string = string + '<td style="color: black">' +modules[i].coefficient+'</td>';
+			string = string + '<td><a href="/professor/programHead/listModules/'+ modules[i].id_module + '">' + modules[i].module_label + '</td>';
+			string = string + '<td>' +modules[i].coefficient+'</td>';
 			string = string + "</tr>\n";
 		}
 	}

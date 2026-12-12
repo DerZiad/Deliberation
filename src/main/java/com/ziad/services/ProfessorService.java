@@ -71,7 +71,7 @@ public class ProfessorService implements ProfessorInterface {
 
 		elements = elements.stream().filter(e -> e.getProfessors().contains(professor)).collect(Collectors.toList());
 		if (elements.size() == 0)
-			throw new DataNotFoundExceptions("You are not assigned to any element yet");
+			throw new DataNotFoundExceptions("You are not assigned to any element yet.");
 		return elements;
 	}
 

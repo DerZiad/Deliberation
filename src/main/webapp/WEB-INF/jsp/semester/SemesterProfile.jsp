@@ -6,6 +6,13 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Programs</div>
+				<h1>${semester.semester_label}</h1>
+				<p>Rename the semester and set its validation grade.</p>
+			</div>
+		</header>
 
 
 		<div class="row">

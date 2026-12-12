@@ -6,13 +6,19 @@
 
 <layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Account</div>
+				<h1>Account settings</h1>
+				<p>Change your password or your username.</p>
+			</div>
+		</header>
 
 
 		<div class="row">
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Edit profile</h5>
 						<form action="/account" method="POST" class="alert alert-primary">
 							<input type="hidden" name="action" value="changepassword" />
 							<div class="position-relative form-group">

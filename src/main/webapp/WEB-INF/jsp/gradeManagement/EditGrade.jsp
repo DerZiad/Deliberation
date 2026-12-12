@@ -6,13 +6,19 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Grades</div>
+				<h1>Edit grade</h1>
+				<p>Correct a single element grade.</p>
+			</div>
+		</header>
 
 
 		<div class="row">
 			<div class="col-md-9">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">Edit grade</h5>
 						<c:url var="url" value="/gradeManagement/edit/${grade.getStudent().id_student }/${grade.getElement().getId()}">
 							<c:param name="type">${grade.getElement().getType()}</c:param>
 						</c:url>

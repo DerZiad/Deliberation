@@ -420,10 +420,7 @@ public class DeliberationService implements DeliberationInterface {
 			req.setAttribute(ATTRIBUTE_PARENT_CLASS, "../professor_space/layout-prof.jsp");
 		}
 
-		List<Deliberation> lists = deliberationRepository.findAll();
-		if (lists.size() == 0)
-			throw new DataNotFoundExceptions();
-		return lists;
+		return deliberationRepository.findAll();
 	}
 
 	@Override

@@ -92,7 +92,7 @@ public class ModuleService implements ModuleInterface {
 	public void listModules(ModelAndView model) throws DataNotFoundExceptions {
 		List<CourseModule> modules = moduleRepository.findAll();
 		if (modules.size() == 0)
-			throw new DataNotFoundExceptions("No modules found");
+			throw new DataNotFoundExceptions("No modules found.");
 		model.addObject("modules", modules);
 		model.addObject("listModules", "mm-active");
 	}

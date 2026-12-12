@@ -48,7 +48,7 @@ public class ProgramService implements ProgramInterface {
 	public List<Institution> getInstitution() throws DataNotFoundExceptions {
 		List<Institution> lists_institutions = institutionRepository.findAll();
 		if (lists_institutions.size() == 0)
-			throw new DataNotFoundExceptions("No institutions found");
+			throw new DataNotFoundExceptions("No institutions found.");
 		return lists_institutions;
 	}
 
@@ -87,7 +87,7 @@ public class ProgramService implements ProgramInterface {
 	public List<Program> getProgramList() throws DataNotFoundExceptions {
 		List<Program> lists_programs = programRepository.findAll();
 		if (lists_programs.size() == 0)
-			throw new DataNotFoundExceptions("No programs found");
+			throw new DataNotFoundExceptions("No programs found.");
 		return lists_programs;
 	}
 
@@ -97,7 +97,7 @@ public class ProgramService implements ProgramInterface {
 		model.addObject("program", program);
 		List<Institution> institutions = institutionRepository.findAll();
 		if (institutions.size() == 0)
-			throw new DataNotFoundExceptions("No institutions found");
+			throw new DataNotFoundExceptions("No institutions found.");
 		model.addObject("institutions", institutions);
 		List<Semester> semesters = new ArrayList<Semester>();
 		for (Level level : program.getLevels()) {

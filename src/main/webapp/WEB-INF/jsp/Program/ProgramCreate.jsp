@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Programs</div>
+				<h1>New program</h1>
+				<p>Levels and semesters are created automatically from the number of semesters.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">New program</h5>
 				<form class="" action="/admin/program/create" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">

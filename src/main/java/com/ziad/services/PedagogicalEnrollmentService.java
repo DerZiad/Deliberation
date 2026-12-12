@@ -157,11 +157,10 @@ public class PedagogicalEnrollmentService implements PedagogicalEnrollmentInterf
 				ElementGrade grade = new ElementGrade(id_pedagogical_enrollment, 0d, year);
 				elementGradeRepository.save(grade);
 			} else {
-				System.out.println("sds");
 				throw new Exception();
 			}
 		} catch (Exception e) {
-			throw new DataNotFoundExceptions("No data found");
+			throw new DataNotFoundExceptions("No data found.");
 		}
 
 	}
@@ -172,7 +171,7 @@ public class PedagogicalEnrollmentService implements PedagogicalEnrollmentInterf
 		Student student = studentRepository.getOne(id_student);
 		List<PedagogicalEnrollment> lists_enrollments = pedagogicalEnrollmentRepository.getEnrollmentsPedagogicalByStudent(student);
 		if (lists_enrollments.size() <= 0)
-			throw new DataNotFoundExceptions("No enrollments found");
+			throw new DataNotFoundExceptions("No enrollments found.");
 		return lists_enrollments;
 
 	}

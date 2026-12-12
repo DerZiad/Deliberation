@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isErrorPage="true"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <!doctype html>
 <html lang="en">
@@ -11,12 +11,16 @@
 			<div class="code">${status} &middot; ${error}</div>
 			<c:choose>
 				<c:when test="${status == 404}">
-					<h1>We couldn't find that page</h1>
-					<p>The link may be out of date, or the item was deleted.</p>
+					<h1>Nothing to show here</h1>
+					<p>${empty exception ? 'The link may be out of date, or the item was deleted.' : exception}</p>
 				</c:when>
 				<c:when test="${status == 403}">
 					<h1>This page is not part of your space</h1>
 					<p>Your account does not have permission to open it.</p>
+				</c:when>
+				<c:when test="${status == 400}">
+					<h1>Something is missing</h1>
+					<p>${exception}</p>
 				</c:when>
 				<c:otherwise>
 					<h1>Something went wrong on our side</h1>

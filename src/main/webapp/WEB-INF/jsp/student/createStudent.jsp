@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Registration</div>
+				<h1>Register online</h1>
+				<p>Fill in your details. You will receive an email to confirm your registration.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">New student</h5>
 				<form class="" action="/signup" method="POST">
 					<div class="form-row">
 						<div class="col-md-6">

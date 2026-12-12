@@ -6,19 +6,26 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Modules</div>
+				<h1>${module.module_label}</h1>
+				<p>Edit the module, its head and its elements.</p>
+			</div>
+		</header>
 
 
 		<div class="row">
-			<div class="col-md-3">
+			<div class="col-lg-4">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
-						<h5 class="card-title">module: ${module.module_label }</h5>
-						<a href="/admin/module/profile/${module.id_module}/element/create"><button class="mb-2 mr-2 btn btn-primary btn-block">Module elements</button></a>
+						<h5 class="card-title">Related pages</h5>
+						<a href="/admin/module/profile/${module.id_module}/element/create" class="quick-link"><i class="fa fa-angle-right" aria-hidden="true"></i><span>Module elements</span></a>
 
 					</div>
 				</div>
 			</div>
-			<div class="col-md-9">
+			<div class="col-lg-8">
 				<div class="main-card mb-3 card">
 					<div class="card-body">
 						<h5 class="card-title">Edit details</h5>

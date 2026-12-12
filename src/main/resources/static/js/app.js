@@ -14,6 +14,18 @@
         bestLength = href.length;
       }
     });
+    var links = document.querySelectorAll('.sidebar a.nav-link-item[href]');
+    var segments = path.split('/').filter(Boolean);
+    if (!best || (bestLength <= ('/' + segments[0]).length && segments.length > 1)) {
+      // only the space root matched: fall back to the link sharing the most leading path segments: fall back to the link sharing the longest leading path segments
+      var bestScore = 1;
+      links.forEach(function (link) {
+        var parts = link.getAttribute('href').split('/').filter(Boolean);
+        var score = 0;
+        while (score < parts.length && score < segments.length && parts[score] === segments[score]) score++;
+        if (score > bestScore) { best = link; bestScore = score; }
+      });
+    }
     if (!best) return;
     best.classList.add('is-active');
     best.setAttribute('aria-current', 'page');

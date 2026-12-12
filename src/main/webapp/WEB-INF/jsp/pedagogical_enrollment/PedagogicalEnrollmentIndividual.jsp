@@ -7,9 +7,15 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Enrollment</div>
+				<h1>New pedagogical enrollment</h1>
+				<p>Enroll the student in an element for an academic year.</p>
+			</div>
+		</header>
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">New pedagogical enrollment</h5>
 				<form class=""
 					action="/admin/pedagogicalEnrollment/create/${administrative_enrollment.program.id_program}/${administrative_enrollment.student.id_student}"
 					method="POST">

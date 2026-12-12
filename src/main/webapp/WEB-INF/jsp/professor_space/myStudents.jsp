@@ -7,10 +7,16 @@
 
 <layout:extends name="layout-prof.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Teaching</div>
+				<h1>Students of ${element.element_label}</h1>
+				<p>Download the grade sheet, or enter regular and retake grades.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">My students</h5>
 				<form class="form-group"
 					action="/professor/listElements/${element.id_element}"
 					method="POST">
@@ -41,7 +47,7 @@
 
 
 				</form>
-				<table class="mb-0 table table-striped" id="myTable">
+				<div class="table-wrap"><table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">CNE</th>
@@ -52,13 +58,13 @@
 					<tbody id="students">
 						<c:forEach var="enrollment" items="${enrollments}">
 							<tr>
-								<td><a style="color: black" href="#">${enrollment.student.massar_edu}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.last_name_fr}</a></td>
-								<td><a style="color: black" href="#">${enrollment.student.first_name_fr}</a></td>
+								<td><a href="#">${enrollment.student.massar_edu}</a></td>
+								<td><a href="#">${enrollment.student.last_name_fr}</a></td>
+								<td><a href="#">${enrollment.student.first_name_fr}</a></td>
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 	</layout:put>

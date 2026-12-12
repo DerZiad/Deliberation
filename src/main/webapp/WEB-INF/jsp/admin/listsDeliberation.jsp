@@ -6,13 +6,28 @@
 
 <layout:extends name="${baseLayout}">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Deliberation</div>
+				<h1>Deliberation history</h1>
+				<p>Every deliberation that has been run, with its academic year and session.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Deliberations</h5>
 			</div>
 			<div class="card-body">
-				<table class="mb-0 table table-striped" id="myTable">
+				<c:choose>
+				<c:when test="${empty deliberations}">
+				<div class="empty-state">
+					<i class="fa fa-balance-scale" aria-hidden="true"></i>
+					<h3>No deliberation yet</h3>
+					<p>Deliberations appear here once one has been run for an element, a module, a semester or a level.</p>
+				</div>
+				</c:when>
+				<c:otherwise>
+				<div class="table-wrap"><table class="mb-0 table table-striped" id="myTable">
 					<thead>
 						<tr>
 							<th class="th-sm">Deliberation</th>
@@ -27,36 +42,36 @@
 						<c:forEach var="deliberation" items="${deliberations}">
 							<tr>
 								<c:if test="${deliberation.element ne null}">
-									<td style="color: black">${deliberation.delibered ? "Retake":"Regular"}</td>
+									<td>${deliberation.delibered ? "Retake":"Regular"}</td>
 								</c:if>
 								<c:if test="${deliberation.element eq null}">
 									<td>Deliberation</td>
 								</c:if>
-								<td style="color: black">${deliberation.academicYear.academic_year}</td>
+								<td>${deliberation.academicYear.academic_year}</td>
 								<c:if test="${deliberation.element ne null }">
-									<td style="color: black">${deliberation.element.module.
+									<td>${deliberation.element.module.
 									semester.level.program.program_name}</td>
-									<td style="color: black">Element</td>
-									<td style="color: black">${deliberation.element.element_label }</td>
+									<td>Element</td>
+									<td>${deliberation.element.element_label }</td>
 
 								</c:if>
 								<c:if test="${deliberation.module ne null }">
-									<td style="color: black">${deliberation.module.
+									<td>${deliberation.module.
 									semester.level.program.program_name}</td>
-									<td style="color: black">Module</td>
-									<td style="color: black">${deliberation.module.module_label }</td>
+									<td>Module</td>
+									<td>${deliberation.module.module_label }</td>
 
 								</c:if>
 								<c:if test="${deliberation.level ne null }">
-									<td style="color: black">${deliberation.level
+									<td>${deliberation.level
 									.program.program_name}</td>
-									<td style="color: black">Level</td>
-									<td style="color: black">${deliberation.level.level_label}</td>
+									<td>Level</td>
+									<td>${deliberation.level.level_label}</td>
 								</c:if>
 								<c:if test="${deliberation.semester ne null }">
 									<td>${deliberation.semester.level.program.program_name}</td>
-									<td style="color: black">Semester</td>
-									<td style="color: black">${deliberation.semester.semester_label }</td>
+									<td>Semester</td>
+									<td>${deliberation.semester.semester_label }</td>
 								</c:if>
 								<td><a
 									href="/delib/listDelib?id=${deliberation.idDeliberation }"
@@ -64,7 +79,9 @@
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
+				</c:otherwise>
+				</c:choose>
 			</div>
 		</div>
 

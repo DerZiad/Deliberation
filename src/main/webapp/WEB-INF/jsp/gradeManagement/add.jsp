@@ -7,10 +7,16 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Grades</div>
+				<h1>Import element grades</h1>
+				<p>Upload an Excel grade sheet for one session.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Element grades</h5>
 				<form method="POST" action="/gradeManagement/add"
 					enctype="multipart/form-data">
 					<div class="form-row">

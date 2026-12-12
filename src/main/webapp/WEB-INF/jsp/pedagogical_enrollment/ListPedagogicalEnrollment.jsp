@@ -7,11 +7,17 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Enrollment</div>
+				<h1>Pedagogical enrollments</h1>
+				<p>Elements this student is enrolled in, by academic year.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Student enrollments</h5>
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Element</th>
@@ -40,7 +46,7 @@
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 
 			</div>
 		</div>

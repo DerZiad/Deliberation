@@ -8,10 +8,16 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Enrollment</div>
+				<h1>Import enrollments from Excel</h1>
+				<p>Enroll many students at once from a spreadsheet.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Administrative enrollment</h5>
 			<form action="/admin/enrollment/uploadEnrollment" method="post" enctype="multipart/form-data">					
 
 					

@@ -6,11 +6,17 @@
 
 <layout:extends name="../layout-prof.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Modules I lead</div>
+				<h1>Modules I lead</h1>
+				<p>Pick a module to see its elements and adjust their coefficients.</p>
+			</div>
+		</header>
 
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">My modules</h5>
 				<div class="col-md-6">
 					<div class="position-relative form-group">
 						<label for="name" class="">Module</label> <select name="module"
@@ -22,7 +28,7 @@
 					</div>
 				</div>
 				<p>Elements</p>
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Name</th>
@@ -33,14 +39,14 @@
 					<tbody id="elements">
 						<c:forEach var="element" items="${elements}">
 							<tr>
-								<td><a style="color: black" href="/professor/moduleHead/element/${element.id_element}">${element.element_label}</a></td>
-								<td style="color: black">${element.coefficient}</td>
-								<td style="color: black">${element.validation}</td>
+								<td><a href="/professor/moduleHead/element/${element.id_element}">${element.element_label}</a></td>
+								<td>${element.coefficient}</td>
+								<td>${element.validation}</td>
 
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 		<script>
@@ -52,9 +58,9 @@ jQuery(document).ready(function(){
 		for (var i = 0;i<elements.length;i++) {
 			if(elements[i].id_element == list_value){
 				fill = fill + '<tr>' + '\n';
-				fill = fill + '<a style="color: black" href="/professor/moduleHead/element/' + elements[i].id_element + '">' + elements[i].element_label + '</td> \n';
-				fill = fill + '<td style="color: black">' + elements[i].coefficient + '</td> \n';
-				fill = fill + '<td style="color: black">' + elements[i].validation + '</td> \n';
+				fill = fill + '<a href="/professor/moduleHead/element/' + elements[i].id_element + '">' + elements[i].element_label + '</td> \n';
+				fill = fill + '<td>' + elements[i].coefficient + '</td> \n';
+				fill = fill + '<td>' + elements[i].validation + '</td> \n';
 				fill = fill + '</tr>' + '\n';
 			}
 		}

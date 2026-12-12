@@ -6,30 +6,28 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Programs</div>
+				<h1>Levels of ${program.program_name}</h1>
+				<p>Each level holds two semesters. Open a semester to edit it.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
 				<input type="hidden" name="id_program"
 					value="${program.id_program }" />
-				<div class="row">
-					<div class="col-md-6">
-						<h5 class="card-title">Levels</h5>
-					</div>
-					<div class="col-md-4"></div>
-					<div class="col-md-2">
-						<a
-							href="/admin/program/profile/${program.id_program}/levels/create"><i
-							class="fas fa-plus-circle"></i> </a>
-					</div>
-				</div>
+				<div class="card-toolbar"><h5 class="card-title">Levels</h5><a class="btn btn-primary" href="/admin/program/profile/${program.id_program}/levels/create"><i class="fa fa-plus" aria-hidden="true"></i> Add a level</a></div>
 
-				<table class="mb-0 table table-striped">
+				<div class="table-wrap"><table class="mb-0 table table-striped">
 					<thead>
 						<tr>
 							<th>Level</th>
 							<th>Semester</th>
 							<th>Semester actions</th>
 							<th>Graduating</th>
+							<th></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -41,30 +39,26 @@
 										<a
 											href="/admin/program/profile/${program.id_program}/levels/semesters/modify/${semester.id_semester}">${semester.semester_label}</a>
 									</c:forEach></td>
-								<td><a class="btn btn-primary"
-									href="/admin/program/profile/${program.id_program}/levels/semesters/create"><i
-										class="fas fa-plus-circle"></i> </a></td>
+								<td><a href="/admin/program/profile/${program.id_program}/levels/semesters/create" title="Add a semester"><i class="fa fa-plus-circle"></i></a></td>
 								<c:if test="${level.graduating eq true}">
-									<td><a class="btn btn-primary"
-										href="/admin/program/profile/${program.id_program}/levels/graduate/${level.id_level }?graduating=0">delete
-											graduation</a></td>
+									<td><a class="btn btn-sm btn-outline-primary"
+										href="/admin/program/profile/${program.id_program}/levels/graduate/${level.id_level }?graduating=0">Unmark graduating</a></td>
 								</c:if>
 
 
 								<c:if test="${level.graduating eq false}">
-									<td><a class="btn btn-primary"
-										href="/admin/program/profile/${program.id_program}/levels/graduate/${level.id_level }?graduating=1">add
-											graduation</a></td>
+									<td><a class="btn btn-sm btn-outline-primary"
+										href="/admin/program/profile/${program.id_program}/levels/graduate/${level.id_level }?graduating=1">Mark as graduating</a></td>
 								</c:if>
-								<td><a class="btn btn-primary"
+								<td><a title="Delete level"
 									href="/admin/program/profile/${program.id_program}/levels/delete/${level.id_level}"><i
-										class="fas fa-trash"></i> </a></td>
+										class="fa fa-trash"></i> </a></td>
 
 
 							</tr>
 						</c:forEach>
 					</tbody>
-				</table>
+				</table></div>
 			</div>
 		</div>
 

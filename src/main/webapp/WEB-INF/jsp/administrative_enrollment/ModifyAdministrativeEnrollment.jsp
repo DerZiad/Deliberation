@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Enrollment</div>
+				<h1>Edit administrative enrollment</h1>
+				<p>Correct the student's personal details and replace their documents.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Administrative enrollment</h5>
 				<form class=""
 					action="/admin/enrollment/ModifyAdministrativeEnrollment/${ia.composite_association_id.program.id_program}/${ia.composite_association_id.student.id_student}"
 					method="POST" enctype="multipart/form-data">

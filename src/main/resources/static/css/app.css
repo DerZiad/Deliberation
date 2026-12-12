@@ -412,7 +412,41 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .table-striped tbody tr:nth-of-type(odd) { background: transparent; }
 .table-hover tbody tr:hover, .table tbody tr:hover { background: var(--surface-2); }
 .table td a { font-weight: 500; }
-.table td .fa, .table td .fas { font-size: 15px; }
+.table td .fa { font-size: 15px; }
+.table th { white-space: nowrap; }
+.table thead th { background: var(--surface-2); }
+/* icon-only links in table cells become small square buttons */
+.table td a:has(> .fa:only-child), .icon-btn {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; margin: 0 2px;
+  border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--accent);
+  transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .15s var(--ease);
+}
+.table td a:has(> .fa:only-child):hover, .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.table td a:has(> .fa:only-child):active, .icon-btn:active { transform: scale(0.96); }
+.table td a[href*="/delete"]:has(> .fa:only-child), .table td a[href*="Delete"]:has(> .fa:only-child) { color: var(--danger); }
+.table td a[href*="/delete"]:has(> .fa:only-child):hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.table td a[href*="/accept"]:has(> .fa:only-child) { color: #1e7a46; }
+.table td a:not([href]) { color: inherit; font-weight: 400; }
+.card-body > .table-wrap + *, .card-body > * + .table-wrap { margin-top: 20px; }
+
+/* side panels of profile pages */
+.side-links { display: grid; gap: 8px; }
+.card-body > .quick-link + .quick-link { margin-top: 8px; }
+
+/* checkbox + label pairs used by the filter forms */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+.form-group > input[type="checkbox"] + label, .position-relative > input[type="checkbox"] + label { display: inline; }
+.form-check-input { margin-top: 3px; }
+.form-control:disabled, .form-control[disabled] { background: var(--surface-2); color: var(--text-3); cursor: not-allowed; }
+.custom-file-label, input[type="file"].form-control-file {
+  display: block; width: 100%; padding: 10px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-2); font-size: 13.5px;
+}
+input[type="file"]::file-selector-button {
+  margin-right: 12px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-weight: 500; cursor: pointer;
+}
+.btn.col-md-12, .btn.col-md-6 { max-width: 100%; }
+.row + .row { margin-top: 4px; }
+.page-header h1 { word-break: break-word; }
 .table-bordered, .table-bordered td, .table-bordered th { border-color: var(--border); }
 
 /* --------------------------------------------------------------------------
@@ -567,3 +601,12 @@ hr { border-color: var(--border); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+.check-label { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 500; color: var(--text-2); margin: 6px 0 4px; cursor: pointer; }
+.check-label + .position-relative > label, .check-label + .form-group > label { display: none; }
+.btn-sm { padding: 5px 10px; font-size: 12.5px; }
+.btn-outline-danger { color: var(--danger); border: 1px solid var(--danger-soft); background: transparent; }
+.btn-outline-danger:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.card-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.card-toolbar .card-title { margin: 0; }
+.table-compact td, .table-compact th { padding: 10px 12px; white-space: nowrap; font-size: 13.5px; }

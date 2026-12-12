@@ -7,10 +7,16 @@
 	prefix="layout"%>
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Programs</div>
+				<h1>New semester</h1>
+				<p>Add a semester to this level.</p>
+			</div>
+		</header>
 
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">New level</h5>
 				<form class=""
 					action="/admin/program/profile/${program.id_program}/levels/semesters/create"
 					method="POST">

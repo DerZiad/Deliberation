@@ -7,9 +7,15 @@
 
 <layout:extends name="../layout.jsp">
 	<layout:put block="content" type="REPLACE">
+		<header class="page-header">
+			<div>
+				<div class="eyebrow">Grades</div>
+				<h1>Grade sheets by module</h1>
+				<p>Pick a module to download or fill in its grade sheet.</p>
+			</div>
+		</header>
 		<div class="main-card mb-3 card">
 			<div class="card-body">
-				<h5 class="card-title">Grade management</h5>
 				<form action="/gradeManagement/addnote" method="POST">
 					<div class="col-md-6">
 						<div class="position-relative form-group">
